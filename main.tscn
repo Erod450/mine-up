@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cwtftb5ha2b25"]
+
+[ext_resource type="Texture2D" uid="uid://dsr2afdp6bers" path="res://atzlas.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dn1v3yb8udouy" path="res://tile_map_layer.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bbw7cohinm2da" path="res://character_body_2d.tscn" id="3_h2yge"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
+resource_name = "air"
+texture = ExtResource("1_0xm2m")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
+
+[sub_resource type="TileSet" id="TileSet_ig7tw"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_h2yge")
+
+[node name="Main" type="Node2D" unique_id=634432744]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=429801183]
+tile_set = SubResource("TileSet_ig7tw")
+script = ExtResource("1_ig7tw")
+
+[node name="CharacterBody2D" parent="TileMapLayer" unique_id=469188582 instance=ExtResource("3_h2yge")]
+position = Vector2(24, -30)
