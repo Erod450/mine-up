@@ -1,23 +1,32 @@
 [gd_scene format=3 uid="uid://cwtftb5ha2b25"]
 
-[ext_resource type="Texture2D" uid="uid://dsr2afdp6bers" path="res://atzlas.png" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bol70idcnfw1d" path="res://adsf.png" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://dn1v3yb8udouy" path="res://tile_map_layer.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://e6m7gi6ijie2" path="res://box1.png" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bbw7cohinm2da" path="res://character_body_2d.tscn" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://cbtnw5pftgynd" path="res://1000_F_670746280_xP3TMY2MrieiFBWWjE00QlVGTel2uVDh-1830395652.jpg" id="4_1bvp3"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 resource_name = "air"
-texture = ExtResource("1_0xm2m")
+texture = ExtResource("1_1bvp3")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7mycd"]
+texture = ExtResource("2_lquwl")
+0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ig7tw"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_h2yge")
+sources/0 = SubResource("TileSetAtlasSource_lquwl")
+sources/1 = SubResource("TileSetAtlasSource_7mycd")
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_01piv"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01piv"]
+size = Vector2(3631, 652)
 
 [node name="Main" type="Node2D" unique_id=634432744]
 
@@ -26,10 +35,22 @@ tile_set = SubResource("TileSet_ig7tw")
 script = ExtResource("1_ig7tw")
 character_scene = ExtResource("3_h2yge")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=41877224]
-position = Vector2(0, 250)
-scale = Vector2(1, 0.5)
+[node name="CollisionShape2D" type="Area2D" parent="." unique_id=701098608]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D" unique_id=1505408963]
+position = Vector2(489.5, 326)
+shape = SubResource("RectangleShape2D_01piv")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1836052191]
+position = Vector2(489.99994, 319.5)
+scale = Vector2(3.618, 0.639)
 texture = ExtResource("4_1bvp3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D" unique_id=881279588]
-shape = SubResource("WorldBoundaryShape2D_01piv")
+[node name="Timer" type="Timer" parent="CollisionShape2D" unique_id=2110031223]
+wait_time = 0.05
+autostart = true
+
+[connection signal="body_entered" from="CollisionShape2D" to="TileMapLayer" method="_on_collision_shape_2d_body_entered"]
+[connection signal="timeout" from="CollisionShape2D/Timer" to="TileMapLayer" method="_on_timer_timeout"]
