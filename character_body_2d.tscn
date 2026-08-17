@@ -3,18 +3,18 @@
 [ext_resource type="Script" uid="uid://rqsujiolbtd4" path="res://character_body_2d.gd" id="1_ij6vw"]
 [ext_resource type="Texture2D" uid="uid://bypbq6ioplwya" path="res://icon.svg" id="2_ghijl"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ij6vw"]
-radius = 7.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ij6vw"]
+size = Vector2(14, 14)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=469188582]
 script = ExtResource("1_ij6vw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1075946043]
-shape = SubResource("CircleShape2D_ij6vw")
+shape = SubResource("RectangleShape2D_ij6vw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=560249854]
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_ghijl")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1340416543]
-zoom = Vector2(2.3, 2.3)
+zoom = Vector2(3, 3)

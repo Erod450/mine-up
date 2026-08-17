@@ -1,7 +1,8 @@
 extends TileMapLayer
 
+@export var character_scene: PackedScene
 @export var map_width: int = 50
-@export var map_height: int = 100
+@export var map_height: int = -100
 @export var noise_frequency: float = 0.15
 @export var falloff_power: float = -0.2
 
@@ -15,10 +16,12 @@ var map_center: int = map_width/2
 
 var noise: FastNoiseLite = FastNoiseLite.new()
 
+var is_mining: bool = false
+
 func _ready() -> void:
-	print(map_center)
 	_setup_noise()
 	generate_map()
+	spawn_player()
 
 func _setup_noise() -> void:
 	noise.seed = randi()
@@ -27,11 +30,11 @@ func _setup_noise() -> void:
 
 func generate_map():
 	for x in range(map_width):
-		for y in range(map_height):
+		for y in range(map_height, 0):
 			set_noise_xy(x, y)
 	
 	for x in range(map_width):
-		for y in range(map_height):
+		for y in range(map_height, 0):
 			generate_ores(x, y)
 
 func set_noise_xy(x, y):
@@ -64,3 +67,43 @@ func setup_width_falloff(x):
 
 func is_tile_occupied(x, y):
 	return get_cell_source_id(Vector2i(x, y)) != -1
+
+func spawn_player():
+	var spawn_height = -10
+	var spawn_width = map_center
+	var character = character_scene.instantiate()
+	
+	while is_tile_occupied(spawn_width, spawn_height):
+		spawn_width += 1
+		
+		if spawn_width >= left_edge - 1:
+			spawn_width = map_center
+			spawn_height -= 1
+	
+	character.position = map_to_local(Vector2i(spawn_width, spawn_height))
+	
+	add_child(character)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("lmb"):
+		mine_cell()
+
+func mine_cell():
+	if is_mining:
+		return
+	
+	var coords = get_local_mouse_position()
+	var tile_coords = local_to_map(coords)
+	
+	if tile_coords.x == right_edge-1 or tile_coords.x == left_edge:
+		return
+	
+	is_mining = true
+	await get_tree().create_timer(0.8).timeout
+	
+	if not Input.is_action_pressed("lmb"):
+		is_mining = false
+		return
+	
+	erase_cell(tile_coords)
+	is_mining = false
