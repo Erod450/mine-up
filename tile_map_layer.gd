@@ -3,14 +3,19 @@ extends TileMapLayer
 @export var character_scene: PackedScene
 @export var map_width: int = 100
 @export var map_height: int = -100
-@export var noise_frequency: float = 0.1
-@export var falloff_power: float = -0.2
+@export var noise_frequency: float = 0.075
+@export var noise_lacunarity: float = 1.75
+@export var falloff_power: float = -0.19
 
-@export var lava_speed = 0.5
+@export var lava_speed = 0
 @export var lava_speed_increment = 0.1
 
 @onready var lava: Area2D = $"../CollisionShape2D"
 @onready var lava_timer: Timer = $"../CollisionShape2D/Timer"
+
+var mining_time: float = 0.5
+var ore_noise_frequency:float = 0.18
+var ore_noise_octave: int = 2
 
 var atls_id = 0
 var ground: Vector2i = Vector2i(0, 0)
@@ -19,14 +24,17 @@ var support: Vector2i = Vector2i(2, 0)
 
 var left_edge: int = 0
 var right_edge: int = map_width
+var bottom_edge: int = -1
 var map_center: int = map_width/2
 
 var noise: FastNoiseLite = FastNoiseLite.new()
+var ore_noise: FastNoiseLite = FastNoiseLite.new()
 
 var is_mining: bool = false
 
 func _ready() -> void:
 	_setup_noise()
+	setup_ore_noise()
 	generate_map()
 	spawn_player()
 
@@ -34,11 +42,19 @@ func _setup_noise() -> void:
 	noise.seed = randi()
 	noise.noise_type = FastNoiseLite.TYPE_CELLULAR
 	noise.frequency = noise_frequency
+	noise.fractal_lacunarity = noise_lacunarity
+
+func setup_ore_noise():
+	ore_noise.seed = randi()
+	ore_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	ore_noise.frequency = ore_noise_frequency
+	ore_noise.fractal_octaves = ore_noise_octave
 
 func generate_map():
 	for x in range(map_width):
 		for y in range(map_height, 0):
 			set_noise_xy(x, y)
+			build_edges()
 	
 	for x in range(map_width):
 		for y in range(map_height, 0):
@@ -48,20 +64,34 @@ func set_noise_xy(x, y):
 	var coords = Vector2i(x, y)
 	
 	var falloff_value: float = setup_width_falloff(x)
+	
+	y *= 2.5
 	var noise_xy_value: float = noise.get_noise_2d(x, y)
+	y /= 2.5
 	
 	var end_noise_value = noise_xy_value + falloff_value * falloff_power
 	
 	#cavern generation
-	if end_noise_value < -0.5:
+	if end_noise_value < -0.55:
 		set_cell(coords, atls_id, ground)
 
 func generate_ores(x, y):
 	var coords = Vector2i(x, y)
-	var chance_number = randf()
+	var ore_noise_xy_value: float = ore_noise.get_noise_2d(x, y)
 	
-	if chance_number < 0.05 and is_tile_occupied(x, y):
+	if ore_noise_xy_value < -0.6 and is_tile_occupied(x, y):
 		set_cell(coords, atls_id, ore)
+
+func build_edges():
+	for x in map_width:
+		var coords = Vector2i(x, bottom_edge)
+		set_cell(coords, atls_id, ground)
+	
+	for y in range(map_height, 0):
+		var coordsL = Vector2i(left_edge, y)
+		set_cell(coordsL, atls_id, ground)
+		var coordsR = Vector2i(right_edge, y)
+		set_cell(coordsR, atls_id, ground)
 
 func setup_width_falloff(x):
 	var falloff: float
@@ -76,14 +106,14 @@ func is_tile_occupied(x, y):
 	return get_cell_source_id(Vector2i(x, y)) != -1
 
 func spawn_player():
-	var spawn_height = -5
+	var spawn_height = -10
 	var spawn_width = map_center
 	var character = character_scene.instantiate()
 	
 	while is_tile_occupied(spawn_width, spawn_height):
 		spawn_width += 1
 		
-		if spawn_width >= left_edge - 1:
+		if spawn_width >= right_edge - 1:
 			spawn_width = map_center
 			spawn_height -= 1
 	
@@ -103,11 +133,11 @@ func mine_cell():
 	var coords = get_local_mouse_position()
 	var tile_coords = local_to_map(coords)
 
-	if tile_coords.x == right_edge-1 or tile_coords.x == left_edge or is_tile_occupied(tile_coords.x, tile_coords.y) == false:
+	if tile_coords.x == right_edge-1 or tile_coords.x == left_edge or tile_coords.y == bottom_edge or is_tile_occupied(tile_coords.x, tile_coords.y) == false:
 		return
 	
 	is_mining = true
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(mining_time).timeout
 	
 	if not Input.is_action_pressed("lmb"):
 		is_mining = false
@@ -117,10 +147,15 @@ func mine_cell():
 	is_mining = false
 
 func build_cell():
-	var coords = get_local_mouse_position()
-	var tile_coords = local_to_map(coords)
+	var mouse_coords = get_local_mouse_position()
+	var tile_coords = local_to_map(mouse_coords)
 	
-	if is_tile_occupied(tile_coords.x, tile_coords.y):
+	var player = get_child(0)
+	var player_coords = player.position
+	var player_tile_coords = local_to_map(player_coords)
+
+	
+	if is_tile_occupied(tile_coords.x, tile_coords.y) or tile_coords == player_tile_coords:
 		return
 	
 	set_cell(tile_coords, atls_id, support)
