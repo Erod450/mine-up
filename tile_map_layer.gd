@@ -12,15 +12,19 @@ extends TileMapLayer
 
 @onready var lava: Area2D = $"../CollisionShape2D"
 @onready var lava_timer: Timer = $"../CollisionShape2D/Timer"
+@onready var oxygen_label: Label = $"../CanvasLayer/oxygen_label"
+@onready var oxygen_timer: Timer = $"../CanvasLayer/Oxygen_timer"
 
 var mining_time: float = 0.5
+var oxygen: int = 60
+
 var ore_noise_frequency:float = 0.18
 var ore_noise_octave: int = 2
 
 var atls_id = 0
 var ground: Vector2i = Vector2i(0, 0)
 var ore: Vector2i = Vector2i(1, 0)
-var support: Vector2i = Vector2i(2, 0)
+var ladder: Vector2i = Vector2i(2, 0)
 
 var left_edge: int = 0
 var right_edge: int = map_width
@@ -33,10 +37,14 @@ var ore_noise: FastNoiseLite = FastNoiseLite.new()
 var is_mining: bool = false
 
 func _ready() -> void:
+	setup_ui()
 	_setup_noise()
 	setup_ore_noise()
 	generate_map()
 	spawn_player()
+
+func setup_ui():
+	update_oxygen()
 
 func _setup_noise() -> void:
 	noise.seed = randi()
@@ -125,7 +133,7 @@ func spawn_player():
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("lmb"):
 		mine_cell()
-		build_cell()
+		build_ladder()
 
 func mine_cell():
 	if is_mining:
@@ -134,7 +142,7 @@ func mine_cell():
 	var coords = get_local_mouse_position()
 	var tile_coords = local_to_map(coords)
 	var player_tile_coords = local_to_map(get_child(0).position)
-	var neighbors_coords: Array[Vector2i] = get_8_neighbors_coords(player_tile_coords, "coords")
+	var neighbors_coords: Array[Vector2i] = get_8_neighbors_coords(player_tile_coords)
 	
 	if tile_coords.x == right_edge-1 or tile_coords.x == left_edge or tile_coords.y == bottom_edge or is_tile_occupied(tile_coords.x, tile_coords.y) == false:
 		return
@@ -148,24 +156,25 @@ func mine_cell():
 		is_mining = false
 		return
 	
+	if get_cell_atlas_coords(tile_coords) == ore:
+		oxygen += 5
+		update_oxygen()
+	
 	erase_cell(tile_coords)
+
+	
 	is_mining = false
 
-func build_cell():
+func build_ladder():
 	var mouse_coords = get_local_mouse_position()
 	var tile_coords = local_to_map(mouse_coords)
 	
-	var player = get_child(0)
-	var player_coords = player.position
-	var player_tile_coords = local_to_map(player_coords)
-
-	
-	if is_tile_occupied(tile_coords.x, tile_coords.y) or tile_coords == player_tile_coords:
+	if is_tile_occupied(tile_coords.x, tile_coords.y) or (get_bottom_side_type(tile_coords) != ground and get_bottom_side_type(tile_coords) != ladder and get_bottom_side_type(tile_coords) != ore):
 		return
 	
-	set_cell(tile_coords, atls_id, support)
+	set_cell(tile_coords, atls_id, ladder)
 
-func get_8_neighbors_coords(tile_coords: Vector2i, type: String):
+func get_8_neighbors_coords(tile_coords: Vector2i):
 	var neighbors_coords: Array[Vector2i] = []
 	#var neighbors_types: Array[Vector2i] = []
 	
@@ -181,12 +190,12 @@ func get_8_neighbors_coords(tile_coords: Vector2i, type: String):
 	]
 	for direction in directions: 
 		neighbors_coords.append(get_neighbor_cell(tile_coords, direction))
+	return neighbors_coords
 	
-	if type == "coords":
-		return neighbors_coords
-	#if type == "types":
-		#pass
-	
+func get_bottom_side_type(tile_coords):
+	var bottom_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_BOTTOM_SIDE)
+	var bottom_tile = get_cell_atlas_coords(bottom_coords)
+	return bottom_tile
 
 func _on_collision_shape_2d_body_entered(body: Node2D) -> void:
 	death(body)
@@ -195,5 +204,14 @@ func _on_timer_timeout() -> void:
 	lava.position.y -= lava_speed
 
 func death(body):
-	print("umřel jsem")
 	body.queue_free()
+
+func _on_oxygen_timer_timeout() -> void:
+	oxygen -= 1
+	update_oxygen()
+	if oxygen <= 0:
+		death(get_child(0))
+		oxygen_timer.stop()
+
+func update_oxygen():
+	oxygen_label.text = str(oxygen)

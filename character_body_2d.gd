@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @onready var tilemap: TileMapLayer = get_parent()
 
-const SPEED = 150.0
+const SPEED = 100.0
 const JUMP_VELOCITY = -250.0
 
 var ladder_tile: Vector2i = Vector2i(2, 0) 

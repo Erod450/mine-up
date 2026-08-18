@@ -22,23 +22,7 @@ custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_lquwl")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_01piv"]
-size = Vector2(3631, 652)
-
-[sub_resource type="Gradient" id="Gradient_6qx4q"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.7315674)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gyc6d"]
-frequency = 0.0236
-fractal_octaves = 2
-cellular_jitter = 1.25
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g7b7a"]
-width = 200
-height = 200
-noise = SubResource("FastNoiseLite_gyc6d")
-color_ramp = SubResource("Gradient_6qx4q")
+size = Vector2(4472, 652)
 
 [node name="Main" type="Node2D" unique_id=634432744]
 
@@ -48,16 +32,16 @@ script = ExtResource("1_ig7tw")
 character_scene = ExtResource("3_h2yge")
 
 [node name="CollisionShape2D" type="Area2D" parent="." unique_id=701098608]
+visible = false
 collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D" unique_id=1505408963]
-position = Vector2(489.5, 326)
+position = Vector2(1802, 334)
 shape = SubResource("RectangleShape2D_01piv")
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1836052191]
-visible = false
-position = Vector2(489.99994, 319.5)
+position = Vector2(1785, 335)
 scale = Vector2(3.618, 0.639)
 texture = ExtResource("4_1bvp3")
 
@@ -65,12 +49,18 @@ texture = ExtResource("4_1bvp3")
 wait_time = 0.05
 autostart = true
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=639807234]
-offset_left = -2011.0
-offset_top = -2043.0
-offset_right = -11.0
-offset_bottom = -16.0
-texture = SubResource("NoiseTexture2D_g7b7a")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1938989821]
+
+[node name="oxygen_label" type="Label" parent="CanvasLayer" unique_id=655251691]
+offset_left = 34.0
+offset_top = 30.0
+offset_right = 165.0
+offset_bottom = 118.0
+theme_override_font_sizes/font_size = 64
+
+[node name="Oxygen_timer" type="Timer" parent="CanvasLayer" unique_id=923378202]
+autostart = true
 
 [connection signal="body_entered" from="CollisionShape2D" to="TileMapLayer" method="_on_collision_shape_2d_body_entered"]
 [connection signal="timeout" from="CollisionShape2D/Timer" to="TileMapLayer" method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Oxygen_timer" to="TileMapLayer" method="_on_oxygen_timer_timeout"]
