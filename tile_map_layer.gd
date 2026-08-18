@@ -7,8 +7,8 @@ extends TileMapLayer
 @export var noise_lacunarity: float = 1.75
 @export var falloff_power: float = -0.19
 
-@export var lava_speed = 0
-@export var lava_speed_increment = 0.1
+@export var lava_speed: float = 0
+@export var lava_speed_increment: float = 0.1
 
 @onready var lava: Area2D = $"../CollisionShape2D"
 @onready var lava_timer: Timer = $"../CollisionShape2D/Timer"
@@ -134,13 +134,12 @@ func mine_cell():
 	var coords = get_local_mouse_position()
 	var tile_coords = local_to_map(coords)
 	var player_tile_coords = local_to_map(get_child(0).position)
-	var neighbors_coords: Array[Vector2i] = get_8_neighbors_coords(player_tile_coords)
+	var neighbors_coords: Array[Vector2i] = get_8_neighbors_coords(player_tile_coords, "coords")
 	
 	if tile_coords.x == right_edge-1 or tile_coords.x == left_edge or tile_coords.y == bottom_edge or is_tile_occupied(tile_coords.x, tile_coords.y) == false:
 		return
 	if tile_coords not in neighbors_coords:
 		return
-	
 	
 	is_mining = true
 	await get_tree().create_timer(mining_time).timeout
@@ -166,12 +165,13 @@ func build_cell():
 	
 	set_cell(tile_coords, atls_id, support)
 
-func get_8_neighbors_coords(tile_coords: Vector2i):
-	var neighbors: Array[Vector2i] = []
+func get_8_neighbors_coords(tile_coords: Vector2i, type: String):
+	var neighbors_coords: Array[Vector2i] = []
+	#var neighbors_types: Array[Vector2i] = []
 	
 	var directions: Array[TileSet.CellNeighbor] = [
-		TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE,
 		TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER,
+		TileSet.CELL_NEIGHBOR_RIGHT_SIDE,
 		TileSet.CELL_NEIGHBOR_BOTTOM_SIDE,
 		TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER,
 		TileSet.CELL_NEIGHBOR_LEFT_SIDE,
@@ -180,8 +180,13 @@ func get_8_neighbors_coords(tile_coords: Vector2i):
 		TileSet.CELL_NEIGHBOR_TOP_RIGHT_CORNER
 	]
 	for direction in directions: 
-		neighbors.append(get_neighbor_cell(tile_coords, direction))
-	return neighbors
+		neighbors_coords.append(get_neighbor_cell(tile_coords, direction))
+	
+	if type == "coords":
+		return neighbors_coords
+	#if type == "types":
+		#pass
+	
 
 func _on_collision_shape_2d_body_entered(body: Node2D) -> void:
 	death(body)

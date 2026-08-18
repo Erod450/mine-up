@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://bol70idcnfw1d" path="res://adsf.png" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://dn1v3yb8udouy" path="res://tile_map_layer.gd" id="1_ig7tw"]
-[ext_resource type="Texture2D" uid="uid://e6m7gi6ijie2" path="res://box1.png" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bbw7cohinm2da" path="res://character_body_2d.tscn" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://cbtnw5pftgynd" path="res://1000_F_670746280_xP3TMY2MrieiFBWWjE00QlVGTel2uVDh-1830395652.jpg" id="4_1bvp3"]
 
@@ -14,16 +13,13 @@ texture = ExtResource("1_1bvp3")
 1:0/0 = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
 2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7mycd"]
-texture = ExtResource("2_lquwl")
-0:0/0 = 0
+2:0/0/custom_data_0 = true
 
 [sub_resource type="TileSet" id="TileSet_ig7tw"]
 physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "is_ladder"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_lquwl")
-sources/1 = SubResource("TileSetAtlasSource_7mycd")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_01piv"]
 size = Vector2(3631, 652)
