@@ -77,9 +77,10 @@ func set_noise_xy(x, y):
 
 func generate_ores(x, y):
 	var coords = Vector2i(x, y)
-	var ore_noise_xy_value: float = ore_noise.get_noise_2d(x, y)
+	var oxygen_noise = ore_noise.duplicate()
+	var oxygen_noise_xy: float = oxygen_noise.get_noise_2d(x, y)
 	
-	if ore_noise_xy_value < -0.6 and is_tile_occupied(x, y):
+	if oxygen_noise_xy < -0.6 and is_tile_occupied(x, y):
 		set_cell(coords, atls_id, ore)
 
 func build_edges():
@@ -132,9 +133,14 @@ func mine_cell():
 	
 	var coords = get_local_mouse_position()
 	var tile_coords = local_to_map(coords)
-
+	var player_tile_coords = local_to_map(get_child(0).position)
+	var neighbors_coords: Array[Vector2i] = get_8_neighbors_coords(player_tile_coords)
+	
 	if tile_coords.x == right_edge-1 or tile_coords.x == left_edge or tile_coords.y == bottom_edge or is_tile_occupied(tile_coords.x, tile_coords.y) == false:
 		return
+	if tile_coords not in neighbors_coords:
+		return
+	
 	
 	is_mining = true
 	await get_tree().create_timer(mining_time).timeout
@@ -159,6 +165,23 @@ func build_cell():
 		return
 	
 	set_cell(tile_coords, atls_id, support)
+
+func get_8_neighbors_coords(tile_coords: Vector2i):
+	var neighbors: Array[Vector2i] = []
+	
+	var directions: Array[TileSet.CellNeighbor] = [
+		TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE,
+		TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER,
+		TileSet.CELL_NEIGHBOR_BOTTOM_SIDE,
+		TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER,
+		TileSet.CELL_NEIGHBOR_LEFT_SIDE,
+		TileSet.CELL_NEIGHBOR_TOP_LEFT_CORNER,
+		TileSet.CELL_NEIGHBOR_TOP_SIDE,
+		TileSet.CELL_NEIGHBOR_TOP_RIGHT_CORNER
+	]
+	for direction in directions: 
+		neighbors.append(get_neighbor_cell(tile_coords, direction))
+	return neighbors
 
 func _on_collision_shape_2d_body_entered(body: Node2D) -> void:
 	death(body)
