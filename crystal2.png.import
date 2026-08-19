@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsr2afdp6bers"
-path="res://.godot/imported/atzlas.png-0dfd59bc9aeb3fb8f3ae5dba1f99b266.ctex"
+uid="uid://dy1yuh3usxeh5"
+path="res://.godot/imported/crystal2.png-0f6cc119916e93b1e3af3cd6d57ee38c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://atzlas.png"
-dest_files=["res://.godot/imported/atzlas.png-0dfd59bc9aeb3fb8f3ae5dba1f99b266.ctex"]
+source_file="res://crystal2.png"
+dest_files=["res://.godot/imported/crystal2.png-0f6cc119916e93b1e3af3cd6d57ee38c.ctex"]
 
 [params]
 

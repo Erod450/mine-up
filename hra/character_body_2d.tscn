@@ -1,22 +1,23 @@
 [gd_scene format=3 uid="uid://bbw7cohinm2da"]
 
-[ext_resource type="Script" uid="uid://rqsujiolbtd4" path="res://character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="Script" uid="uid://rqsujiolbtd4" path="res://hra/character_body_2d.gd" id="1_ij6vw"]
 [ext_resource type="Texture2D" uid="uid://bypbq6ioplwya" path="res://icon.svg" id="2_ghijl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ij6vw"]
-size = Vector2(14, 14)
+[sub_resource type="CircleShape2D" id="CircleShape2D_0y0qs"]
+radius = 60.033325
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=469188582]
+scale = Vector2(0.25, 0.25)
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_ij6vw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1075946043]
-shape = SubResource("RectangleShape2D_ij6vw")
+shape = SubResource("CircleShape2D_0y0qs")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=560249854]
-scale = Vector2(0.125, 0.125)
+position = Vector2(2.1457672e-06, 3.3080578e-06)
 texture = ExtResource("2_ghijl")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1340416543]
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)

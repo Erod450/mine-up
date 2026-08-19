@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bol70idcnfw1d"
-path="res://.godot/imported/adsf.png-0c156420313df99f0607e1546bec256b.ctex"
+uid="uid://csxchxd14xchi"
+path="res://.godot/imported/crystal cave tiles.png-b76bb02b431cf07a3a67f62bb84ef8ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://adsf.png"
-dest_files=["res://.godot/imported/adsf.png-0c156420313df99f0607e1546bec256b.ctex"]
+source_file="res://crystal cave tiles.png"
+dest_files=["res://.godot/imported/crystal cave tiles.png-b76bb02b431cf07a3a67f62bb84ef8ac.ctex"]
 
 [params]
 

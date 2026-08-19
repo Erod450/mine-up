@@ -21,10 +21,15 @@ var oxygen: int = 60
 var ore_noise_frequency:float = 0.18
 var ore_noise_octave: int = 2
 
-var atls_id = 0
-var ground: Vector2i = Vector2i(0, 0)
-var ore: Vector2i = Vector2i(1, 0)
-var ladder: Vector2i = Vector2i(2, 0)
+var crystal_tileset_id = 0
+
+var ground: Vector2i = Vector2i(3, 1)
+var ore: Vector2i = Vector2i(-1, -1)
+var ladder: Vector2i = Vector2i(9, 3)
+
+var all_cave_tiles: Array[Vector2i] = [Vector2i(2,0), Vector2i(3,0), Vector2i(4,0)]
+var ground_tiles: Array[Vector2i] = [Vector2i(2,0), Vector2i(3,0), Vector2i(4,0)]
+var crystal_tiles: Array[Vector2i]
 
 var left_edge: int = 0
 var right_edge: int = map_width
@@ -39,6 +44,7 @@ var is_mining: bool = false
 func _ready() -> void:
 	setup_ui()
 	_setup_noise()
+	setup_tile_lists()
 	setup_ore_noise()
 	generate_map()
 	spawn_player()
@@ -58,17 +64,37 @@ func setup_ore_noise():
 	ore_noise.frequency = ore_noise_frequency
 	ore_noise.fractal_octaves = ore_noise_octave
 
+func setup_tile_lists():
+	find_custom_data_tiles("crystal_tile", crystal_tiles)
+	
+func find_custom_data_tiles(tile_type, tile_array):
+	var source := tile_set.get_source(crystal_tileset_id) as TileSetAtlasSource
+	for tile in source.get_tiles_count():
+		var atlas_coords: Vector2i = source.get_tile_id(tile)
+		var data: TileData = source.get_tile_data(atlas_coords, 0)
+		if data: 
+			print(atlas_coords)
+		if data and data.get_custom_data(tile_type):
+			tile_array.append(atlas_coords)
+
 func generate_map():
-	for x in range(map_width):
-		for y in range(map_height, 0):
-			set_noise_xy(x, y)
-			build_edges()
+	var cave_tiles: Array[Vector2i] = []
 	
 	for x in range(map_width):
 		for y in range(map_height, 0):
-			generate_ores(x, y)
+			if tile_exists_xy(x, y):
+				cave_tiles.append(Vector2i(x, y))
+			build_edges()
+	
+	set_cells_terrain_connect(cave_tiles, crystal_tileset_id, 0)
+	
+	for x in range(map_width):
+		for y in range(map_height, 0):
+			generate_crystals(x, y)
+			
+			#generate_ores(x, y)
 
-func set_noise_xy(x, y):
+func tile_exists_xy(x, y):
 	var coords = Vector2i(x, y)
 	
 	var falloff_value: float = setup_width_falloff(x)
@@ -79,28 +105,34 @@ func set_noise_xy(x, y):
 	
 	var end_noise_value = noise_xy_value + falloff_value * falloff_power
 	
-	#cavern generation
-	if end_noise_value < -0.55:
-		set_cell(coords, atls_id, ground)
+	return end_noise_value < -0.55
 
+func generate_crystals(x, y):
+	var coords = Vector2i(x, y)
+	var rndm_chance = randf()
+	if get_bottom_side_type(coords) in ground_tiles:
+		if rndm_chance <= 0.1:
+			var crystal_tile = crystal_tiles.pick_random()
+			set_cell(coords, crystal_tileset_id, crystal_tile)
+	
 func generate_ores(x, y):
 	var coords = Vector2i(x, y)
 	var oxygen_noise = ore_noise.duplicate()
 	var oxygen_noise_xy: float = oxygen_noise.get_noise_2d(x, y)
 	
 	if oxygen_noise_xy < -0.6 and is_tile_occupied(x, y):
-		set_cell(coords, atls_id, ore)
+		set_cell(coords, crystal_tileset_id, ore)
 
 func build_edges():
 	for x in map_width:
 		var coords = Vector2i(x, bottom_edge)
-		set_cell(coords, atls_id, ground)
+		set_cell(coords, crystal_tileset_id, ground)
 	
 	for y in range(map_height, 0):
 		var coordsL = Vector2i(left_edge, y)
-		set_cell(coordsL, atls_id, ground)
+		set_cell(coordsL, crystal_tileset_id, ground)
 		var coordsR = Vector2i(right_edge, y)
-		set_cell(coordsR, atls_id, ground)
+		set_cell(coordsR, crystal_tileset_id, ground)
 
 func setup_width_falloff(x):
 	var falloff: float
@@ -160,8 +192,7 @@ func mine_cell():
 		oxygen += 5
 		update_oxygen()
 	
-	erase_cell(tile_coords)
-
+	set_cells_terrain_connect([tile_coords], 0, -1)
 	
 	is_mining = false
 
@@ -169,10 +200,11 @@ func build_ladder():
 	var mouse_coords = get_local_mouse_position()
 	var tile_coords = local_to_map(mouse_coords)
 	
-	if is_tile_occupied(tile_coords.x, tile_coords.y) or (get_bottom_side_type(tile_coords) != ground and get_bottom_side_type(tile_coords) != ladder and get_bottom_side_type(tile_coords) != ore):
+	if is_tile_occupied(tile_coords.x, tile_coords.y):
 		return
 	
-	set_cell(tile_coords, atls_id, ladder)
+	if get_bottom_side_type(tile_coords) in ground_tiles or get_bottom_side_type(tile_coords) == ladder: # or get_bottom_side_type(tile_coords) == ore:
+		set_cell(tile_coords, crystal_tileset_id, ladder)
 
 func get_8_neighbors_coords(tile_coords: Vector2i):
 	var neighbors_coords: Array[Vector2i] = []

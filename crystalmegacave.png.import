@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbtnw5pftgynd"
-path="res://.godot/imported/1000_F_670746280_xP3TMY2MrieiFBWWjE00QlVGTel2uVDh-1830395652.jpg-3f795ab60612093dbec7d6f003baa811.ctex"
+uid="uid://cygy1xavvn2l8"
+path="res://.godot/imported/crystalmegacave.png-212dc208ecc9f6a2b38334f399aed445.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://1000_F_670746280_xP3TMY2MrieiFBWWjE00QlVGTel2uVDh-1830395652.jpg"
-dest_files=["res://.godot/imported/1000_F_670746280_xP3TMY2MrieiFBWWjE00QlVGTel2uVDh-1830395652.jpg-3f795ab60612093dbec7d6f003baa811.ctex"]
+source_file="res://crystalmegacave.png"
+dest_files=["res://.godot/imported/crystalmegacave.png-212dc208ecc9f6a2b38334f399aed445.ctex"]
 
 [params]
 
