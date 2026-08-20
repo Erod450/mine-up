@@ -656,7 +656,6 @@ script = ExtResource("2_smidn")
 character_scene = ExtResource("3_waevm")
 
 [node name="CollisionShape2D" type="Area2D" parent="." unique_id=701098608]
-visible = false
 collision_layer = 2
 collision_mask = 2
 
