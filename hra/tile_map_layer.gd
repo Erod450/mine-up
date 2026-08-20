@@ -7,7 +7,7 @@ extends TileMapLayer
 @export var noise_lacunarity: float = 1.75
 @export var falloff_power: float = -0.19
 
-@export var lava_speed: float = 0
+@export var lava_speed: float = 0.5
 @export var lava_speed_increment: float = 0.1
 
 @onready var lava: Area2D = $"../CollisionShape2D"
@@ -23,13 +23,15 @@ var ore_noise_octave: int = 2
 
 var crystal_tileset_id = 0
 
+##tile types variables
 var ground: Vector2i = Vector2i(3, 1)
 var ore: Vector2i = Vector2i(-1, -1)
 var ladder: Vector2i = Vector2i(9, 3)
 
-var all_cave_tiles: Array[Vector2i] = [Vector2i(2,0), Vector2i(3,0), Vector2i(4,0)]
-var ground_tiles: Array[Vector2i] = [Vector2i(2,0), Vector2i(3,0), Vector2i(4,0)]
+var all_cave_tiles: Array[Vector2i]
+var ground_tiles: Array[Vector2i]
 var crystal_tiles: Array[Vector2i]
+##tile types variables
 
 var left_edge: int = 0
 var right_edge: int = map_width
@@ -66,14 +68,14 @@ func setup_ore_noise():
 
 func setup_tile_lists():
 	find_custom_data_tiles("crystal_tile", crystal_tiles)
+	find_custom_data_tiles("cave_tile", all_cave_tiles)
+	find_custom_data_tiles("ground_tile", ground_tiles)
 	
 func find_custom_data_tiles(tile_type, tile_array):
 	var source := tile_set.get_source(crystal_tileset_id) as TileSetAtlasSource
 	for tile in source.get_tiles_count():
 		var atlas_coords: Vector2i = source.get_tile_id(tile)
 		var data: TileData = source.get_tile_data(atlas_coords, 0)
-		if data: 
-			print(atlas_coords)
 		if data and data.get_custom_data(tile_type):
 			tile_array.append(atlas_coords)
 
@@ -203,7 +205,7 @@ func build_ladder():
 	if is_tile_occupied(tile_coords.x, tile_coords.y):
 		return
 	
-	if get_bottom_side_type(tile_coords) in ground_tiles or get_bottom_side_type(tile_coords) == ladder: # or get_bottom_side_type(tile_coords) == ore:
+	if get_bottom_side_type(tile_coords) in all_cave_tiles or get_bottom_side_type(tile_coords) == ladder: # or get_bottom_side_type(tile_coords) == ore:
 		set_cell(tile_coords, crystal_tileset_id, ladder)
 
 func get_8_neighbors_coords(tile_coords: Vector2i):
