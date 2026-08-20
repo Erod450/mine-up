@@ -7,7 +7,7 @@ extends TileMapLayer
 @export var noise_lacunarity: float = 1.75
 @export var falloff_power: float = -0.19
 
-@export var lava_speed: float = 0
+@export var lava_speed: float = 0.5
 @export var lava_speed_increment: float = 0.1
 
 @onready var lava: Area2D = $"../CollisionShape2D"
@@ -16,20 +16,17 @@ extends TileMapLayer
 @onready var oxygen_timer: Timer = $"../CanvasLayer/Oxygen_timer"
 
 var mining_time: float = 0.5
+var fragile_breaking_time: float = 0.1
 var oxygen: int = 60
 
 var ore_noise_frequency:float = 0.18
 var ore_noise_octave: int = 2
 
-var crystal_tileset_id = 0
+var crystal_tileset_id: int = 0
 
+##tile types variables
 var ground: Vector2i = Vector2i(3, 1)
-var ore: Vector2i = Vector2i(-1, -1)
-var ladder: Vector2i = Vector2i(9, 3)
-
-var all_cave_tiles: Array[Vector2i] = [Vector2i(2,0), Vector2i(3,0), Vector2i(4,0)]
-var ground_tiles: Array[Vector2i] = [Vector2i(2,0), Vector2i(3,0), Vector2i(4,0)]
-var crystal_tiles: Array[Vector2i]
+##tile types variables
 
 var left_edge: int = 0
 var right_edge: int = map_width
@@ -65,15 +62,20 @@ func setup_ore_noise():
 	ore_noise.fractal_octaves = ore_noise_octave
 
 func setup_tile_lists():
-	find_custom_data_tiles("crystal_tile", crystal_tiles)
+	find_custom_data_tiles("crystal_tile", Global.crystal_tiles)
+	find_custom_data_tiles("cave_tile", Global.all_cave_tiles)
+	find_custom_data_tiles("ground_tile", Global.ground_tiles)
+	find_custom_data_tiles("fragile_tile", Global.fragile_tiles)
+	find_custom_data_tiles("ladder_tile", Global.ladder_tiles)
+	find_custom_data_tiles("oxygen_plant", Global.oxygen_plants)
+	
+	Global.background_tiles = Global.crystal_tiles + Global.oxygen_plants + Global.no_tiles
 	
 func find_custom_data_tiles(tile_type, tile_array):
 	var source := tile_set.get_source(crystal_tileset_id) as TileSetAtlasSource
 	for tile in source.get_tiles_count():
 		var atlas_coords: Vector2i = source.get_tile_id(tile)
 		var data: TileData = source.get_tile_data(atlas_coords, 0)
-		if data: 
-			print(atlas_coords)
 		if data and data.get_custom_data(tile_type):
 			tile_array.append(atlas_coords)
 
@@ -91,6 +93,7 @@ func generate_map():
 	for x in range(map_width):
 		for y in range(map_height, 0):
 			generate_crystals(x, y)
+			generate_plants(x, y)
 			
 			#generate_ores(x, y)
 
@@ -110,18 +113,30 @@ func tile_exists_xy(x, y):
 func generate_crystals(x, y):
 	var coords = Vector2i(x, y)
 	var rndm_chance = randf()
-	if get_bottom_side_type(coords) in ground_tiles:
+	if get_bottom_side_type(coords) in Global.ground_tiles:
 		if rndm_chance <= 0.1:
-			var crystal_tile = crystal_tiles.pick_random()
+			var crystal_tile = Global.crystal_tiles.pick_random()
 			set_cell(coords, crystal_tileset_id, crystal_tile)
+
+func generate_plants(x, y):
+	generate_oxygen_plants(x, y)
 	
+
+func generate_oxygen_plants(x, y):
+	var coords = Vector2i(x, y)
+	var rndm_chance = randf()
+	if get_bottom_side_type(coords) in Global.ground_tiles and check_space_over(6, coords):
+		if rndm_chance <= 0.1:
+			var oxygen_plant = Global.oxygen_plants.pick_random()
+			set_cell(coords, crystal_tileset_id, oxygen_plant)
+
 func generate_ores(x, y):
 	var coords = Vector2i(x, y)
 	var oxygen_noise = ore_noise.duplicate()
 	var oxygen_noise_xy: float = oxygen_noise.get_noise_2d(x, y)
 	
-	if oxygen_noise_xy < -0.6 and is_tile_occupied(x, y):
-		set_cell(coords, crystal_tileset_id, ore)
+	#if oxygen_noise_xy < -0.6 and is_tile_occupied(x, y):
+		#set_cell(coords, crystal_tileset_id, ore)
 
 func build_edges():
 	for x in map_width:
@@ -188,9 +203,12 @@ func mine_cell():
 		is_mining = false
 		return
 	
-	if get_cell_atlas_coords(tile_coords) == ore:
-		oxygen += 5
+	if get_cell_atlas_coords(tile_coords) in Global.oxygen_plants:
+		oxygen += 15
 		update_oxygen()
+	
+	if get_top_side_type(tile_coords) in Global.fragile_tiles:
+		break_logic(tile_coords)
 	
 	set_cells_terrain_connect([tile_coords], 0, -1)
 	
@@ -203,8 +221,8 @@ func build_ladder():
 	if is_tile_occupied(tile_coords.x, tile_coords.y):
 		return
 	
-	if get_bottom_side_type(tile_coords) in ground_tiles or get_bottom_side_type(tile_coords) == ladder: # or get_bottom_side_type(tile_coords) == ore:
-		set_cell(tile_coords, crystal_tileset_id, ladder)
+	if get_bottom_side_type(tile_coords) in Global.all_cave_tiles or get_bottom_side_type(tile_coords) in Global.ladder_tiles: # or get_bottom_side_type(tile_coords) == ore:
+		set_cell(tile_coords, crystal_tileset_id, Global.ladder_tiles.pick_random())
 
 func get_8_neighbors_coords(tile_coords: Vector2i):
 	var neighbors_coords: Array[Vector2i] = []
@@ -223,14 +241,45 @@ func get_8_neighbors_coords(tile_coords: Vector2i):
 	for direction in directions: 
 		neighbors_coords.append(get_neighbor_cell(tile_coords, direction))
 	return neighbors_coords
+
+func break_logic(tile_coords):
+	var top_tile = get_top_side_coords(tile_coords)
+	erase_cell(top_tile)
 	
+	var new_top_tile_coords = get_top_side_coords(top_tile)
+	var new_top_tile_type = get_cell_atlas_coords(new_top_tile_coords)
+	
+	while new_top_tile_type in Global.fragile_tiles:
+		await get_tree().create_timer(fragile_breaking_time).timeout
+		erase_cell(new_top_tile_coords)
+		new_top_tile_coords = get_top_side_coords(new_top_tile_coords)
+		new_top_tile_type = get_cell_atlas_coords(new_top_tile_coords)
+
 func get_bottom_side_type(tile_coords):
 	var bottom_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_BOTTOM_SIDE)
 	var bottom_tile = get_cell_atlas_coords(bottom_coords)
 	return bottom_tile
 
+func get_top_side_type(tile_coords):
+	var top_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_TOP_SIDE)
+	var top_tile = get_cell_atlas_coords(top_coords)
+	return top_tile
+
+func get_top_side_coords(tile_coords):
+	var top_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_TOP_SIDE)
+	return top_coords
+
 func _on_collision_shape_2d_body_entered(body: Node2D) -> void:
 	death(body)
+
+func check_space_over(tile_count, tile_coords):
+	var i: int = 0
+	while i < tile_count:
+		tile_coords = get_top_side_coords(tile_coords)
+		if get_top_side_type(tile_coords) not in Global.no_tiles:
+			return false
+		i += 1
+	return true
 
 func _on_timer_timeout() -> void:
 	lava.position.y -= lava_speed

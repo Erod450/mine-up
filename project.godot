@@ -10,10 +10,14 @@ config_version=5
 
 [application]
 
-config/name="prototype 2"
+config/name="Cataract: Ascend"
 run/main_scene="uid://cwtftb5ha2b25"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://b15242vw4ms5x"
 
 [display]
 
