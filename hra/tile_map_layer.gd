@@ -123,7 +123,7 @@ func generate_map():
 	
 	for x in range(map_width):
 		for y in range(map_height, old_map_height):
-			generate_crystals(x, y)
+			###generate_crystals(x, y)
 			generate_plants(x, y)
 			generate_ores(x, y)
 	
@@ -155,6 +155,10 @@ func generate_crystals(x, y):
 func generate_plants(x, y):
 	generate_oxygen_plants(x, y)
 	generate_roof_plants(x, y)
+	generate_ground_plants(x, y)
+	
+	generate_ground_tile_greenery(x, y)
+	#generate_roof_tile_greenery(x, y)
 
 func generate_oxygen_plants(x, y):
 	var coords = Vector2i(x, y)
@@ -168,9 +172,17 @@ func generate_roof_plants(x, y):
 	var coords = Vector2i(x, y)
 	var rndm_chance = randf()
 	if get_top_side_type(coords) in Global.roof_tiles and check_roof_plant_space(coords):
-		if rndm_chance <= 0.2:
+		if rndm_chance <= 0.4:
 			var roof_plant = Global.roof_plants.pick_random()
 			set_cell(coords, crystal_tileset_id, roof_plant)
+
+func generate_ground_plants(x, y):
+	var coords = Vector2i(x, y)
+	var rndm_chance = randf()
+	if get_bottom_side_type(coords) in Global.ground_tiles and check_ground_plant_space(coords):
+		if rndm_chance <= 0.4:
+			var ground_plant = Global.ground_plants.pick_random()
+			set_cell(coords, crystal_tileset_id, ground_plant)
 
 func generate_ores(x, y):
 	var coords = Vector2i(x, y)
@@ -181,8 +193,20 @@ func generate_ores(x, y):
 		var oxyore_tile = Global.oxyore_tile
 		ore_layer.set_cell(coords, crystal_tileset_id, oxyore_tile)
 
+func generate_ground_tile_greenery(x, y):
+	var coords = Vector2i(x, y)
+	if get_cell_atlas_coords(coords) in Global.ground_tiles:
+		greenery_layer.set_cell(coords, crystal_tileset_id, Vector2i(0,0))
+
+#func generate_roof_tile_greenery(x, y):
+	#var coords = Vector2i(x, y)
+	#if get_cell_atlas_coords(coords) in Global.roof_tiles:
+		#greenery_layer.set_cell(coords, crystal_tileset_id, Vector2i(0,0), 2)
+
+
 func build_background(x,y):
-	background_layer.set_cell(Vector2i(x, y), crystal_tileset_id, Vector2i(3, 0))
+	var random_tile = Global.backgroundLayer_tiles.pick_random()
+	background_layer.set_cell(Vector2i(x, y), crystal_tileset_id, random_tile)
 
 func build_edges():
 	for x in map_width:
@@ -254,6 +278,7 @@ func mine_cell():
 	
 	set_cells_terrain_connect([tile_coords], 0, -1)
 	ore_layer.erase_cell(tile_coords)
+	greenery_layer.erase_cell(tile_coords)
 	
 	is_mining = false
 
@@ -322,9 +347,26 @@ func check_roof_plant_space(coords):
 	TileSet.CELL_NEIGHBOR_TOP_RIGHT_CORNER,
 	]
 
-	if check_space_under(3, coords) and check_no_space_on_sides(coords, sides_for_no_tiles) and check_cave_tiles_on_sides(coords, sides_for_cave_tiles):
+	if check_space_under(2, coords) and check_no_space_on_sides(coords, sides_for_no_tiles) and check_cave_tiles_on_sides(coords, sides_for_cave_tiles):
 		return true
 	return false
+
+func check_ground_plant_space(coords):
+	var sides_for_no_tiles = [
+	TileSet.CELL_NEIGHBOR_RIGHT_SIDE,
+	TileSet.CELL_NEIGHBOR_LEFT_SIDE,
+	TileSet.CELL_NEIGHBOR_TOP_LEFT_SIDE,
+	TileSet.CELL_NEIGHBOR_TOP_RIGHT_SIDE,
+	]
+	
+	var sides_for_cave_tiles = [
+	TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER,
+	TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER,
+	]
+	if check_space_over(2, coords) and check_no_space_on_sides(coords, sides_for_no_tiles) and check_cave_tiles_on_sides(coords, sides_for_cave_tiles):
+		return true
+	return false
+
 
 func check_no_space_on_sides(tile_coords, sides):
 	for side in sides:
