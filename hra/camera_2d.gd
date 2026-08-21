@@ -3,7 +3,7 @@ extends Camera2D
 
 func _ready() -> void:
 	limit_left = 0
-	limit_right = 100 * 32
+	limit_right = 50 * 32
 
 #@export var speed: float = 400.0
 #@export var speed_fast: float = 1000.0
