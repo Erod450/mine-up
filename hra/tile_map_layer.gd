@@ -5,13 +5,16 @@ extends TileMapLayer
 @export var greenery_layer: TileMapLayer
 @export var character_scene: PackedScene
 
-var map_height_increment: int = -100
+@export var ladder_shop_scene: PackedScene
+@export var oxygen_shop_scene: PackedScene
+@export var item_shop_scene: PackedScene
+
+var map_height_increment: int = -20
 var map_width: int = 50
 var map_height: int = map_height_increment
 var old_map_height: int = 0
 var shop_height: int = 5
 var shop_count: int = 0
-
 var shop_pater_indx: int = 0
 
 var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
@@ -20,12 +23,6 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @export var noise_lacunarity: float = 1.75
 @export var falloff_power: float = -0.19
 
-@export var lava_speed: float = 0
-@export var lava_speed_increment: float = 0.1
-
-@export var oxyore_oxygen_increase: int = 10
-@export var oxyplant_oxygen_increase: int = 15
-
 @onready var lava: Area2D = $"../CollisionShape2D"
 @onready var lava_timer: Timer = $"../CollisionShape2D/Timer"
 @onready var oxygen_label: Label = $"../CanvasLayer/oxygen_label"
@@ -33,10 +30,10 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @onready var oxygen_timer: Timer = $"../CanvasLayer/Oxygen_timer"
 @onready var commonore_label: Label = $"../CanvasLayer/commonore_label"
 @onready var rareore_label: Label = $"../CanvasLayer/rareore_label"
+@onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
 
 var mining_time: float = 0.5
-var fragile_breaking_time: float = 0.1
-var oxygen: int = 60
+var fragile_breaking_time: float = 0.2
 
 var ore_noise_frequency:float = 0.18
 var ore_noise_octave: int = 2
@@ -59,6 +56,15 @@ var is_mining: bool = false
 
 var common_ore_count: int = 0
 var rare_ore_count: int = 0
+
+## Balancing features
+var oxygen: int = 60
+var ladder_count: int = 40
+@export var lava_speed: float = 0.7
+@export var lava_speed_increment: float = 0.1
+@export var oxyore_oxygen_increase: int = 15
+@export var oxyplant_oxygen_increase: int = 15
+## Balancing features
 
 var meters: int
 var player: CharacterBody2D
@@ -86,6 +92,7 @@ func setup_ui():
 	update_oxygen()
 	update_meters()
 	update_ores_label()
+	update_ladder_label()
 
 func _setup_noise() -> void:
 	noise.seed = randi()
@@ -109,7 +116,7 @@ func setup_tile_lists():
 	find_custom_data_tiles("roof_tile", Global.roof_tiles)
 	find_custom_data_tiles("ground_plant", Global.ground_plants)
 	
-	Global.background_tiles = Global.crystal_tiles + Global.oxygen_plants + Global.no_tiles
+	Global.background_tiles = Global.crystal_tiles + Global.oxygen_plants + Global.no_tiles + Global.ground_plants
 	
 func find_custom_data_tiles(tile_type, tile_array):
 	var source := tile_set.get_source(crystal_tileset_id) as TileSetAtlasSource
@@ -144,8 +151,27 @@ func generate_map():
 
 func generate_shop():
 	var coords = Vector2i(0, old_map_height-1)
+	
+	add_shop_scene(coords, ladder_shop_scene, Global.shop_ladder_tile)
+	add_shop_scene(coords, oxygen_shop_scene, Global.shop_oxygen_tile)
+	add_shop_scene(coords, item_shop_scene, Global.shop_item_tile)
+
 	set_pattern(coords, shop_pattern)
 
+func add_shop_scene(coords, shop_scene, shop_tile):
+	var shop_tiles: Array[Vector2i]
+	
+	for cell in shop_pattern.get_used_cells():
+		var cell_type: Vector2i = shop_pattern.get_cell_atlas_coords(cell)
+		if cell_type == shop_tile:
+			shop_tiles.append(cell + coords)
+	
+	for slot in shop_tiles:
+		var global_coords = map_to_local(slot) 
+		var shop = shop_scene.instantiate()
+		shop.position = global_coords
+		add_child(shop)
+	
 func tile_exists_xy(x, y):
 	var coords = Vector2i(x, y)
 	
@@ -272,7 +298,7 @@ func spawn_player():
 	var spawn_width = map_center
 	var character = character_scene.instantiate()
 	
-	while is_tile_occupied(spawn_width, spawn_height):
+	while is_tile_occupied(spawn_width, spawn_height) or get_bottom_side_type(Vector2i(spawn_width, spawn_height)) not in Global.ground_tiles:
 		spawn_width += 1
 		
 		if spawn_width >= right_edge - 1:
@@ -341,17 +367,28 @@ func mine_drops(tile_coords):
 		update_oxygen()
 	
 	if get_top_side_type(tile_coords) in Global.fragile_tiles:
-		break_logic(tile_coords)
+		ground_break_logic(tile_coords)
+	
+	if get_bottom_side_type(tile_coords) in Global.fragile_tiles and get_bottom_side_type(tile_coords) not in Global.ladder_tiles:
+		roof_break_logic(tile_coords)
 
 func build_ladder():
 	var mouse_coords = get_local_mouse_position()
 	var tile_coords = local_to_map(mouse_coords)
 	
-	if is_tile_occupied(tile_coords.x, tile_coords.y):
+	if get_cell_atlas_coords(tile_coords) in Global.roof_plants or get_cell_atlas_coords(tile_coords) in Global.ground_plants:
+		pass
+	elif is_tile_occupied(tile_coords.x, tile_coords.y):
+		return
+		
+	if ladder_count <= 0:
 		return
 	
-	if get_bottom_side_type(tile_coords) in Global.all_cave_tiles or get_bottom_side_type(tile_coords) in Global.ladder_tiles: # or get_bottom_side_type(tile_coords) == ore:
+	if get_bottom_side_type(tile_coords) in Global.all_cave_tiles or get_bottom_side_type(tile_coords) in Global.ladder_tiles:
 		set_cell(tile_coords, crystal_tileset_id, Global.ladder_tiles.pick_random())
+		
+		ladder_count -= 1
+		update_ladder_label()
 
 func get_8_neighbors_coords(tile_coords: Vector2i):
 	var neighbors_coords: Array[Vector2i] = []
@@ -370,7 +407,7 @@ func get_8_neighbors_coords(tile_coords: Vector2i):
 		neighbors_coords.append(get_neighbor_cell(tile_coords, direction))
 	return neighbors_coords
 
-func break_logic(tile_coords):
+func ground_break_logic(tile_coords):
 	var top_tile = get_top_side_coords(tile_coords)
 	erase_cell(top_tile)
 	
@@ -382,6 +419,10 @@ func break_logic(tile_coords):
 		erase_cell(new_top_tile_coords)
 		new_top_tile_coords = get_top_side_coords(new_top_tile_coords)
 		new_top_tile_type = get_cell_atlas_coords(new_top_tile_coords)
+
+func roof_break_logic(tile_coords):
+	var bottom_tile = get_bottom_side_coords(tile_coords)
+	erase_cell(bottom_tile)
 
 func check_roof_plant_space(coords):
 	var sides_for_no_tiles = [
@@ -504,3 +545,6 @@ func commonore_label_update():
 
 func rareore_label_update():
 	rareore_label.text = str(rare_ore_count)
+
+func update_ladder_label():
+	ladder_label.text = str(ladder_count)

@@ -17,10 +17,15 @@ var obsidian_tile:Vector2i = Vector2i(0,30)
 
 var ore_tile: Vector2i = Vector2i(0, 0)
 var oxyore_tile: Vector2i = Vector2i(0, 0)
+
 #var commonore_tile: Vector2i = Vector2i(0, 0)
 #var rareore_tile: Vector2i = Vector2i(0, 0)
 #var legendaryore_tile: Vector2i = Vector2i(0, 0)
 
 var no_tiles: Array[Vector2i] = [Vector2i(-1, -1)]
+
+var shop_ladder_tile: Vector2i = Vector2i(2,6)
+var shop_oxygen_tile: Vector2i = Vector2i(3,6)
+var shop_item_tile: Vector2i = Vector2i(4,6)
 
 var background_tiles: Array[Vector2i]
