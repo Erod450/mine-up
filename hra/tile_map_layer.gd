@@ -2,7 +2,8 @@ extends TileMapLayer
 
 @export var character_scene: PackedScene
 @export var map_width: int = 100
-@export var map_height: int = -100
+@export var map_height: int = -10
+@export var old_map_height: int = 0
 @export var noise_frequency: float = 0.075
 @export var noise_lacunarity: float = 1.75
 @export var falloff_power: float = -0.19
@@ -43,7 +44,7 @@ func _ready() -> void:
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
-	generate_map()
+	infinite_generation()
 	spawn_player()
 
 func setup_ui():
@@ -83,7 +84,7 @@ func generate_map():
 	var cave_tiles: Array[Vector2i] = []
 	
 	for x in range(map_width):
-		for y in range(map_height, 0):
+		for y in range(map_height, old_map_height):
 			if tile_exists_xy(x, y):
 				cave_tiles.append(Vector2i(x, y))
 			build_edges()
@@ -91,14 +92,21 @@ func generate_map():
 	set_cells_terrain_connect(cave_tiles, crystal_tileset_id, 0)
 	
 	for x in range(map_width):
-		for y in range(map_height, 0):
+		for y in range(map_height, old_map_height):
 			generate_crystals(x, y)
 			generate_plants(x, y)
 			
 			#generate_ores(x, y)
 
+func infinite_generation():
+	while true: 
+		generate_map()
+		old_map_height = map_height
+		map_height -= 10
+		await get_tree().create_timer(3).timeout
+
+
 func tile_exists_xy(x, y):
-	var coords = Vector2i(x, y)
 	
 	var falloff_value: float = setup_width_falloff(x)
 	
@@ -120,7 +128,6 @@ func generate_crystals(x, y):
 
 func generate_plants(x, y):
 	generate_oxygen_plants(x, y)
-	
 
 func generate_oxygen_plants(x, y):
 	var coords = Vector2i(x, y)
