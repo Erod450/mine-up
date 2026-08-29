@@ -1,24 +1,39 @@
 extends TileMapLayer
 
+@export var background_layer: TileMapLayer
+@export var ore_layer: TileMapLayer
+@export var greenery_layer: TileMapLayer
 @export var character_scene: PackedScene
-@export var map_width: int = 100
-@export var map_height: int = -10
-@export var old_map_height: int = 0
+
+@export var ladder_shop_scene: PackedScene
+@export var oxygen_shop_scene: PackedScene
+@export var item_shop_scene: PackedScene
+
+var map_height_increment: int = -20
+var map_width: int = 50
+var map_height: int = map_height_increment
+var old_map_height: int = 0
+var shop_height: int = 5
+var shop_count: int = 0
+var shop_pater_indx: int = 0
+
+var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
+
 @export var noise_frequency: float = 0.075
 @export var noise_lacunarity: float = 1.75
 @export var falloff_power: float = -0.19
 
-@export var lava_speed: float = 0.5
-@export var lava_speed_increment: float = 0.1
-
 @onready var lava: Area2D = $"../CollisionShape2D"
 @onready var lava_timer: Timer = $"../CollisionShape2D/Timer"
 @onready var oxygen_label: Label = $"../CanvasLayer/oxygen_label"
+@onready var meters_label: Label = $"../CanvasLayer/meters_label"
 @onready var oxygen_timer: Timer = $"../CanvasLayer/Oxygen_timer"
+@onready var commonore_label: Label = $"../CanvasLayer/commonore_label"
+@onready var rareore_label: Label = $"../CanvasLayer/rareore_label"
+@onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
 
 var mining_time: float = 0.5
-var fragile_breaking_time: float = 0.1
-var oxygen: int = 60
+var fragile_breaking_time: float = 0.2
 
 var ore_noise_frequency:float = 0.18
 var ore_noise_octave: int = 2
@@ -39,6 +54,32 @@ var ore_noise: FastNoiseLite = FastNoiseLite.new()
 
 var is_mining: bool = false
 
+var common_ore_count: int = 0
+var rare_ore_count: int = 0
+
+## Balancing features
+var oxygen: int = 60
+var ladder_count: int = 40
+@export var lava_speed: float = 0.7
+@export var lava_speed_increment: float = 0.1
+@export var oxyore_oxygen_increase: int = 15
+@export var oxyplant_oxygen_increase: int = 15
+## Balancing features
+
+var meters: int
+var player: CharacterBody2D
+
+func _process(delta: float) -> void:
+	var player_tile_position: Vector2i = local_to_map(to_local(player.global_position))
+	meters = int(player_tile_position.y) * -1
+	update_meters()
+	
+	if meters >= (map_height * -1) - 6:
+		old_map_height = map_height - shop_height
+		map_height += map_height_increment - shop_height
+		shop_count += 1
+		generate_map()
+
 func _ready() -> void:
 	setup_ui()
 	_setup_noise()
@@ -49,6 +90,9 @@ func _ready() -> void:
 
 func setup_ui():
 	update_oxygen()
+	update_meters()
+	update_ores_label()
+	update_ladder_label()
 
 func _setup_noise() -> void:
 	noise.seed = randi()
@@ -57,7 +101,6 @@ func _setup_noise() -> void:
 	noise.fractal_lacunarity = noise_lacunarity
 
 func setup_ore_noise():
-	ore_noise.seed = randi()
 	ore_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	ore_noise.frequency = ore_noise_frequency
 	ore_noise.fractal_octaves = ore_noise_octave
@@ -69,8 +112,11 @@ func setup_tile_lists():
 	find_custom_data_tiles("fragile_tile", Global.fragile_tiles)
 	find_custom_data_tiles("ladder_tile", Global.ladder_tiles)
 	find_custom_data_tiles("oxygen_plant", Global.oxygen_plants)
+	find_custom_data_tiles("roof_plant", Global.roof_plants)
+	find_custom_data_tiles("roof_tile", Global.roof_tiles)
+	find_custom_data_tiles("ground_plant", Global.ground_plants)
 	
-	Global.background_tiles = Global.crystal_tiles + Global.oxygen_plants + Global.no_tiles
+	Global.background_tiles = Global.crystal_tiles + Global.oxygen_plants + Global.no_tiles + Global.ground_plants
 	
 func find_custom_data_tiles(tile_type, tile_array):
 	var source := tile_set.get_source(crystal_tileset_id) as TileSetAtlasSource
@@ -85,7 +131,7 @@ func generate_map():
 	
 	for x in range(map_width):
 		for y in range(map_height, old_map_height):
-			if tile_exists_xy(x, y):
+			if tile_exists_xy(x,y):
 				cave_tiles.append(Vector2i(x, y))
 			build_edges()
 	
@@ -93,19 +139,39 @@ func generate_map():
 	
 	for x in range(map_width):
 		for y in range(map_height, old_map_height):
-			generate_crystals(x, y)
+			###generate_crystals(x, y)
 			generate_plants(x, y)
-			
-			#generate_ores(x, y)
+			generate_ores(x, y)
+	
+	for x in range(map_width):
+		for y in range(map_height + shop_height*shop_count, old_map_height + shop_height*shop_count):
+			build_background(x,y)
+	
+	generate_shop()
 
-func infinite_generation():
-	while true: 
-		generate_map()
-		old_map_height = map_height
-		map_height -= 10
-		await get_tree().create_timer(3).timeout
+func generate_shop():
+	var coords = Vector2i(0, old_map_height-1)
+	
+	add_shop_scene(coords, ladder_shop_scene, Global.shop_ladder_tile)
+	add_shop_scene(coords, oxygen_shop_scene, Global.shop_oxygen_tile)
+	add_shop_scene(coords, item_shop_scene, Global.shop_item_tile)
 
+	set_pattern(coords, shop_pattern)
 
+func add_shop_scene(coords, shop_scene, shop_tile):
+	var shop_tiles: Array[Vector2i]
+	
+	for cell in shop_pattern.get_used_cells():
+		var cell_type: Vector2i = shop_pattern.get_cell_atlas_coords(cell)
+		if cell_type == shop_tile:
+			shop_tiles.append(cell + coords)
+	
+	for slot in shop_tiles:
+		var global_coords = map_to_local(slot) 
+		var shop = shop_scene.instantiate()
+		shop.position = global_coords
+		add_child(shop)
+	
 func tile_exists_xy(x, y):
 	
 	var falloff_value: float = setup_width_falloff(x)
@@ -128,6 +194,11 @@ func generate_crystals(x, y):
 
 func generate_plants(x, y):
 	generate_oxygen_plants(x, y)
+	generate_roof_plants(x, y)
+	generate_ground_plants(x, y)
+	
+	generate_ground_tile_greenery(x, y)
+	#generate_roof_tile_greenery(x, y)
 
 func generate_oxygen_plants(x, y):
 	var coords = Vector2i(x, y)
@@ -137,24 +208,77 @@ func generate_oxygen_plants(x, y):
 			var oxygen_plant = Global.oxygen_plants.pick_random()
 			set_cell(coords, crystal_tileset_id, oxygen_plant)
 
-func generate_ores(x, y):
+func generate_roof_plants(x, y):
 	var coords = Vector2i(x, y)
-	var oxygen_noise = ore_noise.duplicate()
-	var oxygen_noise_xy: float = oxygen_noise.get_noise_2d(x, y)
+	var rndm_chance = randf()
+	if get_top_side_type(coords) in Global.roof_tiles and check_roof_plant_space(coords):
+		if rndm_chance <= 0.4:
+			var roof_plant = Global.roof_plants.pick_random()
+			set_cell(coords, crystal_tileset_id, roof_plant)
+
+func generate_ground_plants(x, y):
+	var coords = Vector2i(x, y)
+	var rndm_chance = randf()
+	if get_bottom_side_type(coords) in Global.ground_tiles and check_ground_plant_space(coords):
+		if rndm_chance <= 0.4:
+			var ground_plant = Global.ground_plants.pick_random()
+			set_cell(coords, crystal_tileset_id, ground_plant)
+
+func generate_ores(x, y):
+	var ore_tile = Global.ore_tile
 	
-	#if oxygen_noise_xy < -0.6 and is_tile_occupied(x, y):
-		#set_cell(coords, crystal_tileset_id, ore)
+	#oxyore
+	var oxyore_index: int = 0
+	var oxyore_chance: float = 0.6
+	generate_ore(x, y, oxyore_chance, ore_tile, oxyore_index)
+	
+	#common ore
+	var commonore_index: int = 1
+	var commonore_chance: float = 0.5
+	generate_ore(x, y, oxyore_chance, ore_tile, commonore_index)
+	
+	#rare ore
+	var rareore_index: int = 2
+	var rareore_chance: float = 0.65
+	generate_ore(x, y, oxyore_chance, ore_tile, rareore_index)
+	
+	#legendary ore
+	#var legendaryore_chance: float = 0.7
+	#generate_ore(x, y, oxyore_chance, oxyore_tile)
+
+func generate_ore(x, y, ore_chance, ore_tile, ore_index):
+	var coords: Vector2i = Vector2i(x, y)
+	var ore_noise = ore_noise.duplicate()
+	ore_noise.seed = randi()
+	var ore_noise_xy: float = ore_noise.get_noise_2d(x, y)
+
+	if ore_noise_xy < -ore_chance and get_cell_atlas_coords(coords) == Global.black_tile:
+		ore_layer.set_cell(coords, crystal_tileset_id, ore_tile, ore_index)
+
+func generate_ground_tile_greenery(x, y):
+	var coords = Vector2i(x, y)
+	if get_cell_atlas_coords(coords) in Global.ground_tiles:
+		greenery_layer.set_cell(coords, crystal_tileset_id, Vector2i(0,0))
+
+#func generate_roof_tile_greenery(x, y):
+	#var coords = Vector2i(x, y)
+	#if get_cell_atlas_coords(coords) in Global.roof_tiles:
+		#greenery_layer.set_cell(coords, crystal_tileset_id, Vector2i(0,0), 2)
+
+func build_background(x,y):
+	var random_tile = Global.backgroundLayer_tiles.pick_random()
+	background_layer.set_cell(Vector2i(x, y), crystal_tileset_id, random_tile)
 
 func build_edges():
-	for x in map_width:
+	for x in range(map_width):
 		var coords = Vector2i(x, bottom_edge)
-		set_cell(coords, crystal_tileset_id, ground)
+		set_cell(coords, crystal_tileset_id, Global.obsidian_tile)
 	
 	for y in range(map_height, 0):
 		var coordsL = Vector2i(left_edge, y)
-		set_cell(coordsL, crystal_tileset_id, ground)
+		set_cell(coordsL, crystal_tileset_id, Global.obsidian_tile)
 		var coordsR = Vector2i(right_edge, y)
-		set_cell(coordsR, crystal_tileset_id, ground)
+		set_cell(coordsR, crystal_tileset_id, Global.obsidian_tile)
 
 func setup_width_falloff(x):
 	var falloff: float
@@ -169,11 +293,11 @@ func is_tile_occupied(x, y):
 	return get_cell_source_id(Vector2i(x, y)) != -1
 
 func spawn_player():
-	var spawn_height = -10
+	var spawn_height = -11
 	var spawn_width = map_center
 	var character = character_scene.instantiate()
 	
-	while is_tile_occupied(spawn_width, spawn_height):
+	while is_tile_occupied(spawn_width, spawn_height) or get_bottom_side_type(Vector2i(spawn_width, spawn_height)) not in Global.ground_tiles:
 		spawn_width += 1
 		
 		if spawn_width >= right_edge - 1:
@@ -182,6 +306,7 @@ func spawn_player():
 	
 	character.position = map_to_local(Vector2i(spawn_width, spawn_height))
 	
+	player = character
 	add_child(character)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -195,12 +320,15 @@ func mine_cell():
 	
 	var coords = get_local_mouse_position()
 	var tile_coords = local_to_map(coords)
-	var player_tile_coords = local_to_map(get_child(0).position)
+	var player_tile_coords = local_to_map(player.position)
 	var neighbors_coords: Array[Vector2i] = get_8_neighbors_coords(player_tile_coords)
+	var tile_type = get_cell_atlas_coords(tile_coords)
 	
 	if tile_coords.x == right_edge-1 or tile_coords.x == left_edge or tile_coords.y == bottom_edge or is_tile_occupied(tile_coords.x, tile_coords.y) == false:
 		return
 	if tile_coords not in neighbors_coords:
+		return
+	if tile_type == Global.obsidian_tile:
 		return
 	
 	is_mining = true
@@ -210,30 +338,59 @@ func mine_cell():
 		is_mining = false
 		return
 	
+	mine_drops(tile_coords)
+	
+	set_cells_terrain_connect([tile_coords], 0, -1)
+	ore_layer.erase_cell(tile_coords)
+	greenery_layer.erase_cell(tile_coords)
+	
+	update_ores_label()
+	
+	is_mining = false
+
+func mine_drops(tile_coords):
+	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 0:
+		oxygen += oxyore_oxygen_increase
+		update_oxygen()
+	
+	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 1:
+		common_ore_count += 1
+		update_ores_label()
+	
+	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 2:
+		rare_ore_count += 1
+		update_ores_label()
+	
 	if get_cell_atlas_coords(tile_coords) in Global.oxygen_plants:
-		oxygen += 15
+		oxygen += oxyplant_oxygen_increase
 		update_oxygen()
 	
 	if get_top_side_type(tile_coords) in Global.fragile_tiles:
-		break_logic(tile_coords)
+		ground_break_logic(tile_coords)
 	
-	set_cells_terrain_connect([tile_coords], 0, -1)
-	
-	is_mining = false
+	if get_bottom_side_type(tile_coords) in Global.fragile_tiles and get_bottom_side_type(tile_coords) not in Global.ladder_tiles:
+		roof_break_logic(tile_coords)
 
 func build_ladder():
 	var mouse_coords = get_local_mouse_position()
 	var tile_coords = local_to_map(mouse_coords)
 	
-	if is_tile_occupied(tile_coords.x, tile_coords.y):
+	if get_cell_atlas_coords(tile_coords) in Global.roof_plants or get_cell_atlas_coords(tile_coords) in Global.ground_plants:
+		pass
+	elif is_tile_occupied(tile_coords.x, tile_coords.y):
+		return
+		
+	if ladder_count <= 0:
 		return
 	
-	if get_bottom_side_type(tile_coords) in Global.all_cave_tiles or get_bottom_side_type(tile_coords) in Global.ladder_tiles: # or get_bottom_side_type(tile_coords) == ore:
+	if get_bottom_side_type(tile_coords) in Global.all_cave_tiles or get_bottom_side_type(tile_coords) in Global.ladder_tiles:
 		set_cell(tile_coords, crystal_tileset_id, Global.ladder_tiles.pick_random())
+		
+		ladder_count -= 1
+		update_ladder_label()
 
 func get_8_neighbors_coords(tile_coords: Vector2i):
 	var neighbors_coords: Array[Vector2i] = []
-	#var neighbors_types: Array[Vector2i] = []
 	
 	var directions: Array[TileSet.CellNeighbor] = [
 		TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER,
@@ -249,7 +406,7 @@ func get_8_neighbors_coords(tile_coords: Vector2i):
 		neighbors_coords.append(get_neighbor_cell(tile_coords, direction))
 	return neighbors_coords
 
-func break_logic(tile_coords):
+func ground_break_logic(tile_coords):
 	var top_tile = get_top_side_coords(tile_coords)
 	erase_cell(top_tile)
 	
@@ -262,30 +419,101 @@ func break_logic(tile_coords):
 		new_top_tile_coords = get_top_side_coords(new_top_tile_coords)
 		new_top_tile_type = get_cell_atlas_coords(new_top_tile_coords)
 
+func roof_break_logic(tile_coords):
+	var bottom_tile = get_bottom_side_coords(tile_coords)
+	erase_cell(bottom_tile)
+
+func check_roof_plant_space(coords):
+	var sides_for_no_tiles = [
+	TileSet.CELL_NEIGHBOR_RIGHT_SIDE,
+	TileSet.CELL_NEIGHBOR_LEFT_SIDE,
+	TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_SIDE,
+	TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE,
+	]
+
+	var sides_for_cave_tiles = [
+	TileSet.CELL_NEIGHBOR_TOP_LEFT_CORNER,
+	TileSet.CELL_NEIGHBOR_TOP_RIGHT_CORNER,
+	]
+
+	if check_space_under(2, coords) and check_no_space_on_sides(coords, sides_for_no_tiles) and check_cave_tiles_on_sides(coords, sides_for_cave_tiles):
+		return true
+	return false
+
+func check_ground_plant_space(coords):
+	var sides_for_no_tiles = [
+	TileSet.CELL_NEIGHBOR_RIGHT_SIDE,
+	TileSet.CELL_NEIGHBOR_LEFT_SIDE,
+	TileSet.CELL_NEIGHBOR_TOP_LEFT_SIDE,
+	TileSet.CELL_NEIGHBOR_TOP_RIGHT_SIDE,
+	]
+	
+	var sides_for_cave_tiles = [
+	TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER,
+	TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER,
+	]
+	if check_space_over(2, coords) and check_no_space_on_sides(coords, sides_for_no_tiles) and check_cave_tiles_on_sides(coords, sides_for_cave_tiles):
+		return true
+	return false
+
+
+func check_no_space_on_sides(tile_coords, sides):
+	for side in sides:
+		var neighbor = get_neighbor_cell(tile_coords, side)
+		var neighbor_type = get_cell_atlas_coords(neighbor)
+		if neighbor_type not in Global.no_tiles:
+			return false
+	return true
+
+func check_cave_tiles_on_sides(tile_coords, sides):
+	for side in sides:
+		var neighbor = get_neighbor_cell(tile_coords, side)
+		var neighbor_type = get_cell_atlas_coords(neighbor)
+		if neighbor_type in Global.no_tiles:
+			return false
+	return true
+
 func get_bottom_side_type(tile_coords):
-	var bottom_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_BOTTOM_SIDE)
+	var bottom_coords = get_bottom_side_coords(tile_coords)
 	var bottom_tile = get_cell_atlas_coords(bottom_coords)
 	return bottom_tile
 
 func get_top_side_type(tile_coords):
-	var top_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_TOP_SIDE)
+	var top_coords = get_top_side_coords(tile_coords)
 	var top_tile = get_cell_atlas_coords(top_coords)
 	return top_tile
+
+func get_bottom_side_coords(tile_coords):
+	var bottom_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_BOTTOM_SIDE)
+	return bottom_coords
 
 func get_top_side_coords(tile_coords):
 	var top_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_TOP_SIDE)
 	return top_coords
 
+func get_right_side_coords(tile_coords):
+	var right_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_RIGHT_SIDE)
+	return right_coords
+
+func get_left_side_coords(tile_coords):
+	var left_coords = get_neighbor_cell(tile_coords, TileSet.CELL_NEIGHBOR_LEFT_SIDE)
+	return left_coords
+
 func _on_collision_shape_2d_body_entered(body: Node2D) -> void:
 	death(body)
 
 func check_space_over(tile_count, tile_coords):
-	var i: int = 0
-	while i < tile_count:
-		tile_coords = get_top_side_coords(tile_coords)
+	for i in range(tile_count):
 		if get_top_side_type(tile_coords) not in Global.no_tiles:
 			return false
-		i += 1
+		tile_coords = get_top_side_coords(tile_coords)
+	return true
+
+func check_space_under(tile_count, tile_coords):
+	for i in range(tile_count):
+		if get_bottom_side_type(tile_coords) not in Global.no_tiles:
+			return false
+		tile_coords = get_bottom_side_coords(tile_coords)
 	return true
 
 func _on_timer_timeout() -> void:
@@ -298,8 +526,24 @@ func _on_oxygen_timer_timeout() -> void:
 	oxygen -= 1
 	update_oxygen()
 	if oxygen <= 0:
-		death(get_child(0))
+		death(player)
 		oxygen_timer.stop()
 
 func update_oxygen():
 	oxygen_label.text = str(oxygen)
+
+func update_meters():
+	meters_label.text = str(meters) + " m"
+
+func update_ores_label():
+	commonore_label_update()
+	rareore_label_update()
+
+func commonore_label_update():
+	commonore_label.text = str(common_ore_count)
+
+func rareore_label_update():
+	rareore_label.text = str(rare_ore_count)
+
+func update_ladder_label():
+	ladder_label.text = str(ladder_count)
