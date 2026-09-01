@@ -85,7 +85,7 @@ func _ready() -> void:
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
-	generate_map()
+	infinite_generation()
 	spawn_player()
 
 func setup_ui():
@@ -173,7 +173,6 @@ func add_shop_scene(coords, shop_scene, shop_tile):
 		add_child(shop)
 	
 func tile_exists_xy(x, y):
-	var coords = Vector2i(x, y)
 	
 	var falloff_value: float = setup_width_falloff(x)
 	
