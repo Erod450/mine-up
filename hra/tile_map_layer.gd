@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 	meters = int(player_tile_position.y) * -1
 	update_meters()
 	
-	if meters >= (map_height * -1) +2:
+	if meters >= (map_height * -1):
 		old_map_height = map_height - shop_height
 		map_height += map_height_increment - shop_height
 		shop_count += 1
@@ -85,7 +85,7 @@ func _ready() -> void:
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
-	infinite_generation()
+	generate_map()
 	spawn_player()
 
 func setup_ui():
@@ -173,6 +173,7 @@ func add_shop_scene(coords, shop_scene, shop_tile):
 		add_child(shop)
 	
 func tile_exists_xy(x, y):
+	var coords = Vector2i(x, y)
 	
 	var falloff_value: float = setup_width_falloff(x)
 	
