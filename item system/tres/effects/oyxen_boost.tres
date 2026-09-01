@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="StatModifierEffect" format=3 uid="uid://dwrybmxcr0hb"]
+
+[ext_resource type="Script" uid="uid://dhp8ruii7c3f0" path="res://item system/effects/StatModifierEffect.gd" id="1_f21i3"]
+
+[resource]
+script = ExtResource("1_f21i3")
+metadata/_custom_type_script = "uid://dhp8ruii7c3f0"

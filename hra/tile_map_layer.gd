@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 	meters = int(player_tile_position.y) * -1
 	update_meters()
 	
-	if meters >= (map_height * -1) - 6:
+	if meters >= (map_height * -1) +2:
 		old_map_height = map_height - shop_height
 		map_height += map_height_increment - shop_height
 		shop_count += 1

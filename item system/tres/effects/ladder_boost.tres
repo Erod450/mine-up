@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StatModifierEffect" format=3 uid="uid://bo4udj5j0uqx7"]
+
+[ext_resource type="Script" uid="uid://dhp8ruii7c3f0" path="res://item system/effects/StatModifierEffect.gd" id="1_4ave6"]
+
+[resource]
+script = ExtResource("1_4ave6")
+stat_name = &"ladder_count"
+amount = 20.0
+metadata/_custom_type_script = "uid://dhp8ruii7c3f0"
