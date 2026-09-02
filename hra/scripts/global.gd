@@ -1,5 +1,7 @@
 extends Node
 
+signal stat_changed()
+
 var all_cave_tiles: Array[Vector2i]
 var ground_tiles: Array[Vector2i]
 var roof_tiles: Array[Vector2i]
@@ -29,3 +31,12 @@ var shop_oxygen_tile: Vector2i = Vector2i(3,6)
 var shop_item_tile: Vector2i = Vector2i(4,6)
 
 var background_tiles: Array[Vector2i]
+
+#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
+#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
+
+var oxygen: int = 60
+var ladder_count: int = 40
+
+var common_ore_count: int = 0
+var rare_ore_count: int = 0
