@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bbw7cohinm2da"]
 
-[ext_resource type="Script" uid="uid://rqsujiolbtd4" path="res://hra/character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="Script" uid="uid://rqsujiolbtd4" path="res://hra/scripts/character_body_2d.gd" id="1_ij6vw"]
 [ext_resource type="Texture2D" uid="uid://bypbq6ioplwya" path="res://icon.svg" id="2_ghijl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0y0qs"]
-radius = 60.033325
+radius = 60.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=469188582]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=469188582 groups=["player"]]
 scale = Vector2(0.25, 0.25)
 collision_layer = 2
 collision_mask = 3
@@ -22,6 +22,4 @@ texture = ExtResource("2_ghijl")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1340416543]
 zoom = Vector2(2, 2)
 limit_left = 0
-limit_top = -9999996
 limit_right = 1600
-limit_bottom = 10000004

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6it2wparytln"]
+
+[ext_resource type="Script" uid="uid://d0kx5v5eqkeaa" path="res://hra/scripts/shop.gd" id="1_oytwb"]
+[ext_resource type="Texture2D" uid="uid://e6m7gi6ijie2" path="res://box1.png" id="2_h7w2o"]
+[ext_resource type="Script" uid="uid://dsa04cosyjted" path="res://hra/scripts/ShopItemSlot.gd" id="3_ulerb"]
+[ext_resource type="Resource" uid="uid://cqhbr4ewwu1yk" path="res://item system/tres/items/item_ladder_pack.tres" id="4_skdek"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8fxml"]
+size = Vector2(72, 72)
+
+[node name="ladder_shop" type="Node2D" unique_id=1304051800]
+script = ExtResource("1_oytwb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1863530283]
+texture = ExtResource("2_h7w2o")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1806395835]
+script = ExtResource("3_ulerb")
+item = ExtResource("4_skdek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=219137141]
+shape = SubResource("RectangleShape2D_8fxml")

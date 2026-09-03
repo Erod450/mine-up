@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sfrgew5cqbsi"
-path="res://.godot/imported/rising_green.png-3452c9e7b5565bdfeb566aa83c6768e4.ctex"
+path="res://.godot/imported/rising_green.png-6e203889645f0085268358488767bb14.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://hra/rising_green.png"
-dest_files=["res://.godot/imported/rising_green.png-3452c9e7b5565bdfeb566aa83c6768e4.ctex"]
+source_file="res://hra/assets/rising_green.png"
+dest_files=["res://.godot/imported/rising_green.png-6e203889645f0085268358488767bb14.ctex"]
 
 [params]
 

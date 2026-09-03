@@ -45,7 +45,7 @@ var ground: Vector2i = Vector2i(3, 1)
 ##tile types variables
 
 var left_edge: int = 0
-var right_edge: int = map_width
+var right_edge: int = map_width -1
 var bottom_edge: int = -1
 var map_center: int = map_width/2
 
@@ -54,12 +54,9 @@ var ore_noise: FastNoiseLite = FastNoiseLite.new()
 
 var is_mining: bool = false
 
-var common_ore_count: int = 0
 var rare_ore_count: int = 0
 
 ## Balancing features
-var oxygen: int = 60
-var ladder_count: int = 40
 @export var lava_speed: float = 0.7
 @export var lava_speed_increment: float = 0.1
 @export var oxyore_oxygen_increase: int = 15
@@ -70,25 +67,29 @@ var meters: int
 var player: CharacterBody2D
 
 func _process(delta: float) -> void:
+	if player == null:
+		return
+	
 	var player_tile_position: Vector2i = local_to_map(to_local(player.global_position))
 	meters = int(player_tile_position.y) * -1
 	update_meters()
 	
-	if meters >= (map_height * -1) - 6:
+	if meters >= (map_height * -1) - 10:
 		old_map_height = map_height - shop_height
 		map_height += map_height_increment - shop_height
 		shop_count += 1
 		generate_map()
 
 func _ready() -> void:
-	setup_ui()
+	Global.stat_changed.connect(_on_stat_changed)
+	update_ui()
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
-	generate_map()
+	await generate_map()
 	spawn_player()
 
-func setup_ui():
+func update_ui():
 	update_oxygen()
 	update_meters()
 	update_ores_label()
@@ -117,7 +118,7 @@ func setup_tile_lists():
 	find_custom_data_tiles("ground_plant", Global.ground_plants)
 	
 	Global.background_tiles = Global.crystal_tiles + Global.oxygen_plants + Global.no_tiles + Global.ground_plants
-	
+
 func find_custom_data_tiles(tile_type, tile_array):
 	var source := tile_set.get_source(crystal_tileset_id) as TileSetAtlasSource
 	for tile in source.get_tiles_count():
@@ -135,11 +136,10 @@ func generate_map():
 				cave_tiles.append(Vector2i(x, y))
 			build_edges()
 	
-	set_cells_terrain_connect(cave_tiles, crystal_tileset_id, 0)
+	await place_terrain(cave_tiles)
 	
 	for x in range(map_width):
 		for y in range(map_height, old_map_height):
-			###generate_crystals(x, y)
 			generate_plants(x, y)
 			generate_ores(x, y)
 	
@@ -148,6 +148,15 @@ func generate_map():
 			build_background(x,y)
 	
 	generate_shop()
+
+func place_terrain(cave_tiles):
+	var cave_list_size = cave_tiles.size()
+	
+	var part_size: int = 10
+	for n in range(0, cave_tiles.size(), part_size):
+		var cave_list_part = cave_tiles.slice(n, n+part_size)
+		set_cells_terrain_connect(cave_list_part, crystal_tileset_id, 0)
+		await get_tree().process_frame
 
 func generate_shop():
 	var coords = Vector2i(0, old_map_height-1)
@@ -173,8 +182,6 @@ func add_shop_scene(coords, shop_scene, shop_tile):
 		add_child(shop)
 	
 func tile_exists_xy(x, y):
-	var coords = Vector2i(x, y)
-	
 	var falloff_value: float = setup_width_falloff(x)
 	
 	y *= 2.5
@@ -230,18 +237,18 @@ func generate_ores(x, y):
 	
 	#oxyore
 	var oxyore_index: int = 0
-	var oxyore_chance: float = 0.6
+	var oxyore_chance: float = 0.5
 	generate_ore(x, y, oxyore_chance, ore_tile, oxyore_index)
 	
 	#common ore
 	var commonore_index: int = 1
 	var commonore_chance: float = 0.5
-	generate_ore(x, y, oxyore_chance, ore_tile, commonore_index)
+	generate_ore(x, y, commonore_chance, ore_tile, commonore_index)
 	
 	#rare ore
 	var rareore_index: int = 2
-	var rareore_chance: float = 0.65
-	generate_ore(x, y, oxyore_chance, ore_tile, rareore_index)
+	var rareore_chance: float = 0.5
+	generate_ore(x, y, rareore_chance, ore_tile, rareore_index)
 	
 	#legendary ore
 	#var legendaryore_chance: float = 0.7
@@ -249,7 +256,6 @@ func generate_ores(x, y):
 
 func generate_ore(x, y, ore_chance, ore_tile, ore_index):
 	var coords: Vector2i = Vector2i(x, y)
-	var ore_noise = ore_noise.duplicate()
 	ore_noise.seed = randi()
 	var ore_noise_xy: float = ore_noise.get_noise_2d(x, y)
 
@@ -294,7 +300,7 @@ func is_tile_occupied(x, y):
 	return get_cell_source_id(Vector2i(x, y)) != -1
 
 func spawn_player():
-	var spawn_height = -11
+	var spawn_height = -10
 	var spawn_width = map_center
 	var character = character_scene.instantiate()
 	
@@ -345,26 +351,26 @@ func mine_cell():
 	ore_layer.erase_cell(tile_coords)
 	greenery_layer.erase_cell(tile_coords)
 	
-	update_ores_label()
+	update_ui()
 	
 	is_mining = false
 
 func mine_drops(tile_coords):
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 0:
-		oxygen += oxyore_oxygen_increase
-		update_oxygen()
+		Global.oxygen += oxyore_oxygen_increase
+		update_ui()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 1:
-		common_ore_count += 1
-		update_ores_label()
+		Global.common_ore_count += 1
+		update_ui()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 2:
 		rare_ore_count += 1
-		update_ores_label()
+		update_ui()
 	
 	if get_cell_atlas_coords(tile_coords) in Global.oxygen_plants:
-		oxygen += oxyplant_oxygen_increase
-		update_oxygen()
+		Global.oxygen += oxyplant_oxygen_increase
+		update_ui()
 	
 	if get_top_side_type(tile_coords) in Global.fragile_tiles:
 		ground_break_logic(tile_coords)
@@ -381,13 +387,13 @@ func build_ladder():
 	elif is_tile_occupied(tile_coords.x, tile_coords.y):
 		return
 		
-	if ladder_count <= 0:
+	if Global.ladder_count <= 0:
 		return
 	
 	if get_bottom_side_type(tile_coords) in Global.all_cave_tiles or get_bottom_side_type(tile_coords) in Global.ladder_tiles:
 		set_cell(tile_coords, crystal_tileset_id, Global.ladder_tiles.pick_random())
 		
-		ladder_count -= 1
+		Global.ladder_count -= 1
 		update_ladder_label()
 
 func get_8_neighbors_coords(tile_coords: Vector2i):
@@ -524,14 +530,14 @@ func death(body):
 	body.queue_free()
 
 func _on_oxygen_timer_timeout() -> void:
-	oxygen -= 1
-	update_oxygen()
-	if oxygen <= 0:
+	Global.oxygen -= 1
+	Global.stat_changed.emit()
+	if Global.oxygen <= 0:
 		death(player)
 		oxygen_timer.stop()
 
 func update_oxygen():
-	oxygen_label.text = str(oxygen)
+	oxygen_label.text = str(Global.oxygen)
 
 func update_meters():
 	meters_label.text = str(meters) + " m"
@@ -541,10 +547,13 @@ func update_ores_label():
 	rareore_label_update()
 
 func commonore_label_update():
-	commonore_label.text = str(common_ore_count)
+	commonore_label.text = str(Global.common_ore_count)
 
 func rareore_label_update():
 	rareore_label.text = str(rare_ore_count)
 
 func update_ladder_label():
-	ladder_label.text = str(ladder_count)
+	ladder_label.text = str(Global.ladder_count)
+
+func _on_stat_changed():
+	update_ui()
