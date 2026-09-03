@@ -45,7 +45,7 @@ var ground: Vector2i = Vector2i(3, 1)
 ##tile types variables
 
 var left_edge: int = 0
-var right_edge: int = map_width
+var right_edge: int = map_width -1
 var bottom_edge: int = -1
 var map_center: int = map_width/2
 
@@ -67,11 +67,14 @@ var meters: int
 var player: CharacterBody2D
 
 func _process(delta: float) -> void:
+	if player == null:
+		return
+	
 	var player_tile_position: Vector2i = local_to_map(to_local(player.global_position))
 	meters = int(player_tile_position.y) * -1
 	update_meters()
 	
-	if meters >= (map_height * -1):
+	if meters >= (map_height * -1) - 10:
 		old_map_height = map_height - shop_height
 		map_height += map_height_increment - shop_height
 		shop_count += 1
@@ -83,7 +86,7 @@ func _ready() -> void:
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
-	generate_map()
+	await generate_map()
 	spawn_player()
 
 func update_ui():
@@ -133,11 +136,10 @@ func generate_map():
 				cave_tiles.append(Vector2i(x, y))
 			build_edges()
 	
-	set_cells_terrain_connect(cave_tiles, crystal_tileset_id, 0)
+	await place_terrain(cave_tiles)
 	
 	for x in range(map_width):
 		for y in range(map_height, old_map_height):
-			###generate_crystals(x, y)
 			generate_plants(x, y)
 			generate_ores(x, y)
 	
@@ -146,6 +148,15 @@ func generate_map():
 			build_background(x,y)
 	
 	generate_shop()
+
+func place_terrain(cave_tiles):
+	var cave_list_size = cave_tiles.size()
+	
+	var part_size: int = 10
+	for n in range(0, cave_tiles.size(), part_size):
+		var cave_list_part = cave_tiles.slice(n, n+part_size)
+		set_cells_terrain_connect(cave_list_part, crystal_tileset_id, 0)
+		await get_tree().process_frame
 
 func generate_shop():
 	var coords = Vector2i(0, old_map_height-1)
@@ -171,8 +182,6 @@ func add_shop_scene(coords, shop_scene, shop_tile):
 		add_child(shop)
 	
 func tile_exists_xy(x, y):
-	var coords = Vector2i(x, y)
-	
 	var falloff_value: float = setup_width_falloff(x)
 	
 	y *= 2.5
@@ -228,18 +237,18 @@ func generate_ores(x, y):
 	
 	#oxyore
 	var oxyore_index: int = 0
-	var oxyore_chance: float = 0.6
+	var oxyore_chance: float = 0.5
 	generate_ore(x, y, oxyore_chance, ore_tile, oxyore_index)
 	
 	#common ore
 	var commonore_index: int = 1
 	var commonore_chance: float = 0.5
-	generate_ore(x, y, oxyore_chance, ore_tile, commonore_index)
+	generate_ore(x, y, commonore_chance, ore_tile, commonore_index)
 	
 	#rare ore
 	var rareore_index: int = 2
-	var rareore_chance: float = 0.65
-	generate_ore(x, y, oxyore_chance, ore_tile, rareore_index)
+	var rareore_chance: float = 0.5
+	generate_ore(x, y, rareore_chance, ore_tile, rareore_index)
 	
 	#legendary ore
 	#var legendaryore_chance: float = 0.7
@@ -247,7 +256,6 @@ func generate_ores(x, y):
 
 func generate_ore(x, y, ore_chance, ore_tile, ore_index):
 	var coords: Vector2i = Vector2i(x, y)
-	var ore_noise = ore_noise.duplicate()
 	ore_noise.seed = randi()
 	var ore_noise_xy: float = ore_noise.get_noise_2d(x, y)
 
@@ -292,7 +300,7 @@ func is_tile_occupied(x, y):
 	return get_cell_source_id(Vector2i(x, y)) != -1
 
 func spawn_player():
-	var spawn_height = -11
+	var spawn_height = -10
 	var spawn_width = map_center
 	var character = character_scene.instantiate()
 	

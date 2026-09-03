@@ -1,8 +1,24 @@
 [gd_scene format=3 uid="uid://b0xt24bgsau3d"]
 
 [ext_resource type="Texture2D" uid="uid://vuyc1l30tko6" path="res://box3.png" id="1_kx0me"]
+[ext_resource type="Script" uid="uid://d0kx5v5eqkeaa" path="res://hra/scripts/shop.gd" id="1_o5t7l"]
+[ext_resource type="Script" uid="uid://dsa04cosyjted" path="res://hra/scripts/ShopItemSlot.gd" id="2_njbej"]
+[ext_resource type="Resource" uid="uid://uuslxa24t1uk" path="res://item system/tres/items/oxygen_pack.tres" id="3_njbej"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_myai3"]
+size = Vector2(72, 72)
 
 [node name="oxygen_shop" type="Node2D" unique_id=368266396]
+script = ExtResource("1_o5t7l")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=520435156]
 texture = ExtResource("1_kx0me")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=768986119]
+visibility_layer = 3
+collision_mask = 2
+script = ExtResource("2_njbej")
+item = ExtResource("3_njbej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1229287963]
+shape = SubResource("RectangleShape2D_myai3")

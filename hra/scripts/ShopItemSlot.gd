@@ -12,7 +12,6 @@ var is_purchased: bool = false
 var _player_in_range: bool = false
 
 func _ready() -> void:
-	print("SLOT ready: ", name, " item=", item)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
@@ -26,11 +25,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	print("body entered: ", body.name, " groups: ", body.get_groups())
 	if not body.is_in_group("player"):
 		return
 	_player_in_range = true
-	print("player_in_range = true")
 	player_entered_range.emit(self)
 
 
