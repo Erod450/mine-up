@@ -12,9 +12,11 @@ func _on_purchase_requested(slot: ShopItemSlot, item: Item) -> void:
 		return
 
 	if Global.common_ore_count < item.price:
-		# sem časem: feedback hráči (zvuk, shake, "not enough ore" popup)
 		return
 
 	Global.common_ore_count -= item.price
-	EffectBus.register_item(item)
+	if item.is_consumable:
+		EffectBus.apply_consumable(item)
+	else:
+		EffectBus.register_item(item)
 	slot.mark_purchased()

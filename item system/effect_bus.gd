@@ -17,6 +17,11 @@ func register_item(item: Item) -> void:
 	fire("on_pickup", {"item": item})
 
 
+func apply_consumable(item: Item) -> void:
+	for effect in item.effects:
+		effect.apply({"item": item})
+
+
 func unregister_item(item: Item) -> void:
 	if not _active_items.has(item):
 		return

@@ -7,4 +7,6 @@ extends Resource
 @export var price: int
 @export var rarity: int = 0
 
+@export var is_consumable: bool = false
+
 @export var effects: Array[ItemEffect] = []
