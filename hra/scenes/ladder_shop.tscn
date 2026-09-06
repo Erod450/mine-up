@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://cqhbr4ewwu1yk" path="res://item system/tres/items/item_ladder_pack.tres" id="4_6rljf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8fxml"]
-size = Vector2(72, 72)
+size = Vector2(15, 15)
 
 [node name="ladder_shop" type="Node2D" unique_id=1304051800]
 script = ExtResource("1_3xavg")
@@ -18,7 +18,8 @@ texture = ExtResource("2_gaghh")
 visibility_layer = 3
 collision_mask = 2
 script = ExtResource("3_k2y1l")
-item = ExtResource("4_6rljf")
+static_shop = true
+static_item = ExtResource("4_6rljf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=219137141]
 shape = SubResource("RectangleShape2D_8fxml")

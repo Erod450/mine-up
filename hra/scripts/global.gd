@@ -35,8 +35,20 @@ var background_tiles: Array[Vector2i]
 #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
 #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
 
+var shoot_cooldown: float = 0.1
+var projectile_speed: int = 175
+
 var oxygen: int = 60
 var ladder_count: int = 40
 
 var common_ore_count: int = 0
 var rare_ore_count: int = 0
+
+var items: Array[Item] = []
+
+#prida itemy ze slozky items do listu items
+func _ready() -> void:
+	var dir := DirAccess.open("res://item system/tres/items/")
+	for file_name in dir.get_files():
+		if file_name.ends_with(".tres"):
+			items.append(load("res://item system/tres/items/" + file_name))

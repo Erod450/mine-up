@@ -2,11 +2,13 @@ extends CharacterBody2D
 
 @onready var tilemap: TileMapLayer = get_parent()
 
+@export var projectile_scene: PackedScene
+var can_shoot: bool = true
+
 const SPEED = 200.0
 const JUMP_VELOCITY = -350.0
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -28,3 +30,18 @@ func get_tile_over_player() -> Vector2i:
 	var tile_pos = tilemap.local_to_map(position)
 	var tile_type = tilemap.get_cell_atlas_coords(tile_pos)
 	return tile_type
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("shoot") and can_shoot:
+		shoot()
+
+func shoot():
+	can_shoot = false
+
+	var projectile = projectile_scene.instantiate()
+	projectile.global_position = global_position
+	projectile.velocity = (get_global_mouse_position() - global_position).normalized() * Global.projectile_speed
+	get_tree().current_scene.add_child(projectile)
+	projectile.tilemap = tilemap
+	await get_tree().create_timer(Global.shoot_cooldown).timeout
+	can_shoot = true

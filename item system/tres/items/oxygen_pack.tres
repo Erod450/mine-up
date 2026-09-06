@@ -7,9 +7,9 @@
 
 [resource]
 script = ExtResource("2_op2kt")
-item_name = "gdfs"
+item_name = "Oxygen pack"
 icon = ExtResource("3_m1man")
-description = "sdg"
+description = "+ 20 oxygen"
 price = 1
 is_consumable = true
 effects = Array[ExtResource("1_u585q")]([ExtResource("2_m1man")])

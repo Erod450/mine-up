@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://yhu50o12c4nb"]
+
+[ext_resource type="Texture2D" uid="uid://bypbq6ioplwya" path="res://icon.svg" id="1_k5d4v"]
+[ext_resource type="Script" uid="uid://dvaw5qe0xqmtc" path="res://hra/scenes/projectile.gd" id="1_ny45v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ny45v"]
+size = Vector2(22, 22)
+
+[node name="projectile" type="Area2D" unique_id=1293266387]
+script = ExtResource("1_ny45v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1993596934]
+position = Vector2(-1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.171875, 0.171875)
+texture = ExtResource("1_k5d4v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=791382608]
+shape = SubResource("RectangleShape2D_ny45v")

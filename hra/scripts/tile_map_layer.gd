@@ -318,42 +318,7 @@ func spawn_player():
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("lmb"):
-		mine_cell()
 		build_ladder()
-
-func mine_cell():
-	if is_mining:
-		return
-	
-	var coords = get_local_mouse_position()
-	var tile_coords = local_to_map(coords)
-	var player_tile_coords = local_to_map(player.position)
-	var neighbors_coords: Array[Vector2i] = get_8_neighbors_coords(player_tile_coords)
-	var tile_type = get_cell_atlas_coords(tile_coords)
-	
-	if tile_coords.x == right_edge-1 or tile_coords.x == left_edge or tile_coords.y == bottom_edge or is_tile_occupied(tile_coords.x, tile_coords.y) == false:
-		return
-	if tile_coords not in neighbors_coords:
-		return
-	if tile_type == Global.obsidian_tile:
-		return
-	
-	is_mining = true
-	await get_tree().create_timer(mining_time).timeout
-	
-	if not Input.is_action_pressed("lmb"):
-		is_mining = false
-		return
-	
-	mine_drops(tile_coords)
-	
-	set_cells_terrain_connect([tile_coords], 0, -1)
-	ore_layer.erase_cell(tile_coords)
-	greenery_layer.erase_cell(tile_coords)
-	
-	update_ui()
-	
-	is_mining = false
 
 func mine_drops(tile_coords):
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 0:
@@ -556,4 +521,11 @@ func update_ladder_label():
 	ladder_label.text = str(Global.ladder_count)
 
 func _on_stat_changed():
+	update_ui()
+
+func mine_cell_at(tile_coords: Vector2i) -> void:
+	mine_drops(tile_coords)
+	set_cells_terrain_connect([tile_coords], 0, -1)
+	ore_layer.erase_cell(tile_coords)
+	greenery_layer.erase_cell(tile_coords)
 	update_ui()

@@ -9,7 +9,7 @@
 script = ExtResource("4_ij61o")
 item_name = "Ladder pack"
 icon = ExtResource("3_nonr3")
-description = "Bla blay"
+description = "+ 20 ladder"
 price = 1
 is_consumable = true
 effects = Array[ExtResource("1_erdpr")]([ExtResource("2_ya2wn")])
