@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LadderCooldownEffect" format=3 uid="uid://ccinlgu7x2x16"]
+
+[ext_resource type="Script" uid="uid://dko62gsxayvp0" path="res://item system/effects/LadderCooldownEffect.gd" id="1_t13ry"]
+
+[resource]
+script = ExtResource("1_t13ry")
+cooldown_reduction_per_step = 0.05
+min_cooldown = 0.0
+trigger = &"on_stat_changed"
+metadata/_custom_type_script = "uid://dko62gsxayvp0"

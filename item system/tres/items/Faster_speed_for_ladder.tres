@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cb32bgns52wo5"]
+
+[ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_phr7u"]
+[ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="2_gnsqt"]
+[ext_resource type="Resource" uid="uid://cqby0syyg27q7" path="res://item system/tres/effects/LadderCDE1.tres" id="2_h072i"]
+[ext_resource type="Resource" uid="uid://ccinlgu7x2x16" path="res://item system/tres/effects/LadderCDE2.tres" id="3_kvysg"]
+
+[resource]
+script = ExtResource("2_gnsqt")
+item_name = "Ladder booster"
+description = "+0.05 mining speed for every 10 ladders"
+price = 1
+effects = Array[ExtResource("1_phr7u")]([ExtResource("2_h072i"), ExtResource("3_kvysg")])
+metadata/_custom_type_script = "uid://dk25mq88apysw"

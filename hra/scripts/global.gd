@@ -31,11 +31,10 @@ var shop_oxygen_tile: Vector2i = Vector2i(3,6)
 var shop_item_tile: Vector2i = Vector2i(4,6)
 
 var background_tiles: Array[Vector2i]
-
 #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
+var base_shoot_cooldown: float = 0.5
 #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
-
-var shoot_cooldown: float = 0.1
+var shoot_cooldown: float = base_shoot_cooldown
 var projectile_speed: int = 175
 
 var oxygen: int = 60
@@ -43,6 +42,12 @@ var ladder_count: int = 40
 
 var common_ore_count: int = 0
 var rare_ore_count: int = 0
+
+var normal_lava_speed: float = 0.75
+
+var lava_speed_increment: float = 0.1
+var oxyore_oxygen_increase: int = 15
+var oxyplant_oxygen_increase: int = 15
 
 var items: Array[Item] = []
 
@@ -52,3 +57,5 @@ func _ready() -> void:
 	for file_name in dir.get_files():
 		if file_name.ends_with(".tres"):
 			items.append(load("res://item system/tres/items/" + file_name))
+
+var items_in_inventory: Array[Item] = []

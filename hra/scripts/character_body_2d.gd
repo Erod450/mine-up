@@ -41,6 +41,7 @@ func shoot():
 	var projectile = projectile_scene.instantiate()
 	projectile.global_position = global_position
 	projectile.velocity = (get_global_mouse_position() - global_position).normalized() * Global.projectile_speed
+	EffectBus.fire("on_projectile_spawn", {"projectile": projectile})
 	get_tree().current_scene.add_child(projectile)
 	projectile.tilemap = tilemap
 	await get_tree().create_timer(Global.shoot_cooldown).timeout

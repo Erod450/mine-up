@@ -32,7 +32,6 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @onready var rareore_label: Label = $"../CanvasLayer/rareore_label"
 @onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
 
-var mining_time: float = 0.5
 var fragile_breaking_time: float = 0.2
 
 var ore_noise_frequency:float = 0.18
@@ -56,15 +55,10 @@ var is_mining: bool = false
 
 var rare_ore_count: int = 0
 
-## Balancing features
-@export var lava_speed: float = 0.7
-@export var lava_speed_increment: float = 0.1
-@export var oxyore_oxygen_increase: int = 15
-@export var oxyplant_oxygen_increase: int = 15
-## Balancing features
-
 var meters: int
 var player: CharacterBody2D
+
+var lava_speed: float
 
 func _process(delta: float) -> void:
 	if player == null:
@@ -79,15 +73,22 @@ func _process(delta: float) -> void:
 		map_height += map_height_increment - shop_height
 		shop_count += 1
 		generate_map()
+	
+	if meters >= (old_map_height * -1) -3 and meters <= (old_map_height * -1) +1: lava_speed = 0
+	else: lava_speed = Global.normal_lava_speed
 
 func _ready() -> void:
 	Global.stat_changed.connect(_on_stat_changed)
 	update_ui()
+	setup_values()
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
 	await generate_map()
 	spawn_player()
+
+func setup_values():
+	lava_speed = Global.normal_lava_speed
 
 func update_ui():
 	update_oxygen()
@@ -322,7 +323,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func mine_drops(tile_coords):
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 0:
-		Global.oxygen += oxyore_oxygen_increase
+		Global.oxygen += Global.oxyore_oxygen_increase
 		update_ui()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 1:
@@ -334,7 +335,7 @@ func mine_drops(tile_coords):
 		update_ui()
 	
 	if get_cell_atlas_coords(tile_coords) in Global.oxygen_plants:
-		Global.oxygen += oxyplant_oxygen_increase
+		Global.oxygen += Global.oxyplant_oxygen_increase
 		update_ui()
 	
 	if get_top_side_type(tile_coords) in Global.fragile_tiles:
