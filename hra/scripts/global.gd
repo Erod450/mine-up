@@ -49,9 +49,10 @@ var lava_speed_increment: float = 0.1
 var oxyore_oxygen_increase: int = 15
 var oxyplant_oxygen_increase: int = 15
 
+var test_stat: int = 0
+
 var items: Array[Item] = []
 
-#prida itemy ze slozky items do listu items
 func _ready() -> void:
 	var dir := DirAccess.open("res://item system/tres/items/")
 	for file_name in dir.get_files():

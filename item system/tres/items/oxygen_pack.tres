@@ -1,9 +1,14 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://uuslxa24t1uk"]
 
 [ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_u585q"]
-[ext_resource type="Resource" uid="uid://dwrybmxcr0hb" path="res://item system/tres/effects/oyxen_boost.tres" id="2_m1man"]
+[ext_resource type="Resource" uid="uid://dwrybmxcr0hb" path="res://item system/tres/stat modifiers/oyxen_boost.tres" id="2_m1man"]
 [ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="2_op2kt"]
 [ext_resource type="Texture2D" uid="uid://bypbq6ioplwya" path="res://icon.svg" id="3_m1man"]
+[ext_resource type="Script" uid="uid://bd8p4jxqx6c7" path="res://item system/effects/test.gd" id="3_rlbxq"]
+
+[sub_resource type="Resource" id="Resource_e6mh0"]
+script = ExtResource("3_rlbxq")
+metadata/_custom_type_script = "uid://bd8p4jxqx6c7"
 
 [resource]
 script = ExtResource("2_op2kt")
@@ -12,5 +17,5 @@ icon = ExtResource("3_m1man")
 description = "+ 20 oxygen"
 price = 1
 is_consumable = true
-effects = Array[ExtResource("1_u585q")]([ExtResource("2_m1man")])
+effects = Array[ExtResource("1_u585q")]([ExtResource("2_m1man"), SubResource("Resource_e6mh0")])
 metadata/_custom_type_script = "uid://dk25mq88apysw"

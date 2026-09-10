@@ -324,18 +324,22 @@ func _unhandled_input(event: InputEvent) -> void:
 func mine_drops(tile_coords):
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 0:
 		Global.oxygen += Global.oxyore_oxygen_increase
+		Global.stat_changed.emit()
 		update_ui()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 1:
 		Global.common_ore_count += 1
+		Global.stat_changed.emit()
 		update_ui()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 2:
 		rare_ore_count += 1
+		Global.stat_changed.emit()
 		update_ui()
 	
 	if get_cell_atlas_coords(tile_coords) in Global.oxygen_plants:
 		Global.oxygen += Global.oxyplant_oxygen_increase
+		Global.stat_changed.emit()
 		update_ui()
 	
 	if get_top_side_type(tile_coords) in Global.fragile_tiles:
@@ -361,6 +365,7 @@ func build_ladder():
 		
 		Global.ladder_count -= 1
 		update_ladder_label()
+		Global.stat_changed.emit("ladder_count", Global.ladder_count)
 
 func get_8_neighbors_coords(tile_coords: Vector2i):
 	var neighbors_coords: Array[Vector2i] = []
@@ -498,9 +503,11 @@ func death(body):
 func _on_oxygen_timer_timeout() -> void:
 	Global.oxygen -= 1
 	Global.stat_changed.emit()
+	Global.stat_changed.emit("oxygen", Global.oxygen)
 	if Global.oxygen <= 0:
 		death(player)
 		oxygen_timer.stop()
+	print(Global.test_stat)
 
 func update_oxygen():
 	oxygen_label.text = str(Global.oxygen)

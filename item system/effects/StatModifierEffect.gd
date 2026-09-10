@@ -10,4 +10,4 @@ func apply(_context: Dictionary) -> void:
 	
 	var new_value = Global.get(stat_name) + amount
 	Global.set(stat_name, new_value)
-	Global.stat_changed.emit()
+	Global.stat_changed.emit(stat_name, new_value)
