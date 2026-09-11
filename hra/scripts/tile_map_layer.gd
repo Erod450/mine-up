@@ -53,8 +53,6 @@ var ore_noise: FastNoiseLite = FastNoiseLite.new()
 
 var is_mining: bool = false
 
-var rare_ore_count: int = 0
-
 var meters: int
 var player: CharacterBody2D
 
@@ -78,7 +76,6 @@ func _process(delta: float) -> void:
 	else: lava_speed = Global.normal_lava_speed
 
 func _ready() -> void:
-	Global.stat_changed.connect(_on_stat_changed)
 	update_ui()
 	setup_values()
 	_setup_noise()
@@ -324,23 +321,22 @@ func _unhandled_input(event: InputEvent) -> void:
 func mine_drops(tile_coords):
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 0:
 		Global.oxygen += Global.oxyore_oxygen_increase
-		Global.stat_changed.emit()
-		update_ui()
+		update_oxygen()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 1:
 		Global.common_ore_count += 1
-		Global.stat_changed.emit()
-		update_ui()
+		Global.stat_changed.emit("common_ore_count", Global.common_ore_count)
+		update_ores_label()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 2:
-		rare_ore_count += 1
-		Global.stat_changed.emit()
-		update_ui()
+		Global.rare_ore_count += 1
+		Global.stat_changed.emit("rare_ore_count", Global.rare_ore_count)
+		update_ores_label()
 	
 	if get_cell_atlas_coords(tile_coords) in Global.oxygen_plants:
 		Global.oxygen += Global.oxyplant_oxygen_increase
-		Global.stat_changed.emit()
-		update_ui()
+		Global.stat_changed.emit("oxygen", Global.oxygen)
+		update_oxygen()
 	
 	if get_top_side_type(tile_coords) in Global.fragile_tiles:
 		ground_break_logic(tile_coords)
@@ -502,8 +498,9 @@ func death(body):
 
 func _on_oxygen_timer_timeout() -> void:
 	Global.oxygen -= 1
-	Global.stat_changed.emit()
 	Global.stat_changed.emit("oxygen", Global.oxygen)
+	update_oxygen()
+	
 	if Global.oxygen <= 0:
 		death(player)
 		oxygen_timer.stop()
@@ -523,17 +520,13 @@ func commonore_label_update():
 	commonore_label.text = str(Global.common_ore_count)
 
 func rareore_label_update():
-	rareore_label.text = str(rare_ore_count)
+	rareore_label.text = str(Global.rare_ore_count)
 
 func update_ladder_label():
 	ladder_label.text = str(Global.ladder_count)
-
-func _on_stat_changed():
-	update_ui()
 
 func mine_cell_at(tile_coords: Vector2i) -> void:
 	mine_drops(tile_coords)
 	set_cells_terrain_connect([tile_coords], 0, -1)
 	ore_layer.erase_cell(tile_coords)
 	greenery_layer.erase_cell(tile_coords)
-	update_ui()
