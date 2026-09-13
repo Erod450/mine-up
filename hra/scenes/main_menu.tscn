@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://db6ikgab6q573"]
+
+[ext_resource type="Script" uid="uid://dligswhm0310u" path="res://hra/scripts/main_menu.gd" id="1_vuc22"]
+
+[node name="main_menu" type="Node2D" unique_id=713280127]
+script = ExtResource("1_vuc22")
+
+[node name="button_manager" type="Control" parent="." unique_id=1634498901]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="start" type="Button" parent="button_manager" unique_id=587927067]
+layout_mode = 0
+offset_left = 451.0
+offset_top = 226.0
+offset_right = 706.0
+offset_bottom = 310.0
+
+[node name="highscore" type="Button" parent="button_manager" unique_id=485057718]
+layout_mode = 0
+offset_left = 451.0
+offset_top = 324.0
+offset_right = 706.0
+offset_bottom = 408.0
+
+[node name="quit" type="Button" parent="button_manager" unique_id=1439141567]
+layout_mode = 0
+offset_left = 451.0
+offset_top = 425.0
+offset_right = 706.0
+offset_bottom = 509.0
+
+[connection signal="pressed" from="button_manager/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="button_manager/highscore" to="." method="_on_highscore_pressed"]
+[connection signal="pressed" from="button_manager/quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatModifierEffect" format=3 uid="uid://dnt8qm1bipc3f"]
+
+[ext_resource type="Script" uid="uid://iga72tsxty52" path="res://item system/effects/stat_modifier_effect.gd" id="1_o36tb"]
+
+[resource]
+script = ExtResource("1_o36tb")
+stat_name = &"ladder_count"
+amount = 20.0
+trigger = &"on_pickup"
+metadata/_custom_type_script = "uid://iga72tsxty52"

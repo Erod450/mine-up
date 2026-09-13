@@ -20,5 +20,5 @@ func _on_purchase_requested(slot: ShopItemSlot, item: Item) -> void:
 		EffectBus.register_item(item)
 	slot.mark_purchased()
 	
-	Global.stat_changed.emit()
 	Global.stat_changed.emit("common_ore_count", Global.common_ore_count)
+	Global.update_ui.emit()

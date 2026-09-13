@@ -5,8 +5,8 @@ extends CharacterBody2D
 @export var projectile_scene: PackedScene
 var can_shoot: bool = true
 
-const SPEED = 200.0
-const JUMP_VELOCITY = -350.0
+var SPEED = Global.speed
+var JUMP_VELOCITY = Global.jump_velocity
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():

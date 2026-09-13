@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b4h23i0kir82n"]
+
+[ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_j2ywv"]
+[ext_resource type="Resource" uid="uid://bvmdyqkglg4lq" path="res://item system/tres/effects/sme_oxygen.tres" id="2_7yjqt"]
+[ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="3_jnw6d"]
+
+[resource]
+script = ExtResource("3_jnw6d")
+item_name = "Oxygen increase"
+description = "+20 oxygen"
+price = 1
+is_consumable = true
+effects = Array[ExtResource("1_j2ywv")]([ExtResource("2_7yjqt")])
+metadata/_custom_type_script = "uid://dk25mq88apysw"

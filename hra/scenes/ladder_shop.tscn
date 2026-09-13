@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://d0kx5v5eqkeaa" path="res://hra/scripts/shop.gd" id="1_3xavg"]
 [ext_resource type="Texture2D" uid="uid://e6m7gi6ijie2" path="res://box1.png" id="2_gaghh"]
 [ext_resource type="Script" uid="uid://dsa04cosyjted" path="res://hra/scripts/ShopItemSlot.gd" id="3_k2y1l"]
-[ext_resource type="Resource" uid="uid://cqhbr4ewwu1yk" path="res://item system/tres/items/item_ladder_pack.tres" id="4_6rljf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8fxml"]
 size = Vector2(15, 15)
@@ -18,8 +17,6 @@ texture = ExtResource("2_gaghh")
 visibility_layer = 3
 collision_mask = 2
 script = ExtResource("3_k2y1l")
-static_shop = true
-static_item = ExtResource("4_6rljf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=219137141]
 shape = SubResource("RectangleShape2D_8fxml")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dbt0g5g6o0mrx"]
+
+[ext_resource type="Script" uid="uid://d2ixnh5rnfi4k" path="res://hra/scenes/highscore_menu.gd" id="1_54ofq"]
+
+[node name="highscore_menu" type="Node2D" unique_id=1413682592]
+script = ExtResource("1_54ofq")
+
+[node name="Label" type="Label" parent="." unique_id=2108559003]
+offset_left = 251.0
+offset_top = 204.0
+offset_right = 930.0
+offset_bottom = 440.0
+theme_override_font_sizes/font_size = 163
+text = "highscore"

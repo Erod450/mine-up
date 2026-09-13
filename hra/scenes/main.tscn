@@ -754,6 +754,9 @@ character_scene = ExtResource("3_waevm")
 ladder_shop_scene = ExtResource("4_4vexb")
 oxygen_shop_scene = ExtResource("5_c6pwa")
 item_shop_scene = ExtResource("6_k7oh8")
+noise_frequency = null
+noise_lacunarity = null
+falloff_power = null
 
 [node name="OreLayer" type="TileMapLayer" parent="TileMapLayer" unique_id=1508629998]
 z_index = 1
@@ -834,11 +837,22 @@ offset_bottom = 361.0
 theme_override_font_sizes/font_size = 64
 
 [node name="item_name_label" type="Label" parent="CanvasLayer" unique_id=586067003 groups=["item_label"]]
-offset_left = 294.0
-offset_top = 105.0
-offset_right = 840.0
-offset_bottom = 246.0
+offset_left = 298.0
+offset_top = 87.0
+offset_right = 844.0
+offset_bottom = 228.0
 theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="desc_label" type="Label" parent="CanvasLayer" unique_id=456164176 groups=["desc_label"]]
+visible = false
+offset_left = 300.0
+offset_top = 241.0
+offset_right = 846.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 27
+text = "dsfs"
 horizontal_alignment = 1
 vertical_alignment = 1
 

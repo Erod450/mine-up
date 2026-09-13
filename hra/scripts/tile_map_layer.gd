@@ -32,6 +32,8 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @onready var rareore_label: Label = $"../CanvasLayer/rareore_label"
 @onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
 
+var save_path = "user://variable.save"
+
 var fragile_breaking_time: float = 0.2
 
 var ore_noise_frequency:float = 0.18
@@ -76,6 +78,7 @@ func _process(delta: float) -> void:
 	else: lava_speed = Global.normal_lava_speed
 
 func _ready() -> void:
+	Global.update_ui.connect(_on_ui_changed)
 	update_ui()
 	setup_values()
 	_setup_noise()
@@ -321,21 +324,26 @@ func _unhandled_input(event: InputEvent) -> void:
 func mine_drops(tile_coords):
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 0:
 		Global.oxygen += Global.oxyore_oxygen_increase
+		Global.stat_changed.emit("oxygen", Global.oxygen)
+		EffectBus.fire("on_oxygen_collect", {"amount": Global.oxyore_oxygen_increase})
 		update_oxygen()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 1:
 		Global.common_ore_count += 1
 		Global.stat_changed.emit("common_ore_count", Global.common_ore_count)
+		EffectBus.fire("on_ore_collect")
 		update_ores_label()
 	
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 2:
 		Global.rare_ore_count += 1
 		Global.stat_changed.emit("rare_ore_count", Global.rare_ore_count)
+		EffectBus.fire("on_ore_collect")
 		update_ores_label()
 	
 	if get_cell_atlas_coords(tile_coords) in Global.oxygen_plants:
 		Global.oxygen += Global.oxyplant_oxygen_increase
 		Global.stat_changed.emit("oxygen", Global.oxygen)
+		EffectBus.fire("on_oxygen_collect", {"amount": Global.oxyore_oxygen_increase})
 		update_oxygen()
 	
 	if get_top_side_type(tile_coords) in Global.fragile_tiles:
@@ -360,8 +368,8 @@ func build_ladder():
 		set_cell(tile_coords, crystal_tileset_id, Global.ladder_tiles.pick_random())
 		
 		Global.ladder_count -= 1
-		update_ladder_label()
 		Global.stat_changed.emit("ladder_count", Global.ladder_count)
+		update_ladder_label()
 
 func get_8_neighbors_coords(tile_coords: Vector2i):
 	var neighbors_coords: Array[Vector2i] = []
@@ -491,7 +499,8 @@ func check_space_under(tile_count, tile_coords):
 	return true
 
 func _on_timer_timeout() -> void:
-	lava.position.y -= lava_speed
+	Global.lava_y_location -= lava_speed
+	lava.position.y = Global.lava_y_location
 
 func death(body):
 	body.queue_free()
@@ -504,7 +513,6 @@ func _on_oxygen_timer_timeout() -> void:
 	if Global.oxygen <= 0:
 		death(player)
 		oxygen_timer.stop()
-	print(Global.test_stat)
 
 func update_oxygen():
 	oxygen_label.text = str(Global.oxygen)
@@ -530,3 +538,8 @@ func mine_cell_at(tile_coords: Vector2i) -> void:
 	set_cells_terrain_connect([tile_coords], 0, -1)
 	ore_layer.erase_cell(tile_coords)
 	greenery_layer.erase_cell(tile_coords)
+
+func _on_ui_changed():
+	update_ui()
+
+func save()

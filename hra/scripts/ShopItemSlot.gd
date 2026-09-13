@@ -61,6 +61,11 @@ func show_item_name_on_screen():
 	var label := get_tree().get_first_node_in_group("item_label") as Label
 	label.text = item.item_name
 	label.show()
+	
+	var desc_label := get_tree().get_first_node_in_group("desc_label") as Label
+	desc_label.text = item.description
+	desc_label.show()
 
 func hide_item_name_on_screen():
 	get_tree().get_first_node_in_group("item_label").hide()
+	get_tree().get_first_node_in_group("desc_label").hide()
