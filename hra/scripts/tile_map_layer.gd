@@ -9,7 +9,7 @@ extends TileMapLayer
 @export var oxygen_shop_scene: PackedScene
 @export var item_shop_scene: PackedScene
 
-var map_height_increment: int = -20
+var map_height_increment: int = -75
 var map_width: int = 50
 var map_height: int = map_height_increment
 var old_map_height: int = 0
@@ -31,8 +31,8 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @onready var commonore_label: Label = $"../CanvasLayer/commonore_label"
 @onready var rareore_label: Label = $"../CanvasLayer/rareore_label"
 @onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
+@onready var player_to_lava_distance_label: Label = $"../CanvasLayer/player_to_lava_distance_label"
 
-var save_path = "user://variable.save"
 
 var fragile_breaking_time: float = 0.2
 
@@ -68,14 +68,23 @@ func _process(delta: float) -> void:
 	meters = int(player_tile_position.y) * -1
 	update_meters()
 	
+	var lava_tile_position: Vector2i = local_to_map(to_local(lava.global_position))
+	Global.player_to_lava_distance = (player_tile_position.y - lava_tile_position.y) * -1
+	update_player_to_lava_distance_label()
+	
 	if meters >= (map_height * -1) - 10:
 		old_map_height = map_height - shop_height
 		map_height += map_height_increment - shop_height
 		shop_count += 1
 		generate_map()
 	
+	var lava_speeder: float = float(meters)/Global.lava_speed_accelerator
+	lava_speed = Global.normal_lava_speed + lava_speeder
+	
 	if meters >= (old_map_height * -1) -3 and meters <= (old_map_height * -1) +1: lava_speed = 0
-	else: lava_speed = Global.normal_lava_speed
+	else: lava_speed = Global.normal_lava_speed + lava_speeder
+	
+	lava.position.y = Global.lava_y_location
 
 func _ready() -> void:
 	Global.update_ui.connect(_on_ui_changed)
@@ -95,6 +104,7 @@ func update_ui():
 	update_meters()
 	update_ores_label()
 	update_ladder_label()
+	update_player_to_lava_distance_label()
 
 func _setup_noise() -> void:
 	noise.seed = randi()
@@ -500,10 +510,12 @@ func check_space_under(tile_count, tile_coords):
 
 func _on_timer_timeout() -> void:
 	Global.lava_y_location -= lava_speed
-	lava.position.y = Global.lava_y_location
 
 func death(body):
+	set_high_score()
+	
 	body.queue_free()
+	get_tree().change_scene_to_file("res://hra/scenes/main_menu.tscn")
 
 func _on_oxygen_timer_timeout() -> void:
 	Global.oxygen -= 1
@@ -542,4 +554,14 @@ func mine_cell_at(tile_coords: Vector2i) -> void:
 func _on_ui_changed():
 	update_ui()
 
-func save()
+func save_high_score():
+	var file = FileAccess.open(Global.save_path, FileAccess.WRITE)
+	file.store_var(Global.high_score)
+
+func set_high_score():
+	if meters > Global.high_score:
+		Global.high_score = meters
+		save_high_score()
+
+func update_player_to_lava_distance_label():
+	player_to_lava_distance_label.text = str(Global.player_to_lava_distance)

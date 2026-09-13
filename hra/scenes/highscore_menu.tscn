@@ -12,3 +12,11 @@ offset_right = 930.0
 offset_bottom = 440.0
 theme_override_font_sizes/font_size = 163
 text = "highscore"
+
+[node name="back_to_menu" type="Button" parent="." unique_id=1685658956]
+offset_left = 393.0
+offset_top = 476.0
+offset_right = 739.0
+offset_bottom = 615.0
+
+[connection signal="pressed" from="back_to_menu" to="." method="_on_back_to_menu_pressed"]

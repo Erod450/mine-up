@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatModifierEffect" format=3 uid="uid://bdqfc8ofjeh68"]
+
+[ext_resource type="Script" uid="uid://iga72tsxty52" path="res://item system/effects/stat_modifier_effect.gd" id="1_5kbh6"]
+
+[resource]
+script = ExtResource("1_5kbh6")
+stat_name = &"lava_y_location"
+amount = 480.0
+trigger = &"on_pickup"
+metadata/_custom_type_script = "uid://iga72tsxty52"

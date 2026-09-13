@@ -754,9 +754,6 @@ character_scene = ExtResource("3_waevm")
 ladder_shop_scene = ExtResource("4_4vexb")
 oxygen_shop_scene = ExtResource("5_c6pwa")
 item_shop_scene = ExtResource("6_k7oh8")
-noise_frequency = null
-noise_lacunarity = null
-falloff_power = null
 
 [node name="OreLayer" type="TileMapLayer" parent="TileMapLayer" unique_id=1508629998]
 z_index = 1
@@ -834,6 +831,13 @@ offset_left = 21.0
 offset_top = 273.0
 offset_right = 152.0
 offset_bottom = 361.0
+theme_override_font_sizes/font_size = 64
+
+[node name="player_to_lava_distance_label" type="Label" parent="CanvasLayer" unique_id=90014154]
+offset_left = 514.0
+offset_top = 495.0
+offset_right = 645.0
+offset_bottom = 583.0
 theme_override_font_sizes/font_size = 64
 
 [node name="item_name_label" type="Label" parent="CanvasLayer" unique_id=586067003 groups=["item_label"]]

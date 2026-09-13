@@ -34,6 +34,20 @@ var shop_item_tile: Vector2i = Vector2i(4,6)
 var background_tiles: Array[Vector2i]
 
 var high_score: int
+var save_path = "user://variable.save"
+
+var player_to_lava_distance: int
+
+func _ready() -> void:
+	find_items()
+	load_high_score()
+
+func load_high_score():
+	if FileAccess.file_exists(save_path):
+		var file = FileAccess.open(save_path, FileAccess.READ)
+		high_score = file.get_var(high_score)
+	else:
+		print("failed load")
 
 #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
 var base_shoot_cooldown: float = 0.5
@@ -50,7 +64,9 @@ var ladder_count: int = 40
 var common_ore_count: int = 0
 var rare_ore_count: int = 0
 
-var normal_lava_speed: float = 0.75
+var lava_speed_accelerator = 250
+
+var normal_lava_speed: float = 1
 
 var lava_y_location: float
 
@@ -62,7 +78,7 @@ var test_stat: int = 0
 
 var items: Array[Item] = []
 
-func _ready() -> void:
+func find_items() -> void:
 	var dir := DirAccess.open("res://item system/tres/items/")
 	for file_name in dir.get_files():
 		if file_name.ends_with(".tres"):

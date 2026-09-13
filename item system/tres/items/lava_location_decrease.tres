@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://pl7r2p5hs2f3"]
+
+[ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_0cp7b"]
+[ext_resource type="Resource" uid="uid://bdqfc8ofjeh68" path="res://item system/tres/effects/sme_lava_down.tres" id="2_fqh6t"]
+[ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="2_rb6d7"]
+
+[resource]
+script = ExtResource("2_rb6d7")
+item_name = "Lava dropper"
+description = "Lava drops -15 blocks"
+price = 1
+is_consumable = true
+effects = Array[ExtResource("1_0cp7b")]([ExtResource("2_fqh6t")])
+metadata/_custom_type_script = "uid://dk25mq88apysw"
