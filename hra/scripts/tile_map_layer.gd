@@ -32,6 +32,7 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @onready var rareore_label: Label = $"../CanvasLayer/rareore_label"
 @onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
 @onready var player_to_lava_distance_label: Label = $"../CanvasLayer/player_to_lava_distance_label"
+@onready var main_menu_button: Button = $"../CanvasLayer/main_menu"
 
 
 var fragile_breaking_time: float = 0.2
@@ -59,6 +60,8 @@ var meters: int
 var player: CharacterBody2D
 
 var lava_speed: float
+
+var in_pause_menu: bool = false
 
 func _process(delta: float) -> void:
 	if player == null:
@@ -88,12 +91,13 @@ func _process(delta: float) -> void:
 
 func _ready() -> void:
 	Global.update_ui.connect(_on_ui_changed)
-	update_ui()
 	setup_values()
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
 	await generate_map()
+	Global.reset_run()
+	update_ui()
 	spawn_player()
 
 func setup_values():
@@ -330,6 +334,9 @@ func spawn_player():
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("lmb"):
 		build_ladder()
+		
+	if event.is_action_pressed("escape_menu"):
+		pause_game()
 
 func mine_drops(tile_coords):
 	if ore_layer.get_cell_atlas_coords(tile_coords) == Global.ore_tile and ore_layer.get_cell_alternative_tile(tile_coords) == 0:
@@ -448,8 +455,7 @@ func check_ground_plant_space(coords):
 		return true
 	return false
 
-
-func check_no_space_on_sides(tile_coords, sides):
+func check_no_space_on_sides(tile_coords, sides) -> bool:
 	for side in sides:
 		var neighbor = get_neighbor_cell(tile_coords, side)
 		var neighbor_type = get_cell_atlas_coords(neighbor)
@@ -457,7 +463,7 @@ func check_no_space_on_sides(tile_coords, sides):
 			return false
 	return true
 
-func check_cave_tiles_on_sides(tile_coords, sides):
+func check_cave_tiles_on_sides(tile_coords, sides) -> bool:
 	for side in sides:
 		var neighbor = get_neighbor_cell(tile_coords, side)
 		var neighbor_type = get_cell_atlas_coords(neighbor)
@@ -515,7 +521,9 @@ func death(body):
 	set_high_score()
 	
 	body.queue_free()
-	get_tree().change_scene_to_file("res://hra/scenes/main_menu.tscn")
+	
+	#get_tree().reload_current_scene()
+	get_tree().change_scene_to_file("res://hra/scenes/highscore_menu.tscn")
 
 func _on_oxygen_timer_timeout() -> void:
 	Global.oxygen -= 1
@@ -565,3 +573,16 @@ func set_high_score():
 
 func update_player_to_lava_distance_label():
 	player_to_lava_distance_label.text = str(Global.player_to_lava_distance)
+
+func pause_game():
+	in_pause_menu = true
+	main_menu_button.show()
+	get_tree().paused = true
+
+func resume_game():
+	in_pause_menu = false
+	main_menu_button.hide()
+	get_tree().paused = false
+
+func _on_main_menu_pressed() -> void:
+	resume_game()

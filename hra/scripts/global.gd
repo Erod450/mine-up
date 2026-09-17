@@ -49,9 +49,9 @@ func load_high_score():
 	else:
 		print("failed load")
 
-#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
+#xxxxxxxxxxxxxxxxxxx
 var base_shoot_cooldown: float = 0.5
-#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
+#xxxxxxxxxxxxxxxxxxx
 var speed = 200
 var jump_velocity = -350
 
@@ -76,6 +76,8 @@ var oxyplant_oxygen_increase: int = 15
 
 var test_stat: int = 0
 
+var items_in_inventory: Array[Item] = []
+
 var items: Array[Item] = []
 
 func find_items() -> void:
@@ -84,4 +86,31 @@ func find_items() -> void:
 		if file_name.ends_with(".tres"):
 			items.append(load("res://item system/tres/items/" + file_name))
 
-var items_in_inventory: Array[Item] = []
+#xxxxxxxxxxxxxxxxxx
+
+func reset_run():
+	speed = 200
+	jump_velocity = -350
+
+	shoot_cooldown = base_shoot_cooldown
+	projectile_speed = 175
+
+	oxygen = 60
+	ladder_count = 40
+
+	common_ore_count = 0
+	rare_ore_count = 0
+
+	lava_speed_accelerator = 250
+
+	normal_lava_speed = 1
+
+	lava_y_location = 0
+
+	lava_speed_increment = 0.1
+	oxyore_oxygen_increase = 15
+	oxyplant_oxygen_increase= 15
+
+	test_stat = 0
+
+	items_in_inventory = []
