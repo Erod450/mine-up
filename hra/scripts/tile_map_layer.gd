@@ -33,7 +33,7 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
 @onready var player_to_lava_distance_label: Label = $"../CanvasLayer/player_to_lava_distance_label"
 @onready var main_menu_button: Button = $"../CanvasLayer/main_menu"
-
+@onready var loading_screen: Control = $"../CanvasLayer/loading_screen"
 
 var fragile_breaking_time: float = 0.2
 
@@ -95,7 +95,9 @@ func _ready() -> void:
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
+	start_loading_screen()
 	await generate_map()
+	end_loading_screen()
 	Global.reset_run()
 	update_ui()
 	spawn_player()
@@ -227,7 +229,7 @@ func generate_oxygen_plants(x, y):
 	var coords = Vector2i(x, y)
 	var rndm_chance = randf()
 	if get_bottom_side_type(coords) in Global.ground_tiles and check_space_over(6, coords):
-		if rndm_chance <= 0.1:
+		if rndm_chance <= Global.oxygen_plant_chance:
 			var oxygen_plant = Global.oxygen_plants.pick_random()
 			set_cell(coords, crystal_tileset_id, oxygen_plant)
 
@@ -235,7 +237,7 @@ func generate_roof_plants(x, y):
 	var coords = Vector2i(x, y)
 	var rndm_chance = randf()
 	if get_top_side_type(coords) in Global.roof_tiles and check_roof_plant_space(coords):
-		if rndm_chance <= 0.4:
+		if rndm_chance <= Global.roof_plant_chance:
 			var roof_plant = Global.roof_plants.pick_random()
 			set_cell(coords, crystal_tileset_id, roof_plant)
 
@@ -243,7 +245,7 @@ func generate_ground_plants(x, y):
 	var coords = Vector2i(x, y)
 	var rndm_chance = randf()
 	if get_bottom_side_type(coords) in Global.ground_tiles and check_ground_plant_space(coords):
-		if rndm_chance <= 0.4:
+		if rndm_chance <= Global.ground_plant_chance:
 			var ground_plant = Global.ground_plants.pick_random()
 			set_cell(coords, crystal_tileset_id, ground_plant)
 
@@ -586,3 +588,9 @@ func resume_game():
 
 func _on_main_menu_pressed() -> void:
 	resume_game()
+
+func start_loading_screen() -> void:
+	loading_screen.show()
+
+func end_loading_screen() -> void:
+	loading_screen.hide()

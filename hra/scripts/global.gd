@@ -74,7 +74,9 @@ var lava_speed_increment: float = 0.1
 var oxyore_oxygen_increase: int = 15
 var oxyplant_oxygen_increase: int = 15
 
-var test_stat: int = 0
+var oxygen_plant_chance: float = 0.1
+var ground_plant_chance: float = 0.75
+var roof_plant_chance: float = 0.4
 
 var items_in_inventory: Array[Item] = []
 
@@ -110,7 +112,5 @@ func reset_run():
 	lava_speed_increment = 0.1
 	oxyore_oxygen_increase = 15
 	oxyplant_oxygen_increase= 15
-
-	test_stat = 0
 
 	items_in_inventory = []
