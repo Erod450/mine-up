@@ -759,10 +759,8 @@ texture_region_size = Vector2i(32, 32)
 0:0/next_alternative_id = 5
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 8)
-0:0/0/modulate = Color(0.83157915, 0.4252973, 0.15995988, 1)
 0:0/2 = 2
 0:0/2/flip_v = true
-0:0/2/modulate = Color(0.83137256, 0.42352942, 0.16078432, 1)
 
 [sub_resource type="TileSet" id="TileSet_waevm"]
 tile_size = Vector2i(32, 32)
@@ -910,8 +908,8 @@ offset_bottom = 40.0
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/loading_screen" unique_id=1325590830]
 layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 1971.0
+offset_bottom = 1173.0
 color = Color(0.60273105, 0.1791625, 0.5493507, 1)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1680487767]
