@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MechanicModifierEffect" format=3 uid="uid://b64goco6b5olf"]
+
+[ext_resource type="Script" uid="uid://igiy43rctk7g" path="res://item system/effects/mechanic_modifier_effect.gd" id="1_t611v"]
+
+[resource]
+script = ExtResource("1_t611v")
+mechanic_name = &"dash"
+trigger = &"on_pickup"
+metadata/_custom_type_script = "uid://igiy43rctk7g"

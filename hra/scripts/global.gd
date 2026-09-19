@@ -54,6 +54,8 @@ var base_shoot_cooldown: float = 0.5
 #xxxxxxxxxxxxxxxxxxx
 var speed = 200
 var jump_velocity = -350
+var dash_velocity = 500
+var dash = false
 
 var shoot_cooldown: float = base_shoot_cooldown
 var projectile_speed: int = 175
@@ -93,6 +95,8 @@ func find_items() -> void:
 func reset_run():
 	speed = 200
 	jump_velocity = -350
+	dash_velocity = 500
+	dash = false
 
 	shoot_cooldown = base_shoot_cooldown
 	projectile_speed = 175

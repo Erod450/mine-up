@@ -4,25 +4,30 @@ extends CharacterBody2D
 
 @export var projectile_scene: PackedScene
 var can_shoot: bool = true
-
-var SPEED = Global.speed
-var JUMP_VELOCITY = Global.jump_velocity
+var can_dash: bool = false
 
 func _physics_process(delta: float) -> void:
+	if is_on_floor():
+		can_dash = true
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	if Input.is_action_pressed("w") and is_on_floor() and get_tile_over_player() in Global.background_tiles:
-		velocity.y = JUMP_VELOCITY
-		
+		velocity.y = Global.jump_velocity
+	
 	elif Input.is_action_pressed("w") and get_tile_over_player() in Global.ladder_tiles:
-		velocity.y = JUMP_VELOCITY/3
-
+		velocity.y = Global.jump_velocity/3
+	
 	var direction := Input.get_axis("a", "d")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * Global.speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, Global.speed)
+	
+	if Input.is_action_just_pressed("up_dash") and Global.dash and can_dash:
+		velocity.y = -Global.dash_velocity
+		can_dash = false
 
 	move_and_slide()
 

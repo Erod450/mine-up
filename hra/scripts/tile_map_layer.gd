@@ -9,7 +9,7 @@ extends TileMapLayer
 @export var oxygen_shop_scene: PackedScene
 @export var item_shop_scene: PackedScene
 
-var map_height_increment: int = -75
+var map_height_increment: int = -20
 var map_width: int = 50
 var map_height: int = map_height_increment
 var old_map_height: int = 0

@@ -10,10 +10,14 @@ func _on_purchase_requested(slot: ShopItemSlot, item: Item) -> void:
 		push_warning("Shop: slot nemá nastavený item")
 		return
 
-	if Global.common_ore_count < item.price:
-		return
-
+	if Global.common_ore_count < item.price: return
+	
+	if item in Global.items_in_inventory: return
+	
+	Global.items_in_inventory.append(item)
+	Global.items.erase(item)
 	Global.common_ore_count -= item.price
+	
 	if item.is_consumable:
 		EffectBus.apply_consumable(item)
 	else:
