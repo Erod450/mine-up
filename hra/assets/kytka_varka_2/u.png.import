@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cuorqnawn612o"
-path="res://.godot/imported/e.png-51dc5d7a1ec80d097779973d39e3a7db.ctex"
+uid="uid://cx8r4fjbanns8"
+path="res://.godot/imported/u.png-9548253215167ef67fffe8f56578178e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://experimentalni kytky/e.png"
-dest_files=["res://.godot/imported/e.png-51dc5d7a1ec80d097779973d39e3a7db.ctex"]
+source_file="res://hra/assets/kytka_varka_2/u.png"
+dest_files=["res://.godot/imported/u.png-9548253215167ef67fffe8f56578178e.ctex"]
 
 [params]
 
