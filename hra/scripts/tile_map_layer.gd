@@ -32,7 +32,7 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @onready var rareore_label: Label = $"../CanvasLayer/rareore_label"
 @onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
 @onready var player_to_lava_distance_label: Label = $"../CanvasLayer/player_to_lava_distance_label"
-@onready var main_menu_button: Button = $"../CanvasLayer/main_menu"
+@onready var main_menu: Button = $"../CanvasLayer/pause_menu/main_menu"
 @onready var loading_screen: Control = $"../CanvasLayer/loading_screen"
 
 var fragile_breaking_time: float = 0.2
@@ -578,12 +578,12 @@ func update_player_to_lava_distance_label():
 
 func pause_game():
 	in_pause_menu = true
-	main_menu_button.show()
+	main_menu.show()
 	get_tree().paused = true
 
 func resume_game():
 	in_pause_menu = false
-	main_menu_button.hide()
+	main_menu.hide()
 	get_tree().paused = false
 
 func _on_main_menu_pressed() -> void:

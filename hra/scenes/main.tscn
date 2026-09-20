@@ -892,14 +892,6 @@ vertical_alignment = 1
 [node name="Oxygen_timer" type="Timer" parent="CanvasLayer" unique_id=923378202]
 autostart = true
 
-[node name="main_menu" type="Button" parent="CanvasLayer" unique_id=282297766]
-process_mode = 3
-visible = false
-offset_left = 28.0
-offset_top = 522.0
-offset_right = 344.0
-offset_bottom = 606.0
-
 [node name="loading_screen" type="Control" parent="CanvasLayer" unique_id=956586794]
 layout_mode = 3
 anchors_preset = 0
@@ -911,6 +903,21 @@ layout_mode = 0
 offset_right = 1971.0
 offset_bottom = 1173.0
 color = Color(0.60273105, 0.1791625, 0.5493507, 1)
+
+[node name="pause_menu" type="Control" parent="CanvasLayer" unique_id=825606367]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="main_menu" type="Button" parent="CanvasLayer/pause_menu" unique_id=282297766]
+process_mode = 3
+visible = false
+layout_mode = 0
+offset_left = 28.0
+offset_top = 522.0
+offset_right = 344.0
+offset_bottom = 606.0
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1680487767]
 
@@ -928,4 +935,4 @@ texture = ExtResource("7_va07o")
 [connection signal="body_entered" from="CollisionShape2D" to="TileMapLayer" method="_on_collision_shape_2d_body_entered"]
 [connection signal="timeout" from="CollisionShape2D/Timer" to="TileMapLayer" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Oxygen_timer" to="TileMapLayer" method="_on_oxygen_timer_timeout"]
-[connection signal="pressed" from="CanvasLayer/main_menu" to="TileMapLayer" method="_on_main_menu_pressed"]
+[connection signal="pressed" from="CanvasLayer/pause_menu/main_menu" to="TileMapLayer" method="_on_main_menu_pressed"]
