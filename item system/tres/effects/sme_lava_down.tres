@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_5kbh6")
 stat_name = &"lava_y_location"
-amount = 480.0
+amount = 320.0
 trigger = &"on_pickup"
 metadata/_custom_type_script = "uid://iga72tsxty52"

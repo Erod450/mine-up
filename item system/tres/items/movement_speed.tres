@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dywbi525tt162"]
+
+[ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_iqpkj"]
+[ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="2_0oeus"]
+[ext_resource type="Resource" uid="uid://bouk5gm1p3xau" path="res://item system/tres/effects/spme_increase_movement_speed.tres" id="2_ijifw"]
+
+[resource]
+script = ExtResource("2_0oeus")
+item_name = "movement speed"
+description = "+10% movement speed"
+price = 1
+effects = Array[ExtResource("1_iqpkj")]([ExtResource("2_ijifw")])
+metadata/_custom_type_script = "uid://dk25mq88apysw"

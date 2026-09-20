@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Cataract: Ascend"
+config/name="Mine up!"
 run/main_scene="uid://db6ikgab6q573"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
@@ -19,11 +19,16 @@ config/icon="res://icon.svg"
 
 Global="*uid://b15242vw4ms5x"
 EffectBus="*uid://cw1s6k3710ded"
+SilentWolf="*uid://bhgynpou08fyw"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/silent_wolf/plugin.cfg")
 
 [input]
 

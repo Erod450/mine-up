@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d1pnroi5f6b4k"]
+
+[ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_410bl"]
+[ext_resource type="Resource" uid="uid://bq0er54qvy2i8" path="res://item system/tres/effects/spme_increase_mining_speed.tres" id="2_dfv18"]
+[ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="2_x13r1"]
+
+[resource]
+script = ExtResource("2_x13r1")
+item_name = "Fast shooter"
+description = "-10% Shooting cooldown"
+price = 5
+is_consumable = true
+effects = Array[ExtResource("1_410bl")]([ExtResource("2_dfv18")])
+metadata/_custom_type_script = "uid://dk25mq88apysw"

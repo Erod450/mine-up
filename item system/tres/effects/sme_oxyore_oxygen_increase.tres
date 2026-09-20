@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatModifierEffect" format=3 uid="uid://h8cn5alj0dah"]
+
+[ext_resource type="Script" uid="uid://iga72tsxty52" path="res://item system/effects/stat_modifier_effect.gd" id="1_wtw2p"]
+
+[resource]
+script = ExtResource("1_wtw2p")
+stat_name = &"oxyore_oxygen_increase"
+amount = 5.0
+trigger = &"on_pickup"
+metadata/_custom_type_script = "uid://iga72tsxty52"

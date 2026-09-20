@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://57qrr8drabls"]
+
+[ext_resource type="Script" uid="uid://ct1l2yt0a6q13" path="res://item system/tres/effects/global_leaderboard.gd" id="1_a8p38"]
+
+[node name="global_leaderboard" type="Control" unique_id=63741246]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a8p38")
+
+[node name="submit_button" type="Button" parent="." unique_id=1504497238]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.375
+anchor_top = 0.6033951
+anchor_right = 0.6197917
+anchor_bottom = 0.6712962
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "submit"
+metadata/_edit_use_anchors_ = true
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1922056090]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -55.0
+offset_right = 98.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Enter name"
+
+[connection signal="pressed" from="submit_button" to="." method="_on_submit_button_pressed"]

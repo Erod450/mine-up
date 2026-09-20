@@ -6,9 +6,9 @@
 
 [resource]
 script = ExtResource("2_rb6d7")
-item_name = "Lava dropper"
-description = "Lava drops -15 blocks"
-price = 1
+item_name = "Water level reducer"
+description = "Water drops -10 blocks"
+price = 2
 is_consumable = true
 effects = Array[ExtResource("1_0cp7b")]([ExtResource("2_fqh6t")])
 metadata/_custom_type_script = "uid://dk25mq88apysw"

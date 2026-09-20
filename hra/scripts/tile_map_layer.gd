@@ -9,7 +9,7 @@ extends TileMapLayer
 @export var oxygen_shop_scene: PackedScene
 @export var item_shop_scene: PackedScene
 
-var map_height_increment: int = -20
+var map_height_increment: int = -50
 var map_width: int = 50
 var map_height: int = map_height_increment
 var old_map_height: int = 0
@@ -262,10 +262,10 @@ func generate_ores(x, y):
 	var commonore_chance: float = 0.5
 	generate_ore(x, y, commonore_chance, ore_tile, commonore_index)
 	
-	#rare ore
-	var rareore_index: int = 2
-	var rareore_chance: float = 0.5
-	generate_ore(x, y, rareore_chance, ore_tile, rareore_index)
+	##rare ore
+	#var rareore_index: int = 2
+	#var rareore_chance: float = 0.5
+	#generate_ore(x, y, rareore_chance, ore_tile, rareore_index)
 	
 	#legendary ore
 	#var legendaryore_chance: float = 0.7

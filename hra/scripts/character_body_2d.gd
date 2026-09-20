@@ -7,6 +7,9 @@ var can_shoot: bool = true
 var can_dash: bool = false
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_pressed("shoot") and can_shoot:
+		shoot()
+	
 	if is_on_floor():
 		can_dash = true
 	
@@ -35,10 +38,6 @@ func get_tile_over_player() -> Vector2i:
 	var tile_pos = tilemap.local_to_map(position)
 	var tile_type = tilemap.get_cell_atlas_coords(tile_pos)
 	return tile_type
-
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("shoot") and can_shoot:
-		shoot()
 
 func shoot():
 	can_shoot = false

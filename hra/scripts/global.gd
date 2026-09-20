@@ -39,8 +39,20 @@ var save_path = "user://variable.save"
 var player_to_lava_distance: int
 
 func _ready() -> void:
-	find_items()
 	load_high_score()
+	set_up_silentwolf_leaderboard()
+	find_items()
+
+func set_up_silentwolf_leaderboard():
+	SilentWolf.configure({
+		"api_key": "cKxrGg9B0Gabisdu8S5dh1XxmtAdgwXp8Am5rxPz",
+		"game_id": "Mineup!",
+		"log_level": 1
+	})
+
+	SilentWolf.configure_scores({
+		"open_scene_on_close": "res://scenes/MainPage.tscn"
+	})
 
 func load_high_score():
 	if FileAccess.file_exists(save_path):
@@ -49,12 +61,13 @@ func load_high_score():
 	else:
 		print("failed load")
 
-#xxxxxxxxxxxxxxxxxxx
+#xxxxxxxxxxxxxxxxxxx potrebuju tohle jeste vubec??
 var base_shoot_cooldown: float = 0.5
+
 #xxxxxxxxxxxxxxxxxxx
 var speed = 200
 var jump_velocity = -350
-var dash_velocity = 500
+var dash_velocity = 400
 var dash = false
 
 var shoot_cooldown: float = base_shoot_cooldown
@@ -66,14 +79,14 @@ var ladder_count: int = 40
 var common_ore_count: int = 0
 var rare_ore_count: int = 0
 
-var lava_speed_accelerator = 250
+var lava_speed_accelerator = 150 # cim mensi tim rychlejsi stoupani 
 
 var normal_lava_speed: float = 1
 
 var lava_y_location: float
 
 var lava_speed_increment: float = 0.1
-var oxyore_oxygen_increase: int = 15
+var oxyore_oxygen_increase: int = 5
 var oxyplant_oxygen_increase: int = 15
 
 var oxygen_plant_chance: float = 0.1
@@ -95,7 +108,7 @@ func find_items() -> void:
 func reset_run():
 	speed = 200
 	jump_velocity = -350
-	dash_velocity = 500
+	dash_velocity = 400
 	dash = false
 
 	shoot_cooldown = base_shoot_cooldown
@@ -107,14 +120,14 @@ func reset_run():
 	common_ore_count = 0
 	rare_ore_count = 0
 
-	lava_speed_accelerator = 250
+	lava_speed_accelerator = 150
 
 	normal_lava_speed = 1
 
 	lava_y_location = 0
 
 	lava_speed_increment = 0.1
-	oxyore_oxygen_increase = 15
+	oxyore_oxygen_increase = 5
 	oxyplant_oxygen_increase= 15
 
 	items_in_inventory = []

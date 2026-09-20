@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatPercentModifierEffect" format=3 uid="uid://bouk5gm1p3xau"]
+
+[ext_resource type="Script" uid="uid://2ou7eds8ycf" path="res://item system/effects/stat_percent_modifier_effect.gd" id="1_r7r4g"]
+
+[resource]
+script = ExtResource("1_r7r4g")
+stat_name = &"movement_speed"
+percent_amount = 10.0
+trigger = &"on_pickup"
+metadata/_custom_type_script = "uid://2ou7eds8ycf"

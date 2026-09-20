@@ -6,8 +6,8 @@
 
 [resource]
 script = ExtResource("2_chre2")
-item_name = "Dash"
-description = "Use space do dash upwards"
-price = 1
+item_name = "Dasher"
+description = "Press \"space\" to dash upwards"
+price = 10
 effects = Array[ExtResource("1_k1gdj")]([ExtResource("2_3s86g")])
 metadata/_custom_type_script = "uid://dk25mq88apysw"

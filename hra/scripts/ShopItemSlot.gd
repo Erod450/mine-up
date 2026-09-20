@@ -9,7 +9,7 @@ signal player_exited_range(slot: ShopItemSlot)
 @export var static_item: Item
 @export var purchased_modulate: Color = Color(0.5, 0.5, 0.5, 0.6)
 
-var item: Item 
+var item: Item
 
 var is_purchased: bool = false
 var _player_in_range: bool = false
