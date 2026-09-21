@@ -3,9 +3,44 @@
 [ext_resource type="Script" uid="uid://rqsujiolbtd4" path="res://hra/scripts/character_body_2d.gd" id="1_ij6vw"]
 [ext_resource type="Texture2D" uid="uid://bypbq6ioplwya" path="res://icon.svg" id="2_ghijl"]
 [ext_resource type="PackedScene" uid="uid://yhu50o12c4nb" path="res://hra/scenes/projectile.tscn" id="2_njycu"]
+[ext_resource type="Texture2D" uid="uid://d1h2y57kbl0b0" path="res://Sprite-0003.png" id="4_bbp8w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0y0qs"]
 radius = 60.0
+
+[sub_resource type="Curve" id="Curve_y7ts6"]
+_data = [Vector2(0, 0.9854014), 0.0, 0.0, 0, 0, Vector2(0.5, 0.51094884), 0.0, 0.0, 0, 0, Vector2(1, 0.99999994), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_oex07"]
+curve = SubResource("Curve_y7ts6")
+
+[sub_resource type="Curve" id="Curve_bbp8w"]
+_data = [Vector2(0.0028571412, 0.021897793), 0.0, 0.0, 0, 0, Vector2(0.24857144, 1), 0.0, 0.0, 0, 0, Vector2(0.88571423, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_bbp8w"]
+curve = SubResource("Curve_bbp8w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_njycu"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(3000, 0, 0)
+direction = Vector3(1, 1, 0)
+spread = 100.0
+gravity = Vector3(25, 25, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+radial_accel_min = -9.270002
+radial_accel_max = 8.759997
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = -2.2351742e-06
+damping_min = 6.1860003
+damping_max = 11.083
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_bbp8w")
+emission_curve = SubResource("CurveTexture_oex07")
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=469188582 groups=["player"]]
 scale = Vector2(0.25, 0.25)
@@ -25,3 +60,12 @@ texture = ExtResource("2_ghijl")
 zoom = Vector2(2, 2)
 limit_left = 0
 limit_right = 1600
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Camera2D" unique_id=1977184628]
+z_index = -1
+texture_filter = 1
+position = Vector2(524, -652)
+amount = 64
+texture = ExtResource("4_bbp8w")
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_njycu")

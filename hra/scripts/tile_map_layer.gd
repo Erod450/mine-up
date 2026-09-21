@@ -9,7 +9,7 @@ extends TileMapLayer
 @export var oxygen_shop_scene: PackedScene
 @export var item_shop_scene: PackedScene
 
-var map_height_increment: int = -50
+var map_height_increment: int = -20
 var map_width: int = 50
 var map_height: int = map_height_increment
 var old_map_height: int = 0
@@ -34,6 +34,7 @@ var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
 @onready var player_to_lava_distance_label: Label = $"../CanvasLayer/player_to_lava_distance_label"
 @onready var main_menu: Button = $"../CanvasLayer/pause_menu/main_menu"
 @onready var loading_screen: Control = $"../CanvasLayer/loading_screen"
+@onready var paralax_2_material: ShaderMaterial = $"../Node2D/Parallax2D/Paralax2".material
 
 var fragile_breaking_time: float = 0.2
 
@@ -62,6 +63,8 @@ var player: CharacterBody2D
 var lava_speed: float
 
 var in_pause_menu: bool = false
+var was_in_shop: bool = false
+var shader_transition_running: bool = false
 
 func _process(delta: float) -> void:
 	if player == null:
@@ -84,10 +87,27 @@ func _process(delta: float) -> void:
 	var lava_speeder: float = float(meters)/Global.lava_speed_accelerator
 	lava_speed = Global.normal_lava_speed + lava_speeder
 	
-	if meters >= (old_map_height * -1) -3 and meters <= (old_map_height * -1) +1: lava_speed = 0
-	else: lava_speed = Global.normal_lava_speed + lava_speeder
+	var currently_in_shop = (meters >= (old_map_height * -1) -3 and meters <= (old_map_height * -1) +1)
 	
-	lava.position.y = Global.lava_y_location
+	if currently_in_shop:
+		lava_speed = 0
+	else:
+		lava.position.y = Global.lava_y_location
+	
+	if currently_in_shop != was_in_shop and not shader_transition_running:
+		was_in_shop = currently_in_shop
+		shader_transition_running = true
+		
+		if was_in_shop:
+			await set_shop_shader()
+		
+		else:
+			await unset_shop_shader()
+		
+		shader_transition_running = false
+	
+	lava_speed = Global.normal_lava_speed + lava_speeder
+
 
 func _ready() -> void:
 	Global.update_ui.connect(_on_ui_changed)
@@ -594,3 +614,23 @@ func start_loading_screen() -> void:
 
 func end_loading_screen() -> void:
 	loading_screen.hide()
+
+func set_shop_shader():
+	var tween = create_tween()
+	tween.tween_method(
+		func(value): paralax_2_material.set_shader_parameter("strength", value),
+		0.005,
+		0.25,
+		1.0
+	)
+	await tween.finished
+
+func unset_shop_shader():
+	var tween = create_tween()
+	tween.tween_method(
+		func(value): paralax_2_material.set_shader_parameter("strength", value),
+		0.25,
+		0.005,
+		1.0
+	)
+	await tween.finished
