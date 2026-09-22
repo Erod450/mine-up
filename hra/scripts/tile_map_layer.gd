@@ -92,7 +92,8 @@ func _process(delta: float) -> void:
 	if currently_in_shop:
 		lava_speed = 0
 	else:
-		lava.position.y = Global.lava_y_location
+		#lava.position.y = Global.lava_y_location
+		pass
 	
 	if currently_in_shop != was_in_shop and not shader_transition_running:
 		was_in_shop = currently_in_shop
