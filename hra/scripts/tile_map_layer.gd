@@ -92,8 +92,7 @@ func _process(delta: float) -> void:
 	if currently_in_shop:
 		lava_speed = 0
 	else:
-		#lava.position.y = Global.lava_y_location
-		pass
+		lava.position.y = Global.lava_y_location
 	
 	if currently_in_shop != was_in_shop and not shader_transition_running:
 		was_in_shop = currently_in_shop
@@ -106,8 +105,6 @@ func _process(delta: float) -> void:
 			await unset_shop_shader()
 		
 		shader_transition_running = false
-	
-	lava_speed = Global.normal_lava_speed + lava_speeder
 
 
 func _ready() -> void:
@@ -620,7 +617,7 @@ func set_shop_shader():
 	var tween = create_tween()
 	tween.tween_method(
 		func(value): paralax_2_material.set_shader_parameter("strength", value),
-		0.005,
+		0.002,
 		0.25,
 		1.0
 	)
@@ -631,7 +628,7 @@ func unset_shop_shader():
 	tween.tween_method(
 		func(value): paralax_2_material.set_shader_parameter("strength", value),
 		0.25,
-		0.005,
+		0.002,
 		1.0
 	)
 	await tween.finished
