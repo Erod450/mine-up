@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcrrm2g65nire"
-path="res://.godot/imported/AnimationSheet.png-4d2d87ee808950f93e501948783ee654.ctex"
+uid="uid://chq6il4fn74oh"
+path="res://.godot/imported/zaba_climb.png-88bd09b7f4db9b067db9413e3886f244.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://hra/assets/AnimationSheet.png"
-dest_files=["res://.godot/imported/AnimationSheet.png-4d2d87ee808950f93e501948783ee654.ctex"]
+source_file="res://hra/assets/character_sprites/zaba_climb.png"
+dest_files=["res://.godot/imported/zaba_climb.png-88bd09b7f4db9b067db9413e3886f244.ctex"]
 
 [params]
 

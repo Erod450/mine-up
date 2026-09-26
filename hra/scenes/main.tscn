@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cwtftb5ha2b25"]
 
 [ext_resource type="Shader" uid="uid://brd2e4i460ugw" path="res://shaders/main.gdshader" id="1_4sv6u"]
+[ext_resource type="Shader" uid="uid://52e0xvd2oe57" path="res://shaders/plant_shader.gdshader" id="2_qqs3j"]
 [ext_resource type="Script" uid="uid://dn1v3yb8udouy" path="res://hra/scripts/tile_map_layer.gd" id="2_smidn"]
 [ext_resource type="Texture2D" uid="uid://evtu4bgw44bl" path="res://kytky4.png" id="2_vhx84"]
 [ext_resource type="PackedScene" uid="uid://bbw7cohinm2da" path="res://hra/scenes/character_body_2d.tscn" id="3_waevm"]
@@ -45,6 +46,18 @@ polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vjjdl"]
 render_priority = 0
 shader = ExtResource("1_4sv6u")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qqs3j"]
+shader = ExtResource("2_qqs3j")
+shader_parameter/wind_strength = 5.0
+shader_parameter/wind_speed = 0.5
+shader_parameter/bend_power = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vhx84"]
+shader = ExtResource("2_qqs3j")
+shader_parameter/wind_strength = 3.9990001899525
+shader_parameter/wind_speed = 2.518000119605
+shader_parameter/bend_power = 1.5
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_2fqq3"]
 polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
@@ -754,6 +767,7 @@ texture_region_size = Vector2i(32, 32)
 24:46/size_in_atlas = Vector2i(3, 3)
 24:46/0 = 0
 24:46/0/texture_origin = Vector2i(0, 32)
+24:46/0/material = SubResource("ShaderMaterial_qqs3j")
 24:46/0/z_index = -1
 24:46/0/custom_data_4 = true
 27:46/size_in_atlas = Vector2i(3, 3)
@@ -802,6 +816,7 @@ texture_region_size = Vector2i(32, 32)
 18:49/0/texture_origin = Vector2i(0, 15)
 18:49/0/z_index = -1
 18:49/0/custom_data_4 = true
+18:49/0/custom_data_9 = true
 21:49/size_in_atlas = Vector2i(3, 3)
 21:49/0 = 0
 21:49/0/texture_origin = Vector2i(0, -28)
@@ -811,6 +826,7 @@ texture_region_size = Vector2i(32, 32)
 24:49/size_in_atlas = Vector2i(3, 3)
 24:49/0 = 0
 24:49/0/texture_origin = Vector2i(0, 9)
+24:49/0/material = SubResource("ShaderMaterial_vhx84")
 24:49/0/z_index = -1
 24:49/0/custom_data_4 = true
 24:49/0/custom_data_9 = true

@@ -73,7 +73,7 @@ var dash = false
 var shoot_cooldown: float = base_shoot_cooldown
 var projectile_speed: int = 175
 
-var oxygen: int = 60
+var oxygen: int = 30
 var ladder_count: int = 40
 
 var common_ore_count: int = 0
@@ -114,7 +114,7 @@ func reset_run():
 	shoot_cooldown = base_shoot_cooldown
 	projectile_speed = 175
 
-	oxygen = 60
+	oxygen = 30
 	ladder_count = 40
 
 	common_ore_count = 0
