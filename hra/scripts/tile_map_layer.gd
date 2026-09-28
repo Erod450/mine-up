@@ -9,6 +9,8 @@ extends TileMapLayer
 @export var oxygen_shop_scene: PackedScene
 @export var item_shop_scene: PackedScene
 
+@export var plant_mat: ShaderMaterial
+
 var map_height_increment: int = -20
 var map_width: int = 50
 var map_height: int = map_height_increment
@@ -109,6 +111,7 @@ func _process(delta: float) -> void:
 
 func _ready() -> void:
 	Global.update_ui.connect(_on_ui_changed)
+	setup_material()
 	setup_values()
 	_setup_noise()
 	setup_tile_lists()
@@ -119,6 +122,9 @@ func _ready() -> void:
 	Global.reset_run()
 	update_ui()
 	spawn_player()
+
+func setup_material():
+	plant_mat = plant_mat.duplicate()
 
 func setup_values():
 	lava_speed = Global.normal_lava_speed
@@ -277,7 +283,7 @@ func generate_ores(x, y):
 	
 	#common ore
 	var commonore_index: int = 1
-	var commonore_chance: float = 0.5
+	var commonore_chance: float = 0.6
 	generate_ore(x, y, commonore_chance, ore_tile, commonore_index)
 	
 	##rare ore
@@ -384,6 +390,7 @@ func mine_drops(tile_coords):
 		update_oxygen()
 	
 	if get_top_side_type(tile_coords) in Global.fragile_tiles:
+		await plant_destroy_shader()
 		ground_break_logic(tile_coords)
 	
 	if get_bottom_side_type(tile_coords) in Global.fragile_tiles and get_bottom_side_type(tile_coords) not in Global.ladder_tiles:
@@ -632,3 +639,6 @@ func unset_shop_shader():
 		1.0
 	)
 	await tween.finished
+
+func plant_destroy_shader():
+	pass

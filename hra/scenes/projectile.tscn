@@ -1,18 +1,81 @@
 [gd_scene format=3 uid="uid://yhu50o12c4nb"]
 
-[ext_resource type="Texture2D" uid="uid://bypbq6ioplwya" path="res://icon.svg" id="1_k5d4v"]
 [ext_resource type="Script" uid="uid://dvaw5qe0xqmtc" path="res://hra/scripts/projectile.gd" id="1_ny45v"]
+[ext_resource type="Shader" uid="uid://cv66ftbravaox" path="res://shaders/projectile.gdshader" id="2_6vg7t"]
+[ext_resource type="Texture2D" uid="uid://dypyaiq7ut4xv" path="res://hra/assets/Sprite-0002.png" id="2_ny45v"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_236g8"]
+noise_type = 3
+frequency = 0.0082
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m5fmp"]
+noise = SubResource("FastNoiseLite_236g8")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ny45v"]
+shader = ExtResource("2_6vg7t")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_m5fmp")
+shader_parameter/ramp_position = 0.0
+shader_parameter/edge_softness = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ny45v"]
-size = Vector2(22, 22)
+size = Vector2(8, 8)
+
+[sub_resource type="Gradient" id="Gradient_ny45v"]
+offsets = PackedFloat32Array(0, 0.3097826)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m5fmp"]
+gradient = SubResource("Gradient_ny45v")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_6vg7t"]
+offsets = PackedFloat32Array(0.5217391, 1)
+colors = PackedColorArray(0.9999997, 0.7870374, 0.090340845, 1, 0.6077085, 0.3594914, 0.10523743, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ny45v"]
+gradient = SubResource("Gradient_6vg7t")
+width = 2
+
+[sub_resource type="Curve" id="Curve_ny45v"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.04571429, 1), 0.0, 0.0, 0, 0, Vector2(0.25142854, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_ny45v"]
+curve = SubResource("Curve_ny45v")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8fxml"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 3.9
+angle_min = 250.00002
+angle_max = 290.0
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 100, 0)
+scale_curve = SubResource("CurveTexture_ny45v")
 
 [node name="projectile" type="Area2D" unique_id=1293266387]
 script = ExtResource("1_ny45v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1993596934]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ny45v")
 position = Vector2(-1.9073486e-06, -1.9073486e-06)
-scale = Vector2(0.171875, 0.171875)
-texture = ExtResource("1_k5d4v")
+texture = ExtResource("2_ny45v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=791382608]
 shape = SubResource("RectangleShape2D_ny45v")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=640474285]
+color = Color(0.9764706, 0.83137256, 0, 1)
+energy = 3.0
+texture = SubResource("GradientTexture2D_m5fmp")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=274486508]
+amount = 128
+texture = SubResource("GradientTexture1D_ny45v")
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_8fxml")

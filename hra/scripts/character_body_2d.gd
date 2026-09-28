@@ -105,28 +105,49 @@ func _handle_horizontal_movement(delta: float) -> void:
 
 
 func update_animation(direction: float, on_ladder: bool) -> void:
-	if is_shooting:
-		return
-	if not is_on_floor() and velocity.y < 0:
-		sprite_2d.play("jump")
+	var base_state := "idle"
+
+	if on_ladder:
+		base_state = "climb"
+	elif not is_on_floor() and velocity.y < 0:
+		base_state = "jump"
 	elif not is_on_floor():
-		sprite_2d.play("fall")
-	elif on_ladder:
-		sprite_2d.play("climb")
+		base_state = "fall"
 	elif direction:
-		sprite_2d.play("walk_left")
+		base_state = "walk"
+
+	var anim_name := base_state
+
+	if is_shooting:
+		match base_state:
+			"walk":
+				anim_name = "shoot_walk_left"
+				sprite_2d.flip_h = direction > 0
+			"jump":
+				anim_name = "shoot_jump"
+			"fall":
+				anim_name = "shoot_fall"
+			"climb":
+				anim_name = "climb"
+			_:
+				anim_name = "shoot"
 	else:
-		sprite_2d.play("idle")
+		if direction:
+			sprite_2d.flip_h = direction < 0
+		anim_name = "walk_left" if base_state == "walk" else base_state
+
+	if sprite_2d.animation != anim_name:
+		sprite_2d.play(anim_name)
 
 
 func get_tile_over_player() -> Vector2i:
 	var tile_pos = tilemap.local_to_map(position)
 	return tilemap.get_cell_atlas_coords(tile_pos)
 
+var shoot_animation_time: float = 0.15
 
 func shoot() -> void:
 	is_shooting = true
-	sprite_2d.play("shoot")
 	can_shoot = false
 
 	var projectile = projectile_scene.instantiate()
@@ -138,6 +159,7 @@ func shoot() -> void:
 	get_tree().current_scene.add_child(projectile)
 	projectile.tilemap = tilemap
 
+	get_tree().create_timer(shoot_animation_time).timeout.connect(func(): is_shooting = false)
+
 	await get_tree().create_timer(Global.shoot_cooldown).timeout
 	can_shoot = true
-	is_shooting = false
