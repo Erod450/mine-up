@@ -101,9 +101,11 @@ func _process(delta: float) -> void:
 		shader_transition_running = true
 		
 		if was_in_shop:
+			stop_oxygen_timer()
 			await set_shop_shader()
 		
 		else:
+			start_oxygen_timer()
 			await unset_shop_shader()
 		
 		shader_transition_running = false
@@ -642,3 +644,9 @@ func unset_shop_shader():
 
 func plant_destroy_shader():
 	pass
+
+func stop_oxygen_timer():
+	oxygen_timer.stop()
+
+func start_oxygen_timer():
+	oxygen_timer.start()
