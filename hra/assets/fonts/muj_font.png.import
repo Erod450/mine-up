@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://bee5hax4wp27j"
+path="res://.godot/imported/muj_font.png-41ca7efe52b3d278be5bde2a4e745edb.fontdata"
+
+[deps]
+
+source_file="res://hra/assets/fonts/muj_font.png"
+dest_files=["res://.godot/imported/muj_font.png-41ca7efe52b3d278be5bde2a4e745edb.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("\'0\'", "\'1\'", "\'2\'", "\'3\'", "\'4\'", "\'5\'", "\'6\'", "\'7\'", "\'8\'", "\'9\'", "\'m\'")
+kerning_pairs=PackedStringArray()
+columns=11
+rows=1
+image_margin=Rect2i(-2, 0, 0, 0)
+character_margin=Rect2i(3, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=2

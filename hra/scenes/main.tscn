@@ -16,6 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://b62hrw6g0k861" path="res://background.png" id="12_4sv6u"]
 [ext_resource type="Shader" uid="uid://0j5jd8gfbrxo" path="res://shaders/background_shader.gdshader" id="12_68at3"]
 [ext_resource type="Texture2D" uid="uid://dn1et3jal04e8" path="res://hra/assets/water_texture-export.png" id="13_nsb40"]
+[ext_resource type="Theme" uid="uid://ckhun8f6i112x" path="res://hra/assets/ui/ui_theme.tres" id="15_48eps"]
+[ext_resource type="Texture2D" uid="uid://dgyh8um5tse5l" path="res://hra/assets/ui/znak_dolaru.png" id="15_r8gfu"]
+[ext_resource type="FontFile" uid="uid://bee5hax4wp27j" path="res://hra/assets/fonts/muj_font.png" id="17_2fqq3"]
+[ext_resource type="Texture2D" uid="uid://dlys0a40av8om" path="res://hra/assets/ui/o2.png" id="18_wqbqu"]
+[ext_resource type="Texture2D" uid="uid://6srjt8ue1pir" path="res://hra/assets/ui/k_vode.png" id="20_3kieo"]
+[ext_resource type="Texture2D" uid="uid://b6g3d8cw4l2fh" path="res://hra/assets/ui/vyska.png" id="21_d3qqb"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_4vexb"]
 tile_data = PackedInt32Array(0, 0, 30, 65536, 0, 30, 131072, 0, 30, 196608, 0, 30, 262144, 0, 30, 327680, 0, 30, 393216, 0, 30, 458752, 0, 30, 1, 0, 30, 65537, 0, 30, 131073, 0, 30, 196609, 0, 30, 262145, 0, 30, 327681, 0, 30, 393217, 0, 30, 458753, 0, 30, 2, 0, 30, 65538, 0, 30, 131074, 0, 30, 196610, 0, 30, 262146, 0, 30, 327682, 0, 30, 393218, 0, 30, 458754, 0, 30, 3, 0, 30, 65539, 0, 30, 131075, 0, 30, 196611, 0, 30, 262147, 0, 30, 327683, 0, 30, 393219, 0, 30, 4, 0, 30, 65540, 0, 30, 131076, 0, 30, 196612, 0, 30, 262148, 0, 30, 327684, 0, 30, 5, 0, 30, 65541, 0, 30, 131077, 0, 30, 196613, 0, 30, 262149, 0, 30, 327685, 0, 30, 393221, 0, 30, 6, 0, 30, 65542, 0, 30, 131078, 0, 30, 196614, 0, 30, 262150, 0, 30, 327686, 0, 30, 7, 0, 30, 65543, 0, 30, 131079, 0, 30, 196615, 0, 30, 262151, 0, 30, 8, 0, 30, 65544, 0, 30, 131080, 0, 30, 196616, 0, 30, 262152, 0, 30, 327688, 0, 30, 393224, 0, 30, 9, 0, 30, 65545, 0, 30, 131081, 0, 30, 196617, 0, 30, 262153, 0, 30, 327689, 0, 30, 10, 0, 30, 65546, 0, 30, 131082, 0, 30, 196618, 0, 30, 262154, 0, 30, 327690, 0, 30, 393226, 0, 30, 11, 0, 30, 65547, 0, 30, 131083, 0, 30, 196619, 0, 30, 262155, 0, 30, 327691, 0, 30, 12, 0, 30, 65548, 0, 30, 131084, 0, 30, 196620, 0, 30, 262156, 0, 30, 327692, 0, 30, 13, 0, 30, 65549, 0, 30, 131085, 0, 30, 196621, 0, 30, 262157, 0, 30, 14, 0, 30, 262158, 0, 30, 327694, 0, 30, 15, 0, 30, 262159, 0, 30, 327695, 0, 30, 16, 0, 30, 262160, 0, 30, 327696, 0, 30, 17, 0, 30, 262161, 0, 30, 18, 0, 30, 262162, 0, 30, 327698, 0, 30, 19, 0, 30, 262163, 0, 30, 327699, 0, 30, 20, 0, 30, 196628, 262144, 6, 262164, 0, 30, 327700, 0, 30, 21, 0, 30, 262165, 0, 30, 22, 0, 30, 196630, 131072, 6, 262166, 0, 30, 23, 0, 30, 262167, 0, 30, 24, 2162688, 4, 65560, 2162688, 4, 131096, 2162688, 4, 196632, 2162688, 4, 262168, 2162688, 4, 25, 2162688, 4, 65561, 2162688, 4, 131097, 2162688, 4, 196633, 2162688, 4, 262169, 2162688, 4, 26, 0, 30, 262170, 0, 30, 27, 0, 30, 196635, 196608, 6, 262171, 0, 30, 28, 0, 30, 262172, 0, 30, 327708, 0, 30, 29, 0, 30, 196637, 262144, 6, 262173, 0, 30, 327709, 0, 30, 30, 0, 30, 262174, 0, 30, 327710, 0, 30, 31, 0, 30, 262175, 0, 30, 327711, 0, 30, 32, 0, 30, 262176, 0, 30, 33, 0, 30, 262177, 0, 30, 327713, 0, 30, 34, 0, 30, 262178, 0, 30, 327714, 0, 30, 35, 0, 30, 262179, 0, 30, 36, 0, 30, 65572, 0, 30, 131108, 0, 30, 196644, 0, 30, 262180, 0, 30, 327716, 0, 30, 37, 0, 30, 65573, 0, 30, 131109, 0, 30, 196645, 0, 30, 262181, 0, 30, 327717, 0, 30, 38, 0, 30, 65574, 0, 30, 131110, 0, 30, 196646, 0, 30, 262182, 0, 30, 327718, 0, 30, 393254, 0, 30, 39, 0, 30, 65575, 0, 30, 131111, 0, 30, 196647, 0, 30, 262183, 0, 30, 327719, 0, 30, 393255, 0, 30, 40, 0, 30, 65576, 0, 30, 131112, 0, 30, 196648, 0, 30, 262184, 0, 30, 327720, 0, 30, 41, 0, 30, 65577, 0, 30, 131113, 0, 30, 196649, 0, 30, 262185, 0, 30, 327721, 0, 30, 393257, 0, 30, 42, 0, 30, 65578, 0, 30, 131114, 0, 30, 196650, 0, 30, 262186, 0, 30, 327722, 0, 30, 393258, 0, 30, 43, 0, 30, 65579, 0, 30, 131115, 0, 30, 196651, 0, 30, 262187, 0, 30, 327723, 0, 30, 393259, 0, 30, 44, 0, 30, 65580, 0, 30, 131116, 0, 30, 196652, 0, 30, 262188, 0, 30, 327724, 0, 30, 393260, 0, 30, 45, 0, 30, 65581, 0, 30, 131117, 0, 30, 196653, 0, 30, 262189, 0, 30, 327725, 0, 30, 46, 0, 30, 65582, 0, 30, 131118, 0, 30, 196654, 0, 30, 262190, 0, 30, 327726, 0, 30, 393262, 0, 30, 47, 0, 30, 65583, 0, 30, 131119, 0, 30, 196655, 0, 30, 262191, 0, 30, 327727, 0, 30, 393263, 0, 30, 458799, 0, 30, 48, 0, 30, 65584, 0, 30, 131120, 0, 30, 196656, 0, 30, 262192, 0, 30, 327728, 0, 30, 393264, 0, 30, 458800, 0, 30, 524336, 0, 30, 49, 0, 30, 65585, 0, 30, 131121, 0, 30, 196657, 0, 30, 262193, 0, 30, 327729, 0, 30, 393265, 0, 30, 458801, 0, 30)
@@ -1099,7 +1105,7 @@ shader_parameter/rect_size = Vector2(1600, 640)
 shader_parameter/pixel_size = 1.0
 shader_parameter/shallow_color = Color(0.02745098, 0.4627451, 0.105882354, 0.5137255)
 shader_parameter/deep_color = Color(0.019607844, 0.3372549, 0.105882354, 0.92156863)
-shader_parameter/depth_fade = 500.0
+shader_parameter/depth_fade = 200.0
 shader_parameter/color_bands = 5
 shader_parameter/wave_amplitude = 2.0
 shader_parameter/wave_speed = 2.0
@@ -1166,6 +1172,7 @@ z_index = -1
 tile_set = SubResource("TileSet_waevm")
 
 [node name="CollisionShape2D" type="Area2D" parent="." unique_id=701098608]
+visible = false
 z_index = 10
 collision_layer = 2
 collision_mask = 2
@@ -1193,26 +1200,93 @@ autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1938989821]
 
-[node name="oxygen_label" type="Label" parent="CanvasLayer" unique_id=655251691]
-offset_left = 34.0
-offset_top = 30.0
-offset_right = 165.0
-offset_bottom = 118.0
-theme_override_font_sizes/font_size = 64
+[node name="KVode" type="TextureRect" parent="CanvasLayer" unique_id=1618734048]
+texture_filter = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -127.0
+offset_top = -102.0
+offset_right = -95.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(3, 3)
+texture = ExtResource("20_3kieo")
+
+[node name="Vyska" type="TextureRect" parent="CanvasLayer" unique_id=497270718]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -311.0
+offset_right = -278.9994
+offset_bottom = 32.0
+grow_horizontal = 0
+scale = Vector2(3, 3)
+texture = ExtResource("21_d3qqb")
+
+[node name="ZnakDolaru" type="TextureRect" parent="CanvasLayer" unique_id=1942289980]
+texture_filter = 1
+offset_left = 43.0
+offset_right = 75.0
+offset_bottom = 32.0
+scale = Vector2(3, 3)
+texture = ExtResource("15_r8gfu")
+
+[node name="O2" type="TextureRect" parent="CanvasLayer" unique_id=1666762247]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -127.0
+offset_right = -95.0
+offset_bottom = 32.0
+grow_horizontal = 2
+scale = Vector2(3, 3)
+texture = ExtResource("18_wqbqu")
 
 [node name="meters_label" type="Label" parent="CanvasLayer" unique_id=39430535]
-offset_left = 516.0
-offset_top = 4.0
-offset_right = 647.0
-offset_bottom = 92.0
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -213.0
+offset_top = 27.0
+offset_bottom = 91.0
+grow_horizontal = 0
+scale = Vector2(0.75, 0.75)
+theme = ExtResource("15_48eps")
+theme_override_fonts/font = ExtResource("17_2fqq3")
 theme_override_font_sizes/font_size = 64
+text = "123m"
+
+[node name="oxygen_label" type="Label" parent="CanvasLayer" unique_id=655251691]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 27.0
+offset_right = 86.0
+offset_bottom = 75.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("17_2fqq3")
+theme_override_font_sizes/font_size = 48
+text = "410"
 
 [node name="commonore_label" type="Label" parent="CanvasLayer" unique_id=821818340]
-offset_left = 996.0
-offset_top = 17.0
-offset_right = 1127.0
-offset_bottom = 105.0
+texture_filter = 1
+offset_left = 139.0
+offset_top = 27.0
+offset_right = 301.66666
+offset_bottom = 91.0
+scale = Vector2(0.75, 0.75)
+theme_override_fonts/font = ExtResource("17_2fqq3")
 theme_override_font_sizes/font_size = 64
+text = "16"
 
 [node name="rareore_label" type="Label" parent="CanvasLayer" unique_id=1721960333]
 visible = false
@@ -1223,24 +1297,30 @@ offset_bottom = 232.0
 theme_override_font_sizes/font_size = 64
 
 [node name="ladder_label" type="Label" parent="CanvasLayer" unique_id=1646913087]
-offset_left = 21.0
-offset_top = 273.0
-offset_right = 152.0
-offset_bottom = 361.0
+offset_left = 15.0
+offset_top = 278.0
+offset_right = 146.0
+offset_bottom = 366.0
 theme_override_font_sizes/font_size = 64
+text = "asd"
 
 [node name="player_to_lava_distance_label" type="Label" parent="CanvasLayer" unique_id=90014154]
-offset_left = 514.0
-offset_top = 495.0
-offset_right = 645.0
-offset_bottom = 583.0
+texture_filter = 1
+offset_left = 545.0
+offset_top = 571.0
+offset_right = 753.0
+offset_bottom = 635.0
+scale = Vector2(0.75, 0.75)
+theme_override_fonts/font = ExtResource("17_2fqq3")
 theme_override_font_sizes/font_size = 64
+text = "123m"
 
 [node name="item_name_label" type="Label" parent="CanvasLayer" unique_id=586067003 groups=["item_label"]]
-offset_left = 298.0
-offset_top = 87.0
-offset_right = 844.0
-offset_bottom = 228.0
+visible = false
+offset_left = 300.0
+offset_top = 193.0
+offset_right = 846.0
+offset_bottom = 334.0
 theme_override_font_sizes/font_size = 64
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1252,7 +1332,6 @@ offset_top = 241.0
 offset_right = 846.0
 offset_bottom = 382.0
 theme_override_font_sizes/font_size = 27
-text = "dsfs"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1260,6 +1339,7 @@ vertical_alignment = 1
 autostart = true
 
 [node name="loading_screen" type="Control" parent="CanvasLayer" unique_id=956586794]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

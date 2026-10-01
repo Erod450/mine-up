@@ -567,7 +567,7 @@ func update_oxygen():
 	oxygen_label.text = str(Global.oxygen)
 
 func update_meters():
-	meters_label.text = str(meters) + " m"
+	meters_label.text = str(meters) + "m"
 
 func update_ores_label():
 	commonore_label_update()
@@ -601,7 +601,7 @@ func set_high_score():
 		save_high_score()
 
 func update_player_to_lava_distance_label():
-	player_to_lava_distance_label.text = str(Global.player_to_lava_distance)
+	player_to_lava_distance_label.text = str(Global.player_to_lava_distance) + "m"
 
 func pause_game():
 	in_pause_menu = true
