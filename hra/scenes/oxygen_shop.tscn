@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b0xt24bgsau3d"]
 
-[ext_resource type="Texture2D" uid="uid://vuyc1l30tko6" path="res://box3.png" id="1_kx0me"]
 [ext_resource type="Script" uid="uid://d0kx5v5eqkeaa" path="res://hra/scripts/shop.gd" id="1_o5t7l"]
 [ext_resource type="Script" uid="uid://dsa04cosyjted" path="res://hra/scripts/ShopItemSlot.gd" id="2_njbej"]
+[ext_resource type="Texture2D" uid="uid://bw0oaso83biud" path="res://hra/assets/cedule.png" id="2_o5t7l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_myai3"]
 size = Vector2(15, 15)
@@ -10,13 +10,30 @@ size = Vector2(15, 15)
 [node name="oxygen_shop" type="Node2D" unique_id=368266396]
 script = ExtResource("1_o5t7l")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=520435156]
-texture = ExtResource("1_kx0me")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1701885125]
+z_index = -2
+texture_filter = 1
+texture = ExtResource("2_o5t7l")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=768986119]
 visibility_layer = 3
+position = Vector2(0, -4)
 collision_mask = 2
 script = ExtResource("2_njbej")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1229287963]
 shape = SubResource("RectangleShape2D_myai3")
+
+[node name="TextureRect" type="TextureRect" parent="Area2D" unique_id=897474036]
+z_index = -1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2

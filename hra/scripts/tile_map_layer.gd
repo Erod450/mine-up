@@ -20,6 +20,7 @@ var shop_count: int = 0
 var shop_pater_indx: int = 0
 
 var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
+var greenery_shop_pattern: TileMapPattern
 
 @export var noise_frequency: float = 0.075
 @export var noise_lacunarity: float = 1.75
@@ -113,6 +114,7 @@ func _process(delta: float) -> void:
 
 func _ready() -> void:
 	Global.update_ui.connect(_on_ui_changed)
+	setup_greenery_layer()
 	setup_material()
 	setup_values()
 	_setup_noise()
@@ -124,6 +126,9 @@ func _ready() -> void:
 	Global.reset_run()
 	update_ui()
 	spawn_player()
+
+func setup_greenery_layer():
+	greenery_shop_pattern = greenery_layer.tile_set.get_pattern(shop_pater_indx)
 
 func setup_material():
 	plant_mat = plant_mat.duplicate()
@@ -186,10 +191,6 @@ func generate_map():
 			generate_plants(x, y)
 			generate_ores(x, y)
 	
-	for x in range(map_width):
-		for y in range(map_height + shop_height*shop_count, old_map_height + shop_height*shop_count):
-			build_background(x,y)
-	
 	generate_shop()
 
 func place_terrain(cave_tiles):
@@ -207,8 +208,17 @@ func generate_shop():
 	add_shop_scene(coords, ladder_shop_scene, Global.shop_ladder_tile)
 	add_shop_scene(coords, oxygen_shop_scene, Global.shop_oxygen_tile)
 	add_shop_scene(coords, item_shop_scene, Global.shop_item_tile)
-
+	
+	clear_greenery_in_pattern(coords, shop_pattern)
+	
 	set_pattern(coords, shop_pattern)
+	set_pattern(coords, greenery_shop_pattern)
+
+func clear_greenery_in_pattern(origin: Vector2i, pattern: TileMapPattern):
+	var pattern_size = pattern.get_size()
+	for x in range(pattern_size.x):
+		for y in range(pattern_size.y):
+			greenery_layer.erase_cell(origin + Vector2i(x, y))
 
 func add_shop_scene(coords, shop_scene, shop_tile):
 	var shop_tiles: Array[Vector2i]
@@ -249,7 +259,6 @@ func generate_plants(x, y):
 	generate_ground_plants(x, y)
 	
 	generate_ground_tile_greenery(x, y)
-	#generate_roof_tile_greenery(x, y)
 
 func generate_oxygen_plants(x, y):
 	var coords = Vector2i(x, y)
@@ -309,11 +318,6 @@ func generate_ground_tile_greenery(x, y):
 	var coords = Vector2i(x, y)
 	if get_cell_atlas_coords(coords) in Global.ground_tiles:
 		greenery_layer.set_cell(coords, crystal_tileset_id, Vector2i(0,0))
-
-#func generate_roof_tile_greenery(x, y):
-	#var coords = Vector2i(x, y)
-	#if get_cell_atlas_coords(coords) in Global.roof_tiles:
-		#greenery_layer.set_cell(coords, crystal_tileset_id, Vector2i(0,0), 2)
 
 func build_background(x,y):
 	var random_tile = Global.backgroundLayer_tiles.pick_random()

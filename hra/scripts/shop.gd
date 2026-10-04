@@ -11,7 +11,7 @@ func _on_purchase_requested(slot: ShopItemSlot, item: Item) -> void:
 	if Global.common_ore_count < item.price: return
 	
 	if item in Global.items_in_inventory: return
-	
+	 
 	if not item.is_consumable:
 		Global.items_in_inventory.append(item)
 		Global.items.erase(item)

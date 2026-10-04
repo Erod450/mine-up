@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_0cp7b"]
 [ext_resource type="Resource" uid="uid://bdqfc8ofjeh68" path="res://item system/tres/effects/sme_lava_down.tres" id="2_fqh6t"]
 [ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="2_rb6d7"]
+[ext_resource type="Texture2D" uid="uid://pu0djil4v7fk" path="res://item system/ikony_itemu/lava_down.png" id="3_fqh6t"]
 
 [resource]
 script = ExtResource("2_rb6d7")
-item_name = "Water level reducer"
+item_name = "Water drop"
+icon = ExtResource("3_fqh6t")
 description = "Water drops -10 blocks"
 price = 2
 is_consumable = true

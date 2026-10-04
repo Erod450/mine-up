@@ -14,6 +14,8 @@ var item: Item
 var is_purchased: bool = false
 var _player_in_range: bool = false
 
+@onready var img: TextureRect = $TextureRect
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
@@ -27,6 +29,7 @@ func check_static_shop():
 
 func select_random_item():
 	item = Global.items.pick_random()
+	set_item_texture()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_purchased or not _player_in_range:
@@ -57,6 +60,9 @@ func mark_purchased() -> void:
 	modulate = purchased_modulate
 	_player_in_range = false
 
+func set_item_texture():
+	img.texture = item.icon
+
 func show_item_name_on_screen():
 	var label := get_tree().get_first_node_in_group("item_label") as Label
 	label.text = item.item_name
@@ -65,7 +71,16 @@ func show_item_name_on_screen():
 	var desc_label := get_tree().get_first_node_in_group("desc_label") as Label
 	desc_label.text = item.description
 	desc_label.show()
+	
+	var item_show := get_tree().get_first_node_in_group("item_show") as NinePatchRect
+	item_show.show()
+	
+	var price_label := get_tree().get_first_node_in_group("price_label") as Label
+	price_label.text = str(item.price) + " $"
+	price_label.show()
 
 func hide_item_name_on_screen():
 	get_tree().get_first_node_in_group("item_label").hide()
 	get_tree().get_first_node_in_group("desc_label").hide()
+	get_tree().get_first_node_in_group("price_label").hide()
+	get_tree().get_first_node_in_group("item_show").hide()

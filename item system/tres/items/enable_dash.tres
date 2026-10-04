@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_k1gdj"]
 [ext_resource type="Resource" uid="uid://b64goco6b5olf" path="res://item system/tres/effects/mme_dash.tres" id="2_3s86g"]
 [ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="2_chre2"]
+[ext_resource type="Texture2D" uid="uid://h2kwh2m2eoja" path="res://item system/ikony_itemu/dash_ikon.png" id="3_3s86g"]
 
 [resource]
 script = ExtResource("2_chre2")
-item_name = "Dasher"
-description = "Press \"space\" to dash upwards"
+item_name = "Jumper"
+icon = ExtResource("3_3s86g")
+description = "Press \"space\" to jump higher"
 price = 10
 effects = Array[ExtResource("1_k1gdj")]([ExtResource("2_3s86g")])
 metadata/_custom_type_script = "uid://dk25mq88apysw"

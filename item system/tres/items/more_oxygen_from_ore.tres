@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://06l55ru2nbuo" path="res://item system/itemeffect.gd" id="1_pf2ya"]
 [ext_resource type="Resource" uid="uid://h8cn5alj0dah" path="res://item system/tres/effects/sme_oxyore_oxygen_increase.tres" id="2_pf2ya"]
+[ext_resource type="Texture2D" uid="uid://cjau82swtit8y" path="res://item system/ikony_itemu/ikona_kysliku.png" id="3_7texb"]
 [ext_resource type="Script" uid="uid://dk25mq88apysw" path="res://item system/item.gd" id="3_f7w4b"]
 
 [resource]
 script = ExtResource("3_f7w4b")
-item_name = "Oxygen miner"
+item_name = "Oxygen bonus"
+icon = ExtResource("3_7texb")
 description = "Oxyore gives 10 oxygen"
 price = 10
 effects = Array[ExtResource("1_pf2ya")]([ExtResource("2_pf2ya")])
