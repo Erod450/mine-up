@@ -38,6 +38,8 @@ var greenery_shop_pattern: TileMapPattern
 @onready var main_menu: Button = $"../CanvasLayer/pause_menu/main_menu"
 @onready var loading_screen: Control = $"../CanvasLayer/loading_screen"
 @onready var paralax_2_material: ShaderMaterial = $"../Node2D/Parallax2D/Paralax2".material
+@onready var loading_animation: AnimationPlayer = $"../CanvasLayer/loading_screen/AnimationPlayer"
+@onready var loading_color_rect: ColorRect = $"../CanvasLayer/loading_screen/ColorRect"
 
 var fragile_breaking_time: float = 0.2
 
@@ -81,7 +83,7 @@ func _process(delta: float) -> void:
 	Global.player_to_lava_distance = (player_tile_position.y - lava_tile_position.y) * -1
 	update_player_to_lava_distance_label()
 	
-	if meters >= (map_height * -1) - 10:
+	if meters >= (map_height * -1) - 20:
 		old_map_height = map_height - shop_height
 		map_height += map_height_increment - shop_height
 		shop_count += 1
@@ -111,8 +113,9 @@ func _process(delta: float) -> void:
 		
 		shader_transition_running = false
 
-
 func _ready() -> void:
+	await start_loading_screen()
+	
 	Global.update_ui.connect(_on_ui_changed)
 	setup_greenery_layer()
 	setup_material()
@@ -120,11 +123,12 @@ func _ready() -> void:
 	_setup_noise()
 	setup_tile_lists()
 	setup_ore_noise()
-	start_loading_screen()
 	await generate_map()
-	end_loading_screen()
 	Global.reset_run()
 	update_ui()
+	
+	end_loading_screen()
+	
 	spawn_player()
 
 func setup_greenery_layer():
@@ -210,9 +214,16 @@ func generate_shop():
 	add_shop_scene(coords, item_shop_scene, Global.shop_item_tile)
 	
 	clear_greenery_in_pattern(coords, shop_pattern)
+	clear_ore_in_pattern(coords, shop_pattern)
 	
 	set_pattern(coords, shop_pattern)
 	set_pattern(coords, greenery_shop_pattern)
+
+func clear_ore_in_pattern(origin: Vector2i, pattern: TileMapPattern):
+	var pattern_size = pattern.get_size()
+	for x in range(pattern_size.x):
+		for y in range(pattern_size.y-6):
+			ore_layer.erase_cell(origin + Vector2i(x, y))
 
 func clear_greenery_in_pattern(origin: Vector2i, pattern: TileMapPattern):
 	var pattern_size = pattern.get_size()
@@ -622,8 +633,13 @@ func _on_main_menu_pressed() -> void:
 
 func start_loading_screen() -> void:
 	loading_screen.show()
+	loading_animation.play("loading")
+	await loading_animation.animation_finished
 
 func end_loading_screen() -> void:
+	loading_color_rect.hide()
+	loading_animation.play_backwards("loading")
+	await loading_animation.animation_finished
 	loading_screen.hide()
 
 func set_shop_shader():

@@ -59,7 +59,7 @@ polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ny45v"]
 shader = ExtResource("2_qqs3j")
 shader_parameter/wind_strength = 1.0000000475
-shader_parameter/wind_speed = 1.5000000712500001
+shader_parameter/wind_speed = 1.50000007125
 shader_parameter/bend_power = 1.5
 shader_parameter/ramp_position = 0.0
 shader_parameter/edge_softness = 0.0
@@ -1120,6 +1120,78 @@ shader_parameter/tex_size_px = 16.0
 shader_parameter/tex_scroll = Vector2(0.01, -0.01)
 shader_parameter/tex_strength = 0.305
 
+[sub_resource type="Gradient" id="Gradient_gt4v6"]
+interpolation_mode = 1
+colors = PackedColorArray(0, 0, 0, 0, 0.1428257, 0.25524214, 0.19966345, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gt4v6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_khngo"]
+noise = SubResource("FastNoiseLite_gt4v6")
+color_ramp = SubResource("Gradient_gt4v6")
+
+[sub_resource type="Animation" id="Animation_khngo"]
+resource_name = "RESET"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture:color_ramp:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:texture:noise:fractal_lacunarity")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+
+[sub_resource type="Animation" id="Animation_gt4v6"]
+resource_name = "loading"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture:color_ramp:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0, 1), PackedFloat32Array(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:texture:noise:fractal_lacunarity")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gt4v6"]
+_data = {
+&"RESET": SubResource("Animation_khngo"),
+&"loading": SubResource("Animation_gt4v6")
+}
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_vhx84"]
 frequency = 0.0175
 fractal_lacunarity = 1.745
@@ -1200,6 +1272,7 @@ wait_time = 0.05
 autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1938989821]
+visible = false
 
 [node name="Zebriky" type="TextureRect" parent="CanvasLayer" unique_id=787113378]
 texture_filter = 1
@@ -1337,9 +1410,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -276.0
-offset_top = -224.0
+offset_top = -226.0
 offset_right = -56.0
-offset_bottom = -153.59995
+offset_bottom = -158.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2.5, 2.5)
@@ -1359,9 +1432,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -271.0
-offset_top = -219.0
+offset_top = -214.0
 offset_right = 268.0
-offset_bottom = -162.0
+offset_bottom = -157.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 64
@@ -1412,16 +1485,54 @@ autostart = true
 
 [node name="loading_screen" type="Control" parent="CanvasLayer" unique_id=956586794]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/loading_screen" unique_id=1325590830]
 propagate_maximum_size = true
-layout_mode = 0
-offset_right = 2000.0
-offset_bottom = 2000.0
-color = Color(0.60273105, 0.1791625, 0.5493507, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.28627452, 0.4745098, 0.38431373, 1)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/loading_screen" unique_id=403452690]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_khngo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/loading_screen" unique_id=993976971]
+libraries/ = SubResource("AnimationLibrary_gt4v6")
 
 [node name="pause_menu" type="Control" parent="CanvasLayer" unique_id=825606367]
 layout_mode = 3

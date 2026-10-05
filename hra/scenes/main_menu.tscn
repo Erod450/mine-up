@@ -2,8 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dligswhm0310u" path="res://hra/scripts/main_menu.gd" id="1_vuc22"]
 
-[node name="main_menu" type="Node2D" unique_id=713280127]
+[node name="main_menu" type="CanvasLayer" unique_id=1321817106]
 script = ExtResource("1_vuc22")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=333216990]
+propagate_maximum_size = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2863673, 0.47464174, 0.3844261, 1)
 
 [node name="button_manager" type="Control" parent="." unique_id=1634498901]
 layout_mode = 3
