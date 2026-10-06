@@ -1,8 +1,20 @@
 [gd_resource type="Theme" format=3 uid="uid://d1d3xsgtb7bwj"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpnay"]
+bg_color = Color(1, 1, 1, 0)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lmwn"]
+bg_color = Color(0.83116233, 0.5420044, 0.56665117, 1)
 draw_center = false
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xt5tq"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
 [resource]
+Button/colors/font_hover_color = Color(0.8153997, 0.72119087, 0.9486354, 1)
 Button/font_sizes/font_size = 64
+Button/styles/disabled = null
+Button/styles/focus = null
+Button/styles/hover = SubResource("StyleBoxFlat_cpnay")
 Button/styles/normal = SubResource("StyleBoxFlat_4lmwn")
+Button/styles/pressed = SubResource("StyleBoxFlat_xt5tq")

@@ -11,7 +11,7 @@ extends TileMapLayer
 
 @export var plant_mat: ShaderMaterial
 
-var map_height_increment: int = -20
+var map_height_increment: int = -50
 var map_width: int = 50
 var map_height: int = map_height_increment
 var old_map_height: int = 0
@@ -307,7 +307,7 @@ func generate_ores(x, y):
 	
 	#common ore
 	var commonore_index: int = 1
-	var commonore_chance: float = 0.6
+	var commonore_chance: float = 0.55
 	generate_ore(x, y, commonore_chance, ore_tile, commonore_index)
 	
 	##rare ore
