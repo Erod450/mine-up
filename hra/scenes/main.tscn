@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://dgyh8um5tse5l" path="res://hra/assets/ui/znak_dolaru.png" id="15_r8gfu"]
 [ext_resource type="Texture2D" uid="uid://d313nc6n3suuo" path="res://hra/assets/ui/zebriky.png" id="15_vd5pc"]
 [ext_resource type="FontFile" uid="uid://bee5hax4wp27j" path="res://hra/assets/fonts/muj_font.png" id="17_2fqq3"]
-[ext_resource type="Texture2D" uid="uid://dlys0a40av8om" path="res://hra/assets/ui/o2.png" id="18_wqbqu"]
 [ext_resource type="Texture2D" uid="uid://6srjt8ue1pir" path="res://hra/assets/ui/k_vode.png" id="20_3kieo"]
 [ext_resource type="Texture2D" uid="uid://b6g3d8cw4l2fh" path="res://hra/assets/ui/vyska.png" id="21_d3qqb"]
 [ext_resource type="Texture2D" uid="uid://do7f4peorffu4" path="res://hra/assets/ui/ui_red_ninepatch.png" id="22_khngo"]
@@ -1120,15 +1119,127 @@ shader_parameter/tex_size_px = 16.0
 shader_parameter/tex_scroll = Vector2(0.01, -0.01)
 shader_parameter/tex_strength = 0.305
 
-[sub_resource type="Gradient" id="Gradient_gt4v6"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vd5pc"]
+load_path = "res://.godot/imported/o2.png-103784a273e285f83f0b208d1fe86727.ctex"
+
+[sub_resource type="Animation" id="Animation_qhc2v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NinePatchRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.5, 2.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("item_name_label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("desc_label:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("price_label:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ojew8"]
+resource_name = "jump"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NinePatchRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(2.5, 2.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("item_name_label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("desc_label:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("price_label:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qhc2v"]
+_data = {
+&"RESET": SubResource("Animation_qhc2v"),
+&"jump": SubResource("Animation_ojew8")
+}
+
+[sub_resource type="Gradient" id="Gradient_vd5pc"]
 interpolation_mode = 1
 colors = PackedColorArray(0, 0, 0, 0, 0.1428257, 0.25524214, 0.19966345, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gt4v6"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_khngo"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_khngo"]
-noise = SubResource("FastNoiseLite_gt4v6")
-color_ramp = SubResource("Gradient_gt4v6")
+noise = SubResource("FastNoiseLite_khngo")
+color_ramp = SubResource("Gradient_vd5pc")
 
 [sub_resource type="Animation" id="Animation_khngo"]
 resource_name = "RESET"
@@ -1198,13 +1309,13 @@ fractal_lacunarity = 1.745
 fractal_weighted_strength = 0.33
 fractal_ping_pong_strength = 0.0
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_68at3"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gt4v6"]
 noise = SubResource("FastNoiseLite_vhx84")
 seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4sv6u"]
 shader = ExtResource("12_68at3")
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_68at3")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_gt4v6")
 shader_parameter/scroll = Vector2(0.1, 0.1)
 shader_parameter/base_strenght = 0.002
 shader_parameter/strength = 0.002
@@ -1251,7 +1362,7 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D" unique_id=1505408963]
-position = Vector2(1621.5, 162)
+position = Vector2(1621.5, 157)
 shape = SubResource("RectangleShape2D_01piv")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="CollisionShape2D/CollisionShape2D" unique_id=470195138]
@@ -1272,9 +1383,9 @@ wait_time = 0.05
 autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1938989821]
-visible = false
 
 [node name="Zebriky" type="TextureRect" parent="CanvasLayer" unique_id=787113378]
+visible = false
 texture_filter = 1
 offset_left = 43.0
 offset_top = 95.979996
@@ -1284,6 +1395,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("15_vd5pc")
 
 [node name="KVode" type="TextureRect" parent="CanvasLayer" unique_id=1618734048]
+visible = false
 texture_filter = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -1300,6 +1412,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("20_3kieo")
 
 [node name="Vyska" type="TextureRect" parent="CanvasLayer" unique_id=497270718]
+visible = false
 texture_filter = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -1312,6 +1425,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("21_d3qqb")
 
 [node name="ZnakDolaru" type="TextureRect" parent="CanvasLayer" unique_id=1942289980]
+visible = false
 texture_filter = 1
 offset_left = 43.0
 offset_right = 75.0
@@ -1320,6 +1434,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("15_r8gfu")
 
 [node name="O2" type="TextureRect" parent="CanvasLayer" unique_id=1666762247]
+visible = false
 texture_filter = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -1329,9 +1444,10 @@ offset_right = -95.0
 offset_bottom = 32.0
 grow_horizontal = 2
 scale = Vector2(3, 3)
-texture = ExtResource("18_wqbqu")
+texture = SubResource("CompressedTexture2D_vd5pc")
 
 [node name="meters_label" type="Label" parent="CanvasLayer" unique_id=39430535]
+visible = false
 texture_filter = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -1347,6 +1463,7 @@ theme_override_font_sizes/font_size = 64
 text = "123m"
 
 [node name="oxygen_label" type="Label" parent="CanvasLayer" unique_id=655251691]
+visible = false
 texture_filter = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -1361,6 +1478,7 @@ theme_override_font_sizes/font_size = 48
 text = "410"
 
 [node name="commonore_label" type="Label" parent="CanvasLayer" unique_id=821818340]
+visible = false
 texture_filter = 1
 offset_left = 139.0
 offset_top = 27.0
@@ -1380,6 +1498,7 @@ offset_bottom = 232.0
 theme_override_font_sizes/font_size = 64
 
 [node name="ladder_label" type="Label" parent="CanvasLayer" unique_id=1646913087]
+visible = false
 texture_filter = 1
 offset_left = 139.0
 offset_top = 120.0
@@ -1391,6 +1510,7 @@ theme_override_font_sizes/font_size = 64
 text = "321"
 
 [node name="player_to_lava_distance_label" type="Label" parent="CanvasLayer" unique_id=90014154]
+visible = false
 texture_filter = 1
 offset_left = 545.0
 offset_top = 571.0
@@ -1409,13 +1529,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -276.0
-offset_top = -226.0
-offset_right = -56.0
-offset_bottom = -158.0
+offset_left = -110.0
+offset_top = -174.0
+offset_right = 110.0
+offset_bottom = -106.00006
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(110, 34)
 texture = ExtResource("22_khngo")
 region_rect = Rect2(0, 0, 32, 32)
 patch_margin_left = 3
@@ -1431,12 +1552,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -271.0
+offset_left = -270.0
 offset_top = -214.0
-offset_right = 268.0
-offset_bottom = -157.0
+offset_right = 270.0
+offset_bottom = -156.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(270, 29)
 theme_override_font_sizes/font_size = 64
 text = "Item name"
 horizontal_alignment = 1
@@ -1450,12 +1572,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -273.0
+offset_left = -270.0
 offset_top = -144.0
-offset_right = 273.0
+offset_right = 270.0
 offset_bottom = -120.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(270, 12)
 theme_override_font_sizes/font_size = 27
 text = "desc"
 horizontal_alignment = 1
@@ -1469,21 +1592,26 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -273.0
-offset_top = -104.0
-offset_right = 273.0
-offset_bottom = -80.0
+offset_left = -270.0
+offset_top = -106.5
+offset_right = 270.0
+offset_bottom = -76.5
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(270, 15)
 theme_override_font_sizes/font_size = 32
 text = "price"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="shop_ui_animation" type="AnimationPlayer" parent="CanvasLayer" unique_id=218380814 groups=["anim_player"]]
+libraries/ = SubResource("AnimationLibrary_qhc2v")
+
 [node name="Oxygen_timer" type="Timer" parent="CanvasLayer" unique_id=923378202]
 autostart = true
 
 [node name="loading_screen" type="Control" parent="CanvasLayer" unique_id=956586794]
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5

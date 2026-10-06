@@ -8,6 +8,7 @@ signal player_exited_range(slot: ShopItemSlot)
 @export var static_shop: bool
 @export var static_item: Item
 @export var purchased_modulate: Color = Color(0.5, 0.5, 0.5, 0.6)
+@onready var shop_ui_animation: AnimationPlayer = $shop_ui_animation
 
 var item: Item
 
@@ -16,10 +17,13 @@ var _player_in_range: bool = false
 
 @onready var img: TextureRect = $TextureRect
 
+var anim: AnimationPlayer
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	check_static_shop()
+	anim = get_tree().get_first_node_in_group("anim_player") as AnimationPlayer
 
 func check_static_shop():
 	if static_shop:
@@ -76,10 +80,14 @@ func show_item_name_on_screen():
 	item_show.show()
 	
 	var price_label := get_tree().get_first_node_in_group("price_label") as Label
-	price_label.text = str(item.price) + " $"
+	price_label.text = str(item.price) + " $ - press \"E\" to buy"
 	price_label.show()
+	
+	anim.play("jump")
 
 func hide_item_name_on_screen():
+	anim.play_backwards("jump")
+	await anim.animation_finished
 	get_tree().get_first_node_in_group("item_label").hide()
 	get_tree().get_first_node_in_group("desc_label").hide()
 	get_tree().get_first_node_in_group("price_label").hide()

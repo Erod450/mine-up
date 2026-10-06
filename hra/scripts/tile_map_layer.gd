@@ -40,6 +40,7 @@ var greenery_shop_pattern: TileMapPattern
 @onready var paralax_2_material: ShaderMaterial = $"../Node2D/Parallax2D/Paralax2".material
 @onready var loading_animation: AnimationPlayer = $"../CanvasLayer/loading_screen/AnimationPlayer"
 @onready var loading_color_rect: ColorRect = $"../CanvasLayer/loading_screen/ColorRect"
+@onready var canvas_layer: CanvasLayer = $"../CanvasLayer"
 
 var fragile_breaking_time: float = 0.2
 
@@ -128,6 +129,7 @@ func _ready() -> void:
 	update_ui()
 	
 	end_loading_screen()
+	show_canvas_layer()
 	
 	spawn_player()
 
@@ -222,7 +224,7 @@ func generate_shop():
 func clear_ore_in_pattern(origin: Vector2i, pattern: TileMapPattern):
 	var pattern_size = pattern.get_size()
 	for x in range(pattern_size.x):
-		for y in range(pattern_size.y-6):
+		for y in range(pattern_size.y):
 			ore_layer.erase_cell(origin + Vector2i(x, y))
 
 func clear_greenery_in_pattern(origin: Vector2i, pattern: TileMapPattern):
@@ -637,6 +639,7 @@ func start_loading_screen() -> void:
 	await loading_animation.animation_finished
 
 func end_loading_screen() -> void:
+	await get_tree().create_timer(0.2).timeout
 	loading_color_rect.hide()
 	loading_animation.play_backwards("loading")
 	await loading_animation.animation_finished
@@ -670,3 +673,15 @@ func stop_oxygen_timer():
 
 func start_oxygen_timer():
 	oxygen_timer.start()
+
+func show_canvas_layer():
+	ladder_label.show()
+	oxygen_label.show()
+	meters_label.show()
+	commonore_label.show()
+	player_to_lava_distance_label.show()
+	$"../CanvasLayer/Zebriky".show()
+	$"../CanvasLayer/KVode".show()
+	$"../CanvasLayer/Vyska".show()
+	$"../CanvasLayer/ZnakDolaru".show()
+	$"../CanvasLayer/O2".show()

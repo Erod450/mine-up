@@ -1,12 +1,134 @@
 [gd_scene format=3 uid="uid://db6ikgab6q573"]
 
 [ext_resource type="Script" uid="uid://dligswhm0310u" path="res://hra/scripts/main_menu.gd" id="1_vuc22"]
+[ext_resource type="Shader" uid="uid://0j5jd8gfbrxo" path="res://shaders/background_shader.gdshader" id="2_upg6a"]
+[ext_resource type="Theme" uid="uid://d1d3xsgtb7bwj" path="res://hra/themes/main_menu_ui_theme.tres" id="2_vgi7n"]
+[ext_resource type="Texture2D" uid="uid://b62hrw6g0k861" path="res://background.png" id="3_cpnay"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pc3ig"]
+frequency = 0.0175
+fractal_lacunarity = 1.745
+fractal_weighted_strength = 0.33
+fractal_ping_pong_strength = 0.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_labq3"]
+noise = SubResource("FastNoiseLite_pc3ig")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iyeqi"]
+shader = ExtResource("2_upg6a")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_labq3")
+shader_parameter/scroll = Vector2(0.01, 0.01)
+shader_parameter/base_strenght = 0.182
+shader_parameter/strength = 0.502
+
+[sub_resource type="Gradient" id="Gradient_gt4v6"]
+interpolation_mode = 1
+colors = PackedColorArray(0, 0, 0, 0, 0.28627452, 0.4745098, 0.38431373, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gt4v6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_upg6a"]
+noise = SubResource("FastNoiseLite_gt4v6")
+color_ramp = SubResource("Gradient_gt4v6")
+
+[sub_resource type="Animation" id="Animation_pc3ig"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture:color_ramp:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_upg6a"]
+resource_name = "loading"
+
+[sub_resource type="Animation" id="Animation_cpnay"]
+resource_name = "new_animation"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture:color_ramp:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0, 1), PackedFloat32Array(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pc3ig"]
+_data = {
+&"RESET": SubResource("Animation_pc3ig"),
+&"loading": SubResource("Animation_upg6a"),
+&"new_animation": SubResource("Animation_cpnay")
+}
 
 [node name="main_menu" type="CanvasLayer" unique_id=1321817106]
 script = ExtResource("1_vuc22")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=333216990]
-propagate_maximum_size = true
+[node name="button_manager" type="Control" parent="." unique_id=1634498901]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Paralax2" type="TextureRect" parent="button_manager" unique_id=1393679109]
+texture_filter = 1
+material = SubResource("ShaderMaterial_iyeqi")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.00006
+offset_top = -121.00003
+offset_right = 313.99994
+offset_bottom = 202.99997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.8580246, 2.8580246)
+texture = ExtResource("3_cpnay")
+
+[node name="start" type="Button" parent="button_manager" unique_id=587927067]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 125.0
+offset_right = 367.0
+offset_bottom = 209.0
+theme = ExtResource("2_vgi7n")
+text = "Start"
+
+[node name="highscore" type="Button" parent="button_manager" unique_id=485057718]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 291.0
+offset_right = 796.0
+offset_bottom = 375.0
+theme = ExtResource("2_vgi7n")
+text = "Leaderboard"
+
+[node name="quit" type="Button" parent="button_manager" unique_id=1439141567]
+layout_mode = 0
+offset_left = 809.0
+offset_top = 474.0
+offset_right = 1064.0
+offset_bottom = 558.0
+theme = ExtResource("2_vgi7n")
+text = "Quit"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=366721690]
+texture_filter = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -19,34 +141,10 @@ offset_bottom = 1000.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.2863673, 0.47464174, 0.3844261, 1)
+texture = SubResource("NoiseTexture2D_upg6a")
 
-[node name="button_manager" type="Control" parent="." unique_id=1634498901]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="start" type="Button" parent="button_manager" unique_id=587927067]
-layout_mode = 0
-offset_left = 451.0
-offset_top = 226.0
-offset_right = 706.0
-offset_bottom = 310.0
-
-[node name="highscore" type="Button" parent="button_manager" unique_id=485057718]
-layout_mode = 0
-offset_left = 451.0
-offset_top = 324.0
-offset_right = 706.0
-offset_bottom = 408.0
-
-[node name="quit" type="Button" parent="button_manager" unique_id=1439141567]
-layout_mode = 0
-offset_left = 451.0
-offset_top = 425.0
-offset_right = 706.0
-offset_bottom = 509.0
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=474872021]
+libraries/ = SubResource("AnimationLibrary_pc3ig")
 
 [connection signal="pressed" from="button_manager/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="button_manager/highscore" to="." method="_on_highscore_pressed"]
