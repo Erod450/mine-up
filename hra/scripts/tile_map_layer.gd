@@ -35,7 +35,7 @@ var greenery_shop_pattern: TileMapPattern
 @onready var rareore_label: Label = $"../CanvasLayer/rareore_label"
 @onready var ladder_label: Label = $"../CanvasLayer/ladder_label"
 @onready var player_to_lava_distance_label: Label = $"../CanvasLayer/player_to_lava_distance_label"
-@onready var main_menu: Button = $"../CanvasLayer/pause_menu/main_menu"
+@onready var pause_menu: Control = $"../CanvasLayer/pause_menu"
 @onready var loading_screen: Control = $"../CanvasLayer/loading_screen"
 @onready var paralax_2_material: ShaderMaterial = $"../Node2D/Parallax2D/Paralax2".material
 @onready var loading_animation: AnimationPlayer = $"../CanvasLayer/loading_screen/AnimationPlayer"
@@ -566,7 +566,8 @@ func _on_timer_timeout() -> void:
 func death(body):
 	set_high_score()
 	
-	body.queue_free()
+	if body != null:
+		body.queue_free()
 	
 	#get_tree().reload_current_scene()
 	get_tree().change_scene_to_file("res://hra/scenes/highscore_menu.tscn")
@@ -622,16 +623,26 @@ func update_player_to_lava_distance_label():
 
 func pause_game():
 	in_pause_menu = true
-	main_menu.show()
+	pause_menu.show()
+	loading_animation.play("pause_menu")
+	await loading_animation.animation_finished
 	get_tree().paused = true
 
 func resume_game():
 	in_pause_menu = false
-	main_menu.hide()
 	get_tree().paused = false
+	loading_animation.play_backwards("pause_menu")
+	await loading_animation.animation_finished
+	pause_menu.hide()
+
 
 func _on_main_menu_pressed() -> void:
 	resume_game()
+
+func _on_main_menu_2_pressed() -> void:
+	resume_game()
+	get_tree().change_scene_to_file("res://hra/scenes/main_menu.tscn")
+
 
 func start_loading_screen() -> void:
 	loading_screen.show()
