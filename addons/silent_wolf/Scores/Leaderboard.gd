@@ -1,6 +1,8 @@
 @tool
 extends Node2D
 
+@onready var animation_player: AnimationPlayer = $"../TextureRect/AnimationPlayer"
+
 const ScoreItem = preload("ScoreItem.tscn")
 const SWLogger = preload("res://addons/silent_wolf/utils/SWLogger.gd")
 
@@ -123,4 +125,7 @@ func _on_CloseButton_pressed() -> void:
 	var scene_name = SilentWolf.scores_config.open_scene_on_close
 	SWLogger.info("Closing SilentWolf leaderboard, switching to scene: " + str(scene_name))
 	#global.reset()
+	
+	animation_player.play_backwards("new_animation")
+	await animation_player.animation_finished
 	get_tree().change_scene_to_file("res://hra/scenes/main_menu.tscn")

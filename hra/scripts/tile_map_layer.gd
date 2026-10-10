@@ -566,6 +566,8 @@ func _on_timer_timeout() -> void:
 func death(body):
 	set_high_score()
 	
+	Global.score = meters
+	
 	if body != null:
 		body.queue_free()
 	

@@ -1,7 +1,92 @@
 [gd_scene format=3 uid="uid://dbt0g5g6o0mrx"]
 
 [ext_resource type="Script" uid="uid://d2ixnh5rnfi4k" path="res://hra/scripts/highscore_menu.gd" id="1_54ofq"]
+[ext_resource type="Theme" uid="uid://d1d3xsgtb7bwj" path="res://hra/themes/main_menu_ui_theme.tres" id="2_8md1c"]
 [ext_resource type="PackedScene" uid="uid://b2h8ok8yfc7wb" path="res://addons/silent_wolf/Scores/Leaderboard.tscn" id="2_k5n6h"]
+[ext_resource type="Shader" uid="uid://0j5jd8gfbrxo" path="res://shaders/background_shader.gdshader" id="2_ktkdf"]
+[ext_resource type="Texture2D" uid="uid://b62hrw6g0k861" path="res://background.png" id="3_1lupe"]
+[ext_resource type="Shader" uid="uid://cvmn5oklxobp1" path="res://hra/themes/invert_color.gdshader" id="4_1lupe"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iswe1"]
+frequency = 0.0175
+fractal_lacunarity = 1.745
+fractal_weighted_strength = 0.33
+fractal_ping_pong_strength = 0.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_labq3"]
+noise = SubResource("FastNoiseLite_iswe1")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4hfww"]
+shader = ExtResource("2_ktkdf")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_labq3")
+shader_parameter/scroll = Vector2(0.01, 0.01)
+shader_parameter/base_strenght = 0.377
+shader_parameter/strength = 15.472
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iswe1"]
+shader = ExtResource("4_1lupe")
+shader_parameter/hue_shift = 98.29200466887
+shader_parameter/strength = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpnay"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(1, 1, 1, 0)
+border_blend = true
+
+[sub_resource type="Theme" id="Theme_4hfww"]
+Panel/styles/panel = SubResource("StyleBoxFlat_cpnay")
+
+[sub_resource type="Gradient" id="Gradient_vd5pc"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0)
+colors = PackedColorArray(0, 0, 0, 0, 0.28627452, 0.4745098, 0.38431373, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_khngo"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1lupe"]
+noise = SubResource("FastNoiseLite_khngo")
+color_ramp = SubResource("Gradient_vd5pc")
+
+[sub_resource type="Animation" id="Animation_1lupe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:color_ramp:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_iswe1"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:color_ramp:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0), PackedFloat32Array(0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4hfww"]
+_data = {
+&"RESET": SubResource("Animation_1lupe"),
+&"new_animation": SubResource("Animation_iswe1")
+}
 
 [node name="highscore_menu" type="Control" unique_id=657292770]
 layout_mode = 3
@@ -14,14 +99,89 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_54ofq")
 
+[node name="background" type="TextureRect" parent="." unique_id=2048405260]
+texture_filter = 1
+material = SubResource("ShaderMaterial_4hfww")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.99999
+offset_top = -129.0
+offset_right = 363.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.8580246, 2.8580246)
+texture = ExtResource("3_1lupe")
+
+[node name="Panel3" type="Panel" parent="." unique_id=737962997]
+material = SubResource("ShaderMaterial_iswe1")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 22.0
+offset_top = 375.0
+offset_right = 508.0
+offset_bottom = 610.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4hfww")
+
+[node name="Panel2" type="Panel" parent="." unique_id=1546114719]
+material = SubResource("ShaderMaterial_iswe1")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 18.0
+offset_top = 43.0
+offset_right = 496.0
+offset_bottom = 266.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4hfww")
+
+[node name="Panel" type="Panel" parent="." unique_id=710702689]
+material = SubResource("ShaderMaterial_iswe1")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 535.0
+offset_top = 35.0
+offset_right = 1143.0
+offset_bottom = 631.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4hfww")
+
 [node name="Label" type="Label" parent="." unique_id=2108559003]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 19.0
-offset_right = 500.0
-offset_bottom = 110.0
-theme_override_font_sizes/font_size = 64
-text = "highscore"
+offset_left = 38.0
+offset_top = 153.0
+offset_right = 470.0
+offset_bottom = 208.0
+theme_override_font_sizes/font_size = 48
+text = "Highscore"
+
+[node name="score" type="Label" parent="." unique_id=2121737473]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 83.0
+offset_right = 434.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 48
+text = "Score"
 
 [node name="submit_button" type="Button" parent="." unique_id=1457863707]
 layout_mode = 1
@@ -30,13 +190,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 921.0
-offset_top = 152.0
-offset_right = 1129.0
-offset_bottom = 244.0
+offset_left = 34.0
+offset_top = 502.0
+offset_right = 484.0
+offset_bottom = 594.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "submit score"
+theme = ExtResource("2_8md1c")
+theme_override_font_sizes/font_size = 48
+text = "Submit highscore"
 
 [node name="LineEdit" type="LineEdit" parent="." unique_id=1278550257]
 layout_mode = 1
@@ -45,14 +207,35 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 919.0
-offset_top = 34.0
-offset_right = 1125.0
-offset_bottom = 131.0
+offset_left = 45.0
+offset_top = 406.0
+offset_right = 466.0
+offset_bottom = 491.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 48
 placeholder_text = "Enter name:"
 
 [node name="Leaderboard" parent="." unique_id=1402624285 instance=ExtResource("2_k5n6h")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=940295442]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -461.0
+offset_top = -726.0
+offset_right = 1539.0
+offset_bottom = 1274.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_1lupe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=671271815]
+libraries/ = SubResource("AnimationLibrary_4hfww")
 
 [connection signal="pressed" from="submit_button" to="." method="_on_submit_button_pressed"]

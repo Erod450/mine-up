@@ -38,6 +38,8 @@ var save_path = "user://variable.save"
 
 var player_to_lava_distance: int
 
+
+
 func _ready() -> void:
 	load_high_score()
 	set_up_silentwolf_leaderboard()
@@ -65,6 +67,7 @@ func load_high_score():
 var base_shoot_cooldown: float = 0.5
 
 #xxxxxxxxxxxxxxxxxxx
+var score: int = 0
 var speed = 200
 var jump_velocity = -350
 var dash_velocity = 400
@@ -106,6 +109,7 @@ func find_items() -> void:
 #xxxxxxxxxxxxxxxxxx
 
 func reset_run():
+	score = 0
 	speed = 200
 	jump_velocity = -350
 	dash_velocity = 400

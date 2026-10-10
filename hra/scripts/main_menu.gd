@@ -1,10 +1,19 @@
 extends CanvasLayer
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var animationplayer_2: AnimationPlayer = $TextureRect2/animationplayer2
 
 var pressed = false
 
+func _ready() -> void:
+	animationplayer_2.play("new_animation")
+	await animationplayer_2.animation_finished
+
 func _on_highscore_pressed() -> void:
-	get_tree().change_scene_to_file("res://hra/scenes/highscore_menu.tscn")
+	animation_player.play("new_animation")
+	await animation_player.animation_finished
+	if pressed == false:
+		get_tree().change_scene_to_file("res://hra/scenes/highscore_menu.tscn")
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

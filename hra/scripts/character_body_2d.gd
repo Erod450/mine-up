@@ -1,11 +1,13 @@
 extends CharacterBody2D
 
+@onready var sfx_jump: AudioStreamPlayer2D = $sfx_jump
+
 @onready var tilemap: TileMapLayer = get_parent()
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 
 @export var projectile_scene: PackedScene
 
-# --- movement feel ---
+
 @export var acceleration: float = 1800.0
 @export var friction: float = 2200.0
 @export var air_acceleration: float = 1200.0
@@ -86,6 +88,7 @@ func _handle_jump() -> void:
 	var can_jump := coyote_timer > 0.0 and get_tile_over_player() in Global.background_tiles
 
 	if Input.is_action_pressed("w") and can_jump:
+		sfx_jump.play()
 		velocity.y = Global.jump_velocity
 		jump_buffer_timer = 0.0
 		coyote_timer = 0.0
