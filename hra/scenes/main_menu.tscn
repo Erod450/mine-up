@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://d1d3xsgtb7bwj" path="res://hra/themes/main_menu_ui_theme.tres" id="2_vgi7n"]
 [ext_resource type="Texture2D" uid="uid://b62hrw6g0k861" path="res://background.png" id="3_cpnay"]
 [ext_resource type="Shader" uid="uid://cvmn5oklxobp1" path="res://hra/themes/invert_color.gdshader" id="4_cpnay"]
+[ext_resource type="AudioStream" uid="uid://dv0d334jj5gus" path="res://hra/sounds/ui/Retro1.wav" id="6_pc3ig"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_pc3ig"]
 frequency = 0.0175
@@ -294,6 +295,10 @@ texture = SubResource("NoiseTexture2D_pc3ig")
 
 [node name="animationplayer2" type="AnimationPlayer" parent="TextureRect2" unique_id=182253916]
 libraries/ = SubResource("AnimationLibrary_labq3")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=872357388]
+stream = ExtResource("6_pc3ig")
+volume_db = 10.0
 
 [connection signal="pressed" from="Panel3/highscore" to="." method="_on_highscore_pressed"]
 [connection signal="pressed" from="Panel2/quit" to="." method="_on_quit_pressed"]

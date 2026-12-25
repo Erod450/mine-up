@@ -19,12 +19,14 @@ var shop_height: int = 5
 var shop_count: int = 0
 var shop_pater_indx: int = 0
 
-var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
-var greenery_shop_pattern: TileMapPattern
+
 
 @export var noise_frequency: float = 0.075
 @export var noise_lacunarity: float = 1.75
 @export var falloff_power: float = -0.19
+
+@onready var shop_pattern: TileMapPattern = tile_set.get_pattern(shop_pater_indx)
+@onready var greenery_shop_pattern: TileMapPattern
 
 @onready var lava: Area2D = $"../CollisionShape2D"
 @onready var lava_timer: Timer = $"../CollisionShape2D/Timer"
@@ -41,6 +43,9 @@ var greenery_shop_pattern: TileMapPattern
 @onready var loading_animation: AnimationPlayer = $"../CanvasLayer/loading_screen/AnimationPlayer"
 @onready var loading_color_rect: ColorRect = $"../CanvasLayer/loading_screen/ColorRect"
 @onready var canvas_layer: CanvasLayer = $"../CanvasLayer"
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $"../CanvasLayer/pause_menu/AudioStreamPlayer2D"
+@onready var ambient_player: AudioStreamPlayer2D = $"../ambient_player"
+@onready var sfx_ladder: AudioStreamPlayer2D = $"../sfx_ladder"
 
 var fragile_breaking_time: float = 0.2
 
@@ -132,6 +137,7 @@ func _ready() -> void:
 	show_canvas_layer()
 	
 	spawn_player()
+	play_music()
 
 func setup_greenery_layer():
 	greenery_shop_pattern = greenery_layer.tile_set.get_pattern(shop_pater_indx)
@@ -200,9 +206,7 @@ func generate_map():
 	generate_shop()
 
 func place_terrain(cave_tiles):
-	var cave_list_size = cave_tiles.size()
-	
-	var part_size: int = 10
+	var part_size: int = 750
 	for n in range(0, cave_tiles.size(), part_size):
 		var cave_list_part = cave_tiles.slice(n, n+part_size)
 		set_cells_terrain_connect(cave_list_part, crystal_tileset_id, 0)
@@ -428,6 +432,7 @@ func build_ladder():
 		return
 	
 	if get_bottom_side_type(tile_coords) in Global.all_cave_tiles or get_bottom_side_type(tile_coords) in Global.ladder_tiles:
+		sfx_ladder.play()
 		set_cell(tile_coords, crystal_tileset_id, Global.ladder_tiles.pick_random())
 		
 		Global.ladder_count -= 1
@@ -644,7 +649,7 @@ func _on_main_menu_pressed() -> void:
 func _on_main_menu_2_pressed() -> void:
 	resume_game()
 	get_tree().change_scene_to_file("res://hra/scenes/main_menu.tscn")
-
+	
 
 func start_loading_screen() -> void:
 	loading_screen.show()
@@ -688,6 +693,7 @@ func start_oxygen_timer():
 	oxygen_timer.start()
 
 func show_canvas_layer():
+	#tohle je hřích
 	ladder_label.show()
 	oxygen_label.show()
 	meters_label.show()
@@ -698,3 +704,6 @@ func show_canvas_layer():
 	$"../CanvasLayer/Vyska".show()
 	$"../CanvasLayer/ZnakDolaru".show()
 	$"../CanvasLayer/O2".show()
+
+func play_music():
+	ambient_player.play()

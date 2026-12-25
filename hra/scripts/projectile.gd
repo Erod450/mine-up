@@ -7,7 +7,7 @@ var tilemap: TileMapLayer
 @onready var mat: ShaderMaterial = $Sprite2D.material.duplicate()
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var particles: GPUParticles2D = $GPUParticles2D
-
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 func _ready() -> void:
 	$Sprite2D.material = mat
@@ -39,6 +39,7 @@ func _check_tile_hit() -> void:
 	destroy()
 
 func destroy():
+	audio.play()
 	set_physics_process(false)
 	await destroy_animation()
 	queue_free()

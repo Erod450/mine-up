@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bp1y50rjh70pf" path="res://hra/assets/character_sprites/crystal4.png" id="10_sqhto"]
 [ext_resource type="Texture2D" uid="uid://bkxr1imf47wo4" path="res://hra/assets/character_sprites/crystal5.png" id="11_pwd13"]
 [ext_resource type="AudioStream" uid="uid://mwsjexvtksf8" path="res://hra/sounds/character/sfx_jump.wav" id="16_sqhto"]
+[ext_resource type="AudioStream" uid="uid://cix8sdbhonjir" path="res://hra/sounds/character/kick.wav" id="17_pwd13"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0y0qs"]
 radius = 56.0
@@ -444,7 +445,11 @@ texture = SubResource("GradientTexture2D_8fxml")
 process_material = SubResource("ParticleProcessMaterial_sqhto")
 
 [node name="sfx_jump" type="AudioStreamPlayer2D" parent="." unique_id=354735865]
+z_index = 1
 stream = ExtResource("16_sqhto")
-volume_db = -8.0
-pitch_scale = 0.7
+volume_db = -20.0
 attenuation = 2.9281707
+
+[node name="sfx_shoot" type="AudioStreamPlayer2D" parent="." unique_id=1640891692]
+stream = ExtResource("17_pwd13")
+volume_db = -12.0

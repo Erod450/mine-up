@@ -19,6 +19,8 @@ extends CharacterBody2D
 @export var coyote_time: float = 0.12
 @export var jump_buffer_time: float = 0.12
 
+@onready var sfx_shoot: AudioStreamPlayer2D = $sfx_shoot
+
 var can_shoot: bool = true
 var can_dash: bool = false
 var is_shooting: bool = false
@@ -150,6 +152,7 @@ func get_tile_over_player() -> Vector2i:
 var shoot_animation_time: float = 0.15
 
 func shoot() -> void:
+	sfx_shoot.play()
 	is_shooting = true
 	can_shoot = false
 

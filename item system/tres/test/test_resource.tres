@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="TestEffect" format=3 uid="uid://bxyw0fhqfiiuw"]
-
-[ext_resource type="Script" uid="uid://bd8p4jxqx6c7" path="res://item system/effects/test.gd" id="1_vbw4q"]
-
-[resource]
-script = ExtResource("1_vbw4q")
-metadata/_custom_type_script = "uid://bd8p4jxqx6c7"

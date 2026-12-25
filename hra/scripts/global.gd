@@ -101,10 +101,19 @@ var items_in_inventory: Array[Item] = []
 var items: Array[Item] = []
 
 func find_items() -> void:
-	var dir := DirAccess.open("res://item system/tres/items/")
+	var path := "res://item system/tres/items/"
+	var dir := DirAccess.open(path)
+	if dir == null:
+		push_error("find_items: nelze otevřít %s" % path)
+		return
 	for file_name in dir.get_files():
-		if file_name.ends_with(".tres"):
-			items.append(load("res://item system/tres/items/" + file_name))
+		var f := file_name.trim_suffix(".remap")
+		if f.ends_with(".tres"):
+			var res := load(path + f) as Item
+			if res:
+				items.append(res)
+			else:
+				push_error("find_items: nelze načíst " + f)
 
 #xxxxxxxxxxxxxxxxxx
 
