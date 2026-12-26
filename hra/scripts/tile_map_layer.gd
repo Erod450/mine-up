@@ -1,6 +1,5 @@
 extends TileMapLayer
 
-@export var background_layer: TileMapLayer
 @export var ore_layer: TileMapLayer
 @export var greenery_layer: TileMapLayer
 @export var character_scene: PackedScene
@@ -335,10 +334,6 @@ func generate_ground_tile_greenery(x, y):
 	var coords = Vector2i(x, y)
 	if get_cell_atlas_coords(coords) in Global.ground_tiles:
 		greenery_layer.set_cell(coords, crystal_tileset_id, Vector2i(0,0))
-
-func build_background(x,y):
-	var random_tile = Global.backgroundLayer_tiles.pick_random()
-	background_layer.set_cell(Vector2i(x, y), crystal_tileset_id, random_tile)
 
 func build_edges():
 	for x in range(map_width):
