@@ -13,9 +13,9 @@ extends CharacterBody2D
 @export var air_acceleration: float = 1200.0
 @export var air_friction: float = 900.0
 
-@export var jump_cut_multiplier: float = 0.45   # kolik rychlosti zůstane při puštění skoku brzo
-@export var fall_gravity_multiplier: float = 1.7  # pád rychlejší než výstup
-@export var low_jump_gravity_multiplier: float = 2.6 # ještě rychlejší pád po "uříznutí" skoku
+@export var jump_cut_multiplier: float = 0.45
+@export var fall_gravity_multiplier: float = 1.7
+@export var low_jump_gravity_multiplier: float = 2.6
 @export var coyote_time: float = 0.12
 @export var jump_buffer_time: float = 0.12
 
@@ -51,13 +51,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_timers(delta: float) -> void:
-	# coyote time - grace period po opuštění země
 	if is_on_floor():
 		coyote_timer = coyote_time
 	else:
 		coyote_timer -= delta
 
-	# jump buffer - zapamatuje si stisk, i když jsi ještě ve vzduchu
 	if Input.is_action_just_pressed("w"):
 		jump_buffer_timer = jump_buffer_time
 	else:
@@ -68,10 +66,9 @@ func _apply_gravity(delta: float) -> void:
 	var gravity: float = get_gravity().y
 
 	if get_tile_over_player() in Global.ladder_tiles and Input.is_action_pressed("w"):
-		return # gravitaci na žebříku neaplikujeme (řeší se ve zvláštní větvi)
+		return
 
 	if velocity.y < 0 and not Input.is_action_pressed("w"):
-		# pustil jsi skok brzo -> uřízni rychlost a padej rychleji
 		velocity.y *= jump_cut_multiplier if velocity.y < -jump_cut_multiplier else 1.0
 		velocity.y += gravity * low_jump_gravity_multiplier * delta
 	elif velocity.y > 0:
