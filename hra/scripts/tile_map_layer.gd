@@ -18,8 +18,6 @@ var shop_height: int = 5
 var shop_count: int = 0
 var shop_pater_indx: int = 0
 
-
-
 @export var noise_frequency: float = 0.075
 @export var noise_lacunarity: float = 1.75
 @export var falloff_power: float = -0.19
@@ -193,7 +191,8 @@ func generate_map():
 		for y in range(map_height, old_map_height):
 			if tile_exists_xy(x,y):
 				cave_tiles.append(Vector2i(x, y))
-			build_edges()
+	
+	build_edges()
 	
 	await place_terrain(cave_tiles)
 	
@@ -261,14 +260,6 @@ func tile_exists_xy(x, y):
 	
 	return end_noise_value < -0.55
 
-func generate_crystals(x, y):
-	var coords = Vector2i(x, y)
-	var rndm_chance = randf()
-	if get_bottom_side_type(coords) in Global.ground_tiles:
-		if rndm_chance <= 0.1:
-			var crystal_tile = Global.crystal_tiles.pick_random()
-			set_cell(coords, crystal_tileset_id, crystal_tile)
-
 func generate_plants(x, y):
 	generate_oxygen_plants(x, y)
 	generate_roof_plants(x, y)
@@ -312,15 +303,6 @@ func generate_ores(x, y):
 	var commonore_index: int = 1
 	var commonore_chance: float = 0.55
 	generate_ore(x, y, commonore_chance, ore_tile, commonore_index)
-	
-	##rare ore
-	#var rareore_index: int = 2
-	#var rareore_chance: float = 0.5
-	#generate_ore(x, y, rareore_chance, ore_tile, rareore_index)
-	
-	#legendary ore
-	#var legendaryore_chance: float = 0.7
-	#generate_ore(x, y, oxyore_chance, oxyore_tile)
 
 func generate_ore(x, y, ore_chance, ore_tile, ore_index):
 	var coords: Vector2i = Vector2i(x, y)
